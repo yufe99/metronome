@@ -1,0 +1,95 @@
+{
+  "title": "Contact Metronome — Support and Feedback",
+  "description": "Tell Metronome about a result that looks wrong, a missing feature, a billing question or a privacy request, and include the details that let us act.",
+  "h1": "Contact Metronome",
+  "heroText": "Metronome is an independent site run by its owner. Write through the form on this page: it reaches the site's own inbox and keeps a copy of your message so a reply can find the same thread.",
+  "ctas": [
+    {
+      "label": "Open the metronome",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write-about",
+      "title": "What to write about",
+      "body": "Four kinds of message get answered fastest, and each needs a few details attached.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Give the tempo, the time signature, the subdivision and the beat you were on, then say what you heard instead of what you expected."
+        },
+        {
+          "title": "A feature you need",
+          "body": "Say what you were trying to practise and what the tool could not do. One line of context is worth more than a long description."
+        },
+        {
+          "title": "A paid plan or billing question",
+          "body": "Say which plan you are on and what the charge looks like. Card numbers are never needed and should not be sent."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "Say what you want removed or exported, and which account it belongs to, using the email you signed up with."
+        }
+      ]
+    },
+    {
+      "id": "how-to-reach-us",
+      "title": "How to reach us",
+      "body": "There is one channel: the form on this page. It is kept with your replies so a thread can be followed to the end.",
+      "steps": [
+        {
+          "title": "Choose a subject",
+          "body": "Pick the closest subject so the message is read by the right person."
+        },
+        {
+          "title": "Write the message",
+          "body": "Say what you were doing, what happened, and what you expected instead."
+        },
+        {
+          "title": "Leave an email to reply to",
+          "body": "A reply goes to the address you give, and to nowhere else."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help-with",
+      "title": "What we cannot help with",
+      "body": "A few requests sit outside what this site can do, so it is better to say so than to leave you waiting.",
+      "items": [
+        {
+          "title": "Recovering a recording you deleted",
+          "body": "Deleted takes are gone from the server and cannot be restored from here."
+        },
+        {
+          "title": "Finding the score for a piece",
+          "body": "This site hosts no music library and no sheet music."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contact Metronome — Support and Feedback",
+    "url": "https://site.example/contact/",
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Metronome",
+          "item": "https://site.example/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Contact",
+          "item": "https://site.example/contact/"
+        }
+      ]
+    }
+  }
+}

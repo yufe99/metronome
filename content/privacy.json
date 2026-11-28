@@ -1,0 +1,100 @@
+{
+  "title": "Privacy Policy — Metronome",
+  "description": "What Metronome stores in your browser, what a paid account keeps on the server, and how to ask for a copy or deletion of your data.",
+  "h1": "Privacy Policy",
+  "heroText": "The metronome runs in your browser, and the server only holds what an account needs. Here is exactly what is kept, where it is kept, and how to have it removed.",
+  "ctas": [
+    {
+      "label": "Open the metronome",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-stays-in-your-browser",
+      "title": "What stays in your browser",
+      "body": "The metronome's own settings live in your browser's local storage, so they survive a refresh without an account.",
+      "items": [
+        {
+          "title": "The settings you choose",
+          "body": "Tempo, time signature, per-beat accents, subdivision, swing and the measured audio latency offset are written to local storage on your own device."
+        },
+        {
+          "title": "Share links",
+          "body": "A share link carries the tempo, time signature, accents, subdivision and sound in the address itself, so nothing about it is stored on our servers."
+        },
+        {
+          "title": "Clearing them",
+          "body": "Your browser's site-data control removes these settings, and the metronome then opens at its defaults."
+        }
+      ]
+    },
+    {
+      "id": "what-the-server-keeps",
+      "title": "What the server keeps",
+      "body": "A paid account needs a server; a free one does not. This is everything stored about an account.",
+      "items": [
+        {
+          "title": "Account details",
+          "body": "The email address you sign in with and the plan you are on, so your saved practices and recordings can be attached to you."
+        },
+        {
+          "title": "Saved practices and recordings",
+          "body": "Your named practice setups, your practice takes and the library files you upload are stored under your account until you delete them."
+        },
+        {
+          "title": "Messages you send",
+          "body": "Messages sent through the contact form are kept with your replies so the same thread can be followed. They are never used for marketing."
+        }
+      ]
+    },
+    {
+      "id": "payments-and-deletion",
+      "title": "Payments, and deleting your data",
+      "body": "Payments are handled by Stripe, so card details never reach this site's servers; only the transaction record does. Deletion requests go through the same contact form.",
+      "items": [
+        {
+          "title": "Stripe",
+          "body": "Card number, expiry date and security code go to the payment provider, not to this site."
+        },
+        {
+          "title": "What a deletion request covers",
+          "body": "Name the account and the email on it. The request covers saved practices, recordings, library files and stored messages."
+        },
+        {
+          "title": "What happens afterwards",
+          "body": "The account and its stored items are removed from the server once the request has been processed."
+        }
+      ]
+    },
+    {
+      "id": "terms-and-changes",
+      "title": "Terms and changes",
+      "body": "The terms of use say how the service is provided; this page covers the data side. Both are written for this site and updated when the service changes."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy Policy — Metronome",
+    "url": "https://site.example/privacy/",
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Metronome",
+          "item": "https://site.example/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Privacy",
+          "item": "https://site.example/privacy/"
+        }
+      ]
+    }
+  }
+}

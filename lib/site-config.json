@@ -1,0 +1,1722 @@
+{
+  "title": "Metronome — Free Online Metronome, Tap Tempo, Subdivisions",
+  "description": "A free online metronome that runs in your browser: set any tempo, tap it in, choose the meter, add subdivisions and calibrate audio latency. No sign-up, no ads.",
+  "brandName": "Metronome",
+  "domain": "metronome.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Metronome — Free Online Metronome, Tap Tempo, Subdivisions",
+    "description": "A free online metronome that runs in your browser. Set any tempo, tap it in, choose the meter, add subdivisions and calibrate audio latency. No sign-up, no ads.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Metronome",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "a1f533e2472e7f851cba3fc08d21d71faf09992159474d0d180777313f73c0cd",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:dc732ef6f5c4dbd3be09c8aa258fb6219d784ff890156e84ba07347719360f86",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-11-28"
+  },
+  {
+    "path": "/tap-tempo/",
+    "contentKey": "tap-tempo",
+    "title": "Tap Tempo Calculator — Find the BPM by Tapping — Metronome",
+    "description": "Tap four or five times and the median of your last intervals gives the BPM, with the tap count and spread shown. Opens the metronome set to that tempo, free.",
+    "index": true,
+    "canonical": "/tap-tempo/",
+    "navLabel": "Tap Tempo",
+    "role": "tool",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/tap-tempo/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "3c459f2da39f8c85398950516ba6a74a7b7ee3055cb25404cbff8bc2665ec30a",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:27a5940337639b1eaa30fae18d7abda936676f087b791b07c3c9184ae0c2f404",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-11-28"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Metronome Pricing — Free, Practice and Studio Plans",
+    "description": "Metronome pricing: the metronome in your browser is free. Compare the Practice and Studio plans, their limits, billing and refunds.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "74fc651e8de9ecfe3acc0d30c8f52d7e602fc8e5511b3b647cf9c705c5236dd2",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:2a08881b86f3553642339ef2fa00ca97d41e3561de4041db6e2a41e6e99b805a",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-11-28"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact Metronome — Support and Feedback",
+    "description": "Tell Metronome about a result that looks wrong, a missing feature, a billing question or a privacy request, and include the details that let us act.",
+    "index": true,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "c808d30a1b3235914d4a1126b72bffb71418180d5879ac2ef4db7a424c1e0bc7",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:e7ae660ebe6e3256fb8c0298ac80b3fa1ef01ed039e2d414d8be178d8f42b850",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-11-28"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy — Metronome",
+    "description": "What Metronome stores in your browser, what a paid account keeps on the server, and how to ask for a copy or deletion of your data.",
+    "index": true,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "33a3f1d913837d41e5d18f9171f12927acc74a745014d8791f95396b8da5bf43",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:3bdac102e11d5897c8166535e5403b2216b13a84d7bce5a3db3254925df96ede",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-11-28"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Use — Metronome",
+    "description": "The rules for using Metronome: what the service does, what an account is for, and how paid plans, renewal and billing work.",
+    "index": true,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "7539c1463742eb1e7f4c66ff2b0a58caf82e02ba02dc1b71065d807a7aed47cc",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:ffb848789c5f34ce1f80d6e66fa7ae3a1b5049454cd0d9487ac2e2da28da8360",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-11-28"
+  },
+  {
+    "path": "/refund-policy/",
+    "contentKey": "refund-policy",
+    "title": "Refund and Cancellation Policy — Metronome",
+    "description": "When a Metronome payment is refunded, how to ask for it, and what happens when you cancel a paid plan before its period ends.",
+    "index": true,
+    "canonical": "/refund-policy/",
+    "navLabel": "Refunds",
+    "role": "legal",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refund-policy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "5a04bfffd6d286a515c69cdb34ab74ce4a5216b2e63c69ee3f3bfb4bf13d3efb",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:898c01f20dcc4bacf261b68de952ef404c466c25d2f70d4bee531e536d21d68f",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-11-28"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Cookies and Local Storage — Metronome",
+    "description": "What Metronome stores in your browser, which of it is a cookie and which is local storage, and how to clear each one.",
+    "index": true,
+    "canonical": "/cookies/",
+    "navLabel": "Cookies",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/cookies/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "3925364206a5075b5b7a4f5925cbceae9422c11d8e6826846753211b3077a645",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:57965540e50c2098bcb123fe8f778da675797a6a5578fc6e4b56b19923ab65c8",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-11-28"
+  }
+],
+  "nav": [
+  {
+    "label": "Metronome",
+    "href": "/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  },
+  {
+    "label": "Tap Tempo",
+    "href": "/tap-tempo/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#f3f4f1",
+  "surface": "#ffffff",
+  "text": "#16181a",
+  "accent": "#b3122b",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "One instrument card per page on a pale machined ground: a co",
+  "navigationModel": "A flat header: square mark and wordmark on the left, the fou",
+  "heroComposition": "A full-bleed carmine band carrying the headline and one lede",
+  "radiusFamily": "Small and machined: 8px on the instrument card and the band'",
+  "buttonGeometry": "Flat rectangles, 48px tall, 4px corners, no shadow and no gr",
+  "surfaceTreatment": "Flat fills only, one tone step apart: pale machined grey gro",
+  "backgroundTexture": "None. The only texture in the site is the engraved tempo pla",
+  "dataDisplay": "Tabular figures throughout; the tempo plate strip is the sha",
+  "iconLanguage": "Almost none: the play triangle, the stop square, the minus a",
+  "sectionSequence": [
+    "opening-band",
+    "instrument-card",
+    "more-options-disclosure",
+    "practice-steps",
+    "tempo-marking-table",
+    "accuracy-and-limits",
+    "questions",
+    "footer"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "the beat lamp changes colour and scales over 120ms on the be",
+    "the plate pointer slides to the new tempo over 160ms",
+    "the pendulum on the plate swings in time while the click run"
+  ],
+  "typeScale": 1.5,
+  "headingWeight": 700,
+  "headingCase": "none",
+  "contentMeasure": 68,
+  "maxWidth": 1180,
+  "colors": {
+    "background": "#f3f4f1",
+    "surface": "#ffffff",
+    "text": "#16181a",
+    "accent": "#b3122b",
+    "secondary": "#5a6169",
+    "gradient": {
+      "angle": 150,
+      "from": "#ebd9d9",
+      "to": "#e0b0b6"
+    },
+    "font": "'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif",
+    "headingFont": "Archivo, 'Helvetica Neue', Arial, sans-serif"
+  },
+  "variantDefaults": {
+    "hero": "headline at display size in the ground's ink or paper-white,",
+    "tool": "one bounded white card, controls on the left that change the",
+    "cards": "plain blocks on the ground with a heading and a line of text",
+    "table": "one rule under the header row and under each row, caption ab",
+    "footer": "near-black band with the site's links in three groups and on"
+  },
+  "aestheticDirection": "machined plate",
+  "customDialect": {
+    "space": {
+      "related": 0.9,
+      "group": 1.2,
+      "section": 1.5
+    },
+    "displayFloorBoost": 1.15,
+    "textureOpacity": 0.05,
+    "motion": {
+      "duration": 0.8,
+      "distance": 1.5,
+      "ease": "cubic-bezier(0.3,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "A free online metronome for practice, in the browser",
+    "lede": "Set a tempo, choose the meter, and hear an even click in your own browser, with no install, no account and no ads."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "row",
+        "variant": "the carmine opening band: the headline and one lede on the l",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "hero",
+                "emphasis": "lead"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "media",
+                "variant": "the practice photograph, cropped to a wide strip, its captio"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "variant": "the instrument card: one bounded white card, the tempo zone",
+        "children": [
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "tool",
+                    "capability": "metronome-tempo"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "tool",
+                    "capability": "metronome-meter"
+                  },
+                  {
+                    "type": "tool",
+                    "capability": "metronome-bars"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "variant": "one More options disclosure below the card, collapsed by def",
+        "children": [
+          {
+            "type": "tool",
+            "capability": "metronome-subdivision"
+          },
+          {
+            "type": "tool",
+            "capability": "metronome-latency"
+          },
+          {
+            "type": "tool",
+            "capability": "metronome-share"
+          }
+        ]
+      },
+      {
+        "type": "cards",
+        "variant": "the six headed items of what the tool gives you, set as plai",
+        "source": "tool"
+      },
+      {
+        "type": "row",
+        "variant": "the reading grid: the practice routine on the left, the temp",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "steps",
+                "source": "how-to-practice"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "table",
+                "source": "tempo-markings"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "prose",
+        "source": "accuracy-and-limits"
+      },
+      {
+        "type": "faq"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "variant": "the carmine opening band: the headline and one lede on the l",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "hero",
+                  "emphasis": "lead"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "the practice photograph, cropped to a wide strip, its captio"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "variant": "the instrument card: one bounded white card, the tempo zone",
+          "children": [
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "group",
+                  "span": 6,
+                  "children": [
+                    {
+                      "type": "tool",
+                      "capability": "metronome-tempo"
+                    }
+                  ]
+                },
+                {
+                  "type": "group",
+                  "span": 6,
+                  "children": [
+                    {
+                      "type": "tool",
+                      "capability": "metronome-meter"
+                    },
+                    {
+                      "type": "tool",
+                      "capability": "metronome-bars"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "variant": "one More options disclosure below the card, collapsed by def",
+          "children": [
+            {
+              "type": "tool",
+              "capability": "metronome-subdivision"
+            },
+            {
+              "type": "tool",
+              "capability": "metronome-latency"
+            },
+            {
+              "type": "tool",
+              "capability": "metronome-share"
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "variant": "the six headed items of what the tool gives you, set as plai",
+          "source": "tool"
+        },
+        {
+          "type": "row",
+          "variant": "the reading grid: the practice routine on the left, the temp",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "steps",
+                  "source": "how-to-practice"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "table",
+                  "source": "tempo-markings"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "source": "accuracy-and-limits"
+        },
+        {
+          "type": "faq"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/tap-tempo/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "lead"
+        },
+        {
+          "type": "tool",
+          "variant": "the same white instrument card as the home page, preset for",
+          "capability": "metronome-tempo"
+        },
+        {
+          "type": "steps",
+          "source": "how-to-use"
+        },
+        {
+          "type": "prose",
+          "source": "accuracy"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "lead"
+        },
+        {
+          "type": "actions",
+          "variant": "the monthly and yearly billing toggle above the plan cards,"
+        },
+        {
+          "type": "cards",
+          "variant": "three plan cards side by side: free first, then Practice and",
+          "source": "plans"
+        },
+        {
+          "type": "prose",
+          "source": "billing"
+        },
+        {
+          "type": "table",
+          "source": "comparison"
+        },
+        {
+          "type": "faq",
+          "source": "faq"
+        },
+        {
+          "type": "prose",
+          "source": "refunds-and-cancellations"
+        },
+        {
+          "type": "prose",
+          "source": "checkout"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "lead"
+        },
+        {
+          "type": "steps",
+          "source": "how-to-reach-us"
+        },
+        {
+          "type": "cards",
+          "source": "what-to-write-about"
+        },
+        {
+          "type": "prose",
+          "source": "what-we-cannot-help-with"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "quiet"
+        },
+        {
+          "type": "prose",
+          "source": "what-stays-in-your-browser"
+        },
+        {
+          "type": "prose",
+          "source": "what-the-server-keeps"
+        },
+        {
+          "type": "prose",
+          "source": "payments-and-deletion"
+        },
+        {
+          "type": "prose",
+          "source": "terms-and-changes"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "quiet"
+        },
+        {
+          "type": "prose",
+          "source": "what-the-service-does"
+        },
+        {
+          "type": "prose",
+          "source": "your-account"
+        },
+        {
+          "type": "prose",
+          "source": "billing-and-plans"
+        },
+        {
+          "type": "prose",
+          "source": "limits-and-termination"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/refund-policy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "quiet"
+        },
+        {
+          "type": "prose",
+          "source": "what-is-refunded"
+        },
+        {
+          "type": "prose",
+          "source": "how-to-ask"
+        },
+        {
+          "type": "prose",
+          "source": "what-happens-next"
+        },
+        {
+          "type": "prose",
+          "source": "cancelling"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/cookies/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "quiet"
+        },
+        {
+          "type": "prose",
+          "source": "cookies"
+        },
+        {
+          "type": "prose",
+          "source": "local-storage"
+        },
+        {
+          "type": "prose",
+          "source": "clearing"
+        },
+        {
+          "type": "prose",
+          "source": "account-data-on-the-server"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [],
+  "toolSpecs": [
+  {
+    "id": "metronome-tempo",
+    "title": "Set the tempo and start the click",
+    "jtbd": "Sets a tempo from 10 to 1000 BPM by slider, +/- buttons, typing, or tapping, then plays the click at exactly that tempo with the current beat lamp lit.",
+    "inputs": [
+      {
+        "id": "bpm",
+        "kind": "number",
+        "label": "Beats per minute"
+      }
+    ],
+    "output": {
+      "label": "The metronome running",
+      "description": "A running click at the set tempo with the current beat lit in the lamp row, and a readout showing the BPM, its tempo marking and the length of one beat in milliseconds."
+    },
+    "acceptance": [
+      {
+        "id": "play-120",
+        "given": {
+          "bpm": "120"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Allegro"
+          },
+          {
+            "kind": "contains",
+            "value": "500 ms"
+          }
+        ],
+        "actions": [
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "expect-audio"
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-bpm-readout]",
+            "contains": "120 BPM"
+          }
+        ]
+      },
+      {
+        "id": "tap-median-reading",
+        "given": {
+          "bpm": "120"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Taps 4"
+          },
+          {
+            "kind": "contains",
+            "value": "BPM"
+          }
+        ],
+        "actions": [
+          {
+            "do": "click",
+            "target": "[data-tap-pad]",
+            "nth": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "do": "wait",
+            "ms": 400
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-tap-count]",
+            "contains": "Taps 4"
+          }
+        ]
+      },
+      {
+        "id": "out-of-range-clamped",
+        "given": {
+          "bpm": "1500"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "out of range"
+          },
+          {
+            "kind": "contains",
+            "value": "1000"
+          }
+        ],
+        "actions": [
+          {
+            "do": "assert-text",
+            "target": "[data-bpm-warning]",
+            "contains": "out of range"
+          }
+        ],
+        "expectedState": "error"
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "The tempo value, the tap intervals and every click are made in the visitor's browser with the Web Audio API; nothing is uploaded and no account is needed."
+  },
+  {
+    "id": "metronome-meter",
+    "title": "Any time signature with per-beat accents",
+    "jtbd": "Plays any time signature with per-beat accent, normal, soft and silent states, so a 7/8 bar runs as 2+2+3 with accents on beats 1, 3 and 5.",
+    "inputs": [
+      {
+        "id": "numerator",
+        "kind": "number",
+        "label": "Beats per measure"
+      },
+      {
+        "id": "denominator",
+        "kind": "select",
+        "label": "Beat unit",
+        "options": [
+          {
+            "value": "2",
+            "label": "2"
+          },
+          {
+            "value": "4",
+            "label": "4"
+          },
+          {
+            "value": "8",
+            "label": "8"
+          }
+        ]
+      },
+      {
+        "id": "grouping",
+        "kind": "text",
+        "label": "Grouping for odd meters, for example 2+2+3"
+      }
+    ],
+    "output": {
+      "label": "The meter in force",
+      "description": "The meter shown as a signature and a grouping, one lamp per beat, and the accent state of each beat."
+    },
+    "acceptance": [
+      {
+        "id": "four-four",
+        "given": {
+          "numerator": "4",
+          "denominator": "4"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "4/4"
+          }
+        ],
+        "actions": [
+          {
+            "do": "assert-text",
+            "target": "[data-meter-signature]",
+            "contains": "4/4"
+          }
+        ]
+      },
+      {
+        "id": "seven-eight-grouped",
+        "given": {
+          "numerator": "7",
+          "denominator": "8",
+          "grouping": "2+2+3"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "2+2+3"
+          }
+        ],
+        "actions": [
+          {
+            "do": "assert-text",
+            "target": "[data-meter-signature]",
+            "contains": "7/8"
+          }
+        ]
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "The meter is held in the page; nothing about it leaves the browser."
+  },
+  {
+    "id": "metronome-subdivision",
+    "title": "Subdivisions and swing",
+    "jtbd": "Adds eighth-note, triplet, sixteenth-note and swing subdivisions between beats, with swing stretching the off-beat subdivisions by the chosen percentage.",
+    "inputs": [
+      {
+        "id": "subdivision",
+        "kind": "select",
+        "label": "Subdivision between beats",
+        "options": [
+          {
+            "value": "none",
+            "label": "None"
+          },
+          {
+            "value": "eighth",
+            "label": "Eighth notes"
+          },
+          {
+            "value": "triplet",
+            "label": "Triplets"
+          },
+          {
+            "value": "sixteenth",
+            "label": "Sixteenth notes"
+          },
+          {
+            "value": "swing",
+            "label": "Swung eighth notes"
+          }
+        ]
+      },
+      {
+        "id": "swingpercent",
+        "kind": "number",
+        "label": "Swing percentage, 50 to 75"
+      }
+    ],
+    "output": {
+      "label": "The subdivision in force",
+      "description": "The subdivision named, the number of clicks per beat, and the swing percentage stretching the off-beat subdivisions."
+    },
+    "acceptance": [
+      {
+        "id": "eighths",
+        "given": {
+          "subdivision": "eighth",
+          "swingpercent": "50"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Eighth notes"
+          },
+          {
+            "kind": "contains",
+            "value": "2 clicks per beat"
+          }
+        ],
+        "actions": [
+          {
+            "do": "assert-text",
+            "target": "[data-subdivision-readout]",
+            "contains": "Eighth notes"
+          }
+        ]
+      },
+      {
+        "id": "swung",
+        "given": {
+          "subdivision": "swing",
+          "swingpercent": "66"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Swung eighth notes"
+          },
+          {
+            "kind": "contains",
+            "value": "66%"
+          }
+        ],
+        "actions": [
+          {
+            "do": "assert-text",
+            "target": "[data-subdivision-readout]",
+            "contains": "Swung eighth notes"
+          }
+        ]
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Subdivision and swing are set in the page and stored only if the visitor chooses to save a setup."
+  },
+  {
+    "id": "metronome-latency",
+    "title": "Calibrate the device audio delay",
+    "jtbd": "Measures the device audio output latency by tapping along and shifts the click schedule by that offset, showing the measured milliseconds on screen.",
+    "inputs": [
+      {
+        "id": "outputdelayms",
+        "kind": "number",
+        "label": "Output delay in milliseconds, set by the tap calibration"
+      }
+    ],
+    "output": {
+      "label": "The measured latency",
+      "description": "The output delay in milliseconds and the click schedule shifted by that offset."
+    },
+    "acceptance": [
+      {
+        "id": "delay-shifted-by-42",
+        "given": {
+          "outputdelayms": "42"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "42 ms"
+          },
+          {
+            "kind": "contains",
+            "value": "shifted"
+          }
+        ],
+        "actions": [
+          {
+            "do": "assert-text",
+            "target": "[data-latency-readout]",
+            "contains": "42 ms"
+          }
+        ]
+      },
+      {
+        "id": "tap-measurement",
+        "given": {
+          "outputdelayms": "18"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "18 ms"
+          }
+        ],
+        "actions": [
+          {
+            "do": "click",
+            "target": "[data-calibration-tap]",
+            "nth": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "do": "wait",
+            "ms": 1500
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-latency-readout]",
+            "contains": "ms"
+          }
+        ]
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Calibration times the visitor's own taps in the page and writes the measured offset into the delay field; no audio is recorded, stored or uploaded."
+  },
+  {
+    "id": "metronome-share",
+    "title": "Share the setup as a link",
+    "jtbd": "Encodes tempo, time signature, per-beat accents, subdivision and sound into a shareable link that reopens the identical setup on another device.",
+    "inputs": [
+      {
+        "id": "bpm",
+        "kind": "number",
+        "label": "Beats per minute"
+      },
+      {
+        "id": "meter",
+        "kind": "select",
+        "label": "Time signature",
+        "options": [
+          {
+            "value": "4/4",
+            "label": "4/4"
+          },
+          {
+            "value": "3/4",
+            "label": "3/4"
+          },
+          {
+            "value": "5/4",
+            "label": "5/4"
+          },
+          {
+            "value": "7/8",
+            "label": "7/8"
+          }
+        ]
+      },
+      {
+        "id": "subdivision",
+        "kind": "select",
+        "label": "Subdivision",
+        "options": [
+          {
+            "value": "none",
+            "label": "None"
+          },
+          {
+            "value": "eighth",
+            "label": "Eighth notes"
+          },
+          {
+            "value": "triplet",
+            "label": "Triplets"
+          },
+          {
+            "value": "sixteenth",
+            "label": "Sixteenth notes"
+          },
+          {
+            "value": "swing",
+            "label": "Swung eighth notes"
+          }
+        ]
+      }
+    ],
+    "output": {
+      "label": "A shareable link",
+      "description": "A link whose parameters recreate the same setup on another device, with a copy action beside it."
+    },
+    "acceptance": [
+      {
+        "id": "link-96",
+        "given": {
+          "bpm": "96",
+          "meter": "3/4",
+          "subdivision": "triplet"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "bpm=96"
+          }
+        ],
+        "actions": [
+          {
+            "do": "click",
+            "target": "[data-share-copy]"
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-share-link]",
+            "contains": "bpm=96"
+          }
+        ]
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "The link is built from values already in the page and copied to the visitor's clipboard; nothing is sent to a server."
+  },
+  {
+    "id": "metronome-bars",
+    "title": "Count bars and beats while the click runs",
+    "jtbd": "Counts bars and beats while the click runs and shows the current position, and changes the click tone every N bars when that setting is on.",
+    "inputs": [
+      {
+        "id": "changetoneeverybars",
+        "kind": "number",
+        "label": "Change the click tone every N bars"
+      }
+    ],
+    "output": {
+      "label": "The running position",
+      "description": "The current bar and beat while the click runs, and the tone change setting in force."
+    },
+    "acceptance": [
+      {
+        "id": "count-bars",
+        "given": {
+          "changetoneeverybars": "4"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Bar 1"
+          }
+        ],
+        "actions": [
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "wait",
+            "ms": 900
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-bar-counter]",
+            "contains": "Bar 1"
+          }
+        ]
+      },
+      {
+        "id": "tone-setting",
+        "given": {
+          "changetoneeverybars": "2"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "every 2 bars"
+          }
+        ],
+        "actions": [
+          {
+            "do": "assert-text",
+            "target": "[data-tone-setting]",
+            "contains": "every 2 bars"
+          }
+        ]
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "The bar count is held in the page while the click runs and never leaves the browser."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Sets a tempo from 10 to 1000 BPM by slider, +/- buttons, typing, or tapping, then plays the click at exactly that tempo with the current beat lamp lit.","Plays any time signature with per-beat accent, normal, soft and silent states, so a 7/8 bar runs as 2+2+3 with accents on beats 1, 3 and 5.","Adds eighth-note, triplet, sixteenth-note and swing subdivisions between beats, with swing stretching the off-beat subdivisions by the chosen percentage.","Measures the device audio output latency by tapping along and shifts the click schedule by that offset, showing the measured milliseconds on screen.","Encodes tempo, time signature, per-beat accents, subdivision and sound into a shareable link that reopens the identical setup on another device.","Counts bars and beats while the click runs and shows the current position, and changes the click tone every N bars when that setting is on."],"requiresAuth":true,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in","payment_platform"]},
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "6e54917c6d7b23a82f855e16b85706d973d4e58c0f659b1a7de0424b91707cdb",
+  "assetPlan": [
+  {
+    "path": "/images/metronome-hero.png",
+    "subject": "A player's hands on the strings of an acoustic guitar in a small practice room, mid-passage",
+    "purpose": "",
+    "alt": "Close view of a player's hands on an acoustic guitar neck in a lit practice room",
+    "source": "https://images.pexels.com/photos/7447918/pexels-photo-7447918.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/close-up-shot-of-a-person-playing-guitar-7447918/",
+    "license": "pexels-license",
+    "attribution": "Ravi Roshan via Pexels",
+    "kind": "decorative",
+    "role": "hero-subject",
+    "route": "/",
+    "sectionId": null,
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Cut as a wide horizontal band across the right third of the carmine opening band, cropped tight on the hands so no face or brand is visible, with a one-line cap",
+    "shape": "wide band, 4:1 crop",
+    "caption": "The moment the click is for: one hand on the strings, the other free to reach the tempo."
+  },
+  {
+    "path": "/images/metronome-mechanism.png",
+    "subject": "The inside of a mechanical metronome: the pyramid case, the steel rod and the sliding weight over its engraved scale",
+    "purpose": "",
+    "alt": "The mechanism of a mechanical metronome with its sliding weight over an engraved scale",
+    "source": "https://images.pexels.com/photos/7220729/pexels-photo-7220729.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/close-up-of-a-moving-metronome-7220729/",
+    "license": "pexels-license",
+    "attribution": "Florian G via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "tempo-markings",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Set as a square-ish figure with a 2px paper edge and no shadow, its warm metal tones left to read against the pale ground, with the caption directly beneath it",
+    "shape": "square figure, no cropping",
+    "caption": "The markings were cut into a plate on the instrument itself, so a word always sat beside a number."
+  },
+  {
+    "path": "/images/practice-desk.png",
+    "subject": "A practice desk at night with one lamp on, a music stand and a metronome in reach",
+    "purpose": "",
+    "alt": "A lit practice desk at night with a music stand and an instrument on it",
+    "source": "https://images.pexels.com/photos/20373260/pexels-photo-20373260.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/drums-in-a-studio-20373260/",
+    "license": "pexels-license",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "how-to-practice",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Set wide and short beside the steps, cropped to the lamp's pool of light on the desk, with a caption under it.",
+    "shape": "wide figure, 2:1 crop",
+    "caption": "The routine is short and the room is ordinary: a lamp, a stand and the click."
+  },
+  {
+    "path": "/images/output-delay.png",
+    "subject": "A pair of wired earbuds plugged into a laptop on a desk, the cable running to the jack",
+    "purpose": "",
+    "alt": "Wired earbuds plugged into a laptop on a desk",
+    "source": "https://images.pexels.com/photos/3747090/pexels-photo-3747090.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/laptop-on-white-table-3747090/",
+    "license": "pexels-license",
+    "attribution": "Polina Zimmerman via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "accuracy-and-limits",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Set as a wide figure beside the accuracy text, cropped to the plug and the jack so the connection is the subject, with the caption beneath it in small ink.",
+    "shape": "wide figure, 2:1 crop",
+    "caption": "The delay the tool measures is the gap between the schedule and what your device actually plays."
+  },
+  {
+    "path": "/images/tapping-hands.png",
+    "subject": "Two hands tapping a steady pulse on a wooden table",
+    "purpose": "",
+    "alt": "Two hands tapping a steady pulse on a wooden table",
+    "source": "https://images.pexels.com/photos/7285226/pexels-photo-7285226.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/close-up-shot-of-a-person-playing-wooden-claves-7285226/",
+    "license": "pexels-license",
+    "attribution": "kaboompics via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/tap-tempo/",
+    "sectionId": "how-to-use",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Set as a wide strip above the steps with the paper edge and a caption beneath, cropped to the hands only.",
+    "shape": "wide figure, 2:1 crop",
+    "caption": "The tap is the beat, not the note: copy the pulse your foot already keeps."
+  },
+  {
+    "path": "/images/entities/tempo-marking-largo.svg",
+    "subject": "Largo",
+    "purpose": "",
+    "alt": "Largo",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "tempo-marking-largo",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/tempo-marking-adagio.svg",
+    "subject": "Adagio",
+    "purpose": "",
+    "alt": "Adagio",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "tempo-marking-adagio",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/tempo-marking-andante.svg",
+    "subject": "Andante",
+    "purpose": "",
+    "alt": "Andante",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "tempo-marking-andante",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/tempo-marking-moderato.svg",
+    "subject": "Moderato",
+    "purpose": "",
+    "alt": "Moderato",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "tempo-marking-moderato",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/tempo-marking-allegro.svg",
+    "subject": "Allegro",
+    "purpose": "",
+    "alt": "Allegro",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "tempo-marking-allegro",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/tempo-marking-presto.svg",
+    "subject": "Presto",
+    "purpose": "",
+    "alt": "Presto",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "tempo-marking-presto",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/saved-practices.svg",
+    "subject": "Saved practices",
+    "purpose": "",
+    "alt": "Saved practices",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "saved-practices",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/recordings-per-month.svg",
+    "subject": "Recordings per month",
+    "purpose": "",
+    "alt": "Recordings per month",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "recordings-per-month",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/library-storage.svg",
+    "subject": "Library storage",
+    "purpose": "",
+    "alt": "Library storage",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "library-storage",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--bg:#F3F4F1;--surface:#fff;--ink:#16181A;--accent:#B3122B}\nbody{background:var(--bg);color:var(--ink);font:400 17px/1.6 'IBM Plex Sans',Arial,sans-serif}\n.btn{height:48px;padding:0 22px;border:0;border-radius:4px;font-weight:600;cursor:pointer}\n.btn-primary{background:var(--accent);color:#fff}\n.btn-primary:hover{background:#961026}\n.btn-primary:active{background:#8A0E22}\n:focus-visible{outline:3px solid var(--accent);outline-offset:2px}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "metronome-tempo",
+    "metronome-meter",
+    "metronome-subdivision",
+    "metronome-latency",
+    "metronome-share",
+    "metronome-bars"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Archivo:wght@400;700&display=swap"],
+  "ogImage": "/images/metronome-hero.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Metronome",
+    "links": [
+      {
+        "label": "Metronome",
+        "href": "/"
+      },
+      {
+        "label": "Tap Tempo",
+        "href": "/tap-tempo/"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      }
+    ]
+  },
+  {
+    "title": "Support",
+    "links": [
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      }
+    ]
+  },
+  {
+    "title": "Legal",
+    "links": [
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      },
+      {
+        "label": "Refunds",
+        "href": "/refund-policy/"
+      },
+      {
+        "label": "Cookies",
+        "href": "/cookies/"
+      }
+    ]
+  }
+],
+  "footerNote": "Metronome is an independent practice tool run by its owner, and is not affiliated with any metronome app or its maker. Tempo marking ranges are rough estimates; the click plays the tempo you set, in your own browser."
+}

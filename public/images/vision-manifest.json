@@ -1,0 +1,143 @@
+{
+  "version": 1,
+  "updatedAt": "2026-11-27T12:30:08.464Z",
+  "assets": {
+    "/images/metronome-hero.png": {
+      "path": "/images/metronome-hero.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Close-up of a hand plucking the strings of an acoustic guitar near the sound hole and fretboard.",
+      "subjectTags": [
+        "acoustic guitar",
+        "hand",
+        "strings",
+        "music practice"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "none",
+      "qualityScore": 94,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-27T12:30:08.464Z",
+      "sourceEtag": "f70d0d580cf9aa83d2b9c18d34bec601"
+    },
+    "/images/metronome-mechanism.png": {
+      "path": "/images/metronome-mechanism.png",
+      "width": 1817,
+      "height": 1300,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A wooden mechanical metronome with its case open, showing a moving pendulum and sliding weight over an engraved tempo scale.",
+      "subjectTags": [
+        "metronome",
+        "pendulum",
+        "tempo scale",
+        "wooden case"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "some",
+      "qualityScore": 93,
+      "suitableRoles": [
+        "hero-subject",
+        "entity-icon",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-27T12:30:08.464Z",
+      "sourceEtag": "43366327635db5d5f9cdf81d312c19ad"
+    },
+    "/images/output-delay.png": {
+      "path": "/images/output-delay.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "Wired black earbuds connected to a laptop on a white desk, with the cable spread across the surface.",
+      "subjectTags": [
+        "wired earbuds",
+        "laptop",
+        "audio cable",
+        "desk"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 90,
+      "suitableRoles": [
+        "atmospheric-background",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-27T12:30:08.464Z",
+      "sourceEtag": "e54169409321bfa831f7d85e790e10ec"
+    },
+    "/images/practice-desk.png": {
+      "path": "/images/practice-desk.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "A dimly lit practice room with electronic drums, a music stand, a lamp, audio equipment, and a metronome.",
+      "subjectTags": [
+        "practice room",
+        "electronic drums",
+        "music stand",
+        "lamp",
+        "metronome"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "atmospheric-background",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-27T12:30:08.464Z",
+      "sourceEtag": "700dcb4bc8ed3254cb38aae6adfc10f3"
+    },
+    "/images/tapping-hands.png": {
+      "path": "/images/tapping-hands.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Close-up of a person's hands holding and tapping two wooden sticks over a table, with a wristwatch visible.",
+      "subjectTags": [
+        "hands",
+        "wooden sticks",
+        "tapping",
+        "wristwatch",
+        "person"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "none",
+      "qualityScore": 89,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media",
+        "decorative-texture"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-27T12:30:08.464Z",
+      "sourceEtag": "5eba1446a20dbaf63c8b261c919be6b8"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-11-27T12:30:08.464Z"
+  }
+}
