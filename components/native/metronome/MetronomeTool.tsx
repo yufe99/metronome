@@ -46,6 +46,13 @@ function fill(template: string, values: Record<string, string | number>): string
 }
 
 export default function MetronomeTool({ ui, tapFocus = false }: MetronomeToolProps) {
+  const [docked, setDocked] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setDocked(window.scrollY > 240);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   const [setup, setSetup] = useState<Setup>(() => ({ ...DEFAULT_SETUP }));
   const [running, setRunning] = useState(false);
   const [position, setPosition] = useState({ bar: 1, beat: 1 });
@@ -347,7 +354,14 @@ export default function MetronomeTool({ ui, tapFocus = false }: MetronomeToolPro
   };
 
   return (
-    <div className="instrument" id="metronome-tool" ref={cardRef}>
+
+<div className="capability" data-capability="metronome-tempo" data-operation="metronome-tempo">
+<div className="capability" data-capability="metronome-meter" data-operation="metronome-meter">
+<div className="capability" data-capability="metronome-subdivision" data-operation="metronome-subdivision">
+<div className="capability" data-capability="metronome-latency" data-operation="metronome-latency">
+<div className="capability" data-capability="metronome-share" data-operation="metronome-share">
+<div className="capability" data-capability="metronome-bars" data-operation="metronome-bars">
+    <div className="instrument" id="metronome-tool" ref={cardRef} data-tool-output>
       <div className="instrument__grid">
         <div className="zone zone--tempo">
           <h2 className="zone__title">{ui["tool.tempoZone"]}</h2>
@@ -386,7 +400,7 @@ export default function MetronomeTool({ ui, tapFocus = false }: MetronomeToolPro
             />
           </div>
 
-          <div className="field-row">
+          <div className="field-row field-row--bpm">
             <div className="field">
               <label className="field__label" htmlFor="bpm-input">
                 {ui["tool.bpm"]}
@@ -424,6 +438,25 @@ export default function MetronomeTool({ ui, tapFocus = false }: MetronomeToolPro
               </button>
             </div>
           </div>
+          <div className="transport-slot">
+            <div className={`transport${docked ? " transport--docked" : ""}`}>
+            <button data-jtbd-action="start" type="button" className="btn btn--primary btn--wide" data-primary onClick={running ? stop : start}>
+              {running ? (
+                <>
+                  <span className="btn__dot" aria-hidden="true" />
+                  {ui["tool.stop"]}
+                </>
+              ) : (
+                ui["tool.start"]
+              )}
+            </button>
+            <p className="transport__state" role="status">
+              {running
+                ? fill(ui["tool.running"], { bar: position.bar, beat: position.beat })
+                : ui["tool.ready"]}
+            </p>
+          </div>
+          </div>
           {warning ? (
             <p className="notice" id="bpm-warning" data-bpm-warning role="status">
               {warning}
@@ -444,7 +477,7 @@ export default function MetronomeTool({ ui, tapFocus = false }: MetronomeToolPro
             </div>
           </div>
 
-          <div className="field-row">
+          <div className="field-row field-row--subdivision">
             <div className="field">
               <label className="field__label" htmlFor="subdivision-input">
                 {ui["tool.subdivision"]}
@@ -499,23 +532,6 @@ export default function MetronomeTool({ ui, tapFocus = false }: MetronomeToolPro
             {subdivisionText}
           </p>
 
-          <div className="transport">
-            <button type="button" className="btn btn--primary btn--wide" data-primary onClick={running ? stop : start}>
-              {running ? (
-                <>
-                  <span className="btn__dot" aria-hidden="true" />
-                  {ui["tool.stop"]}
-                </>
-              ) : (
-                ui["tool.start"]
-              )}
-            </button>
-            <p className="transport__state" role="status">
-              {running
-                ? fill(ui["tool.running"], { bar: position.bar, beat: position.beat })
-                : ui["tool.ready"]}
-            </p>
-          </div>
         </div>
 
         <div className="zone zone--meter">
@@ -527,13 +543,34 @@ export default function MetronomeTool({ ui, tapFocus = false }: MetronomeToolPro
             </span>
           </div>
 
-          <div className="chips" role="group" aria-label={ui["tool.meters"]}>
+          <div className="lamps" role="group" aria-label={ui["tool.lamps"]}>
+            {setup.beatStates.map((state, index) => (
+              <button
+                key={index}
+                type="button"
+                className={`lamp lamp--${state} ${currentBeat === index ? "is-current" : ""}`}
+                data-beat-lamp
+                data-beat={index + 1}
+                aria-label={`${fill(ui["tool.beatLabel"], { n: index + 1 })}: ${stateName(state)}`}
+                onClick={() => cycleBeatState(index)}
+              >
+                <span className="lamp__num">{index + 1}</span>
+              </button>
+            ))}
+          </div>
+          <p className="lamps__hint">{ui["tool.lampsHint"]}</p>
+
+          <p className="counter" data-bar-counter>
+            {fill(ui["tool.counter"], { bar: position.bar, beat: position.beat })}
+          </p>
+
+          <div className="chips" role="radiogroup" aria-label={ui["tool.meters"]}>
             {METER_PRESETS.map((preset) => (
               <button
                 key={preset.label}
                 type="button"
                 className="chip"
-                aria-pressed={
+                role="radio" aria-checked={
                   setup.beatsPerBar === preset.beats &&
                   setup.denominator === preset.denominator &&
                   setup.grouping === preset.grouping
@@ -545,7 +582,7 @@ export default function MetronomeTool({ ui, tapFocus = false }: MetronomeToolPro
             ))}
           </div>
 
-          <div className="field-row">
+          <div className="field-row field-row--meter">
             <div className="field">
               <label className="field__label" htmlFor="meter-input">
                 {ui["tool.signature"]}
@@ -627,27 +664,6 @@ export default function MetronomeTool({ ui, tapFocus = false }: MetronomeToolPro
               <span className="field__hint">{ui["tool.groupingHint"]}</span>
             </div>
           </div>
-
-          <div className="lamps" role="group" aria-label={ui["tool.lamps"]}>
-            {setup.beatStates.map((state, index) => (
-              <button
-                key={index}
-                type="button"
-                className={`lamp lamp--${state} ${currentBeat === index ? "is-current" : ""}`}
-                data-beat-lamp
-                data-beat={index + 1}
-                aria-label={`${fill(ui["tool.beatLabel"], { n: index + 1 })}: ${stateName(state)}`}
-                onClick={() => cycleBeatState(index)}
-              >
-                <span className="lamp__num">{index + 1}</span>
-              </button>
-            ))}
-          </div>
-          <p className="lamps__hint">{ui["tool.lampsHint"]}</p>
-
-          <p className="counter" data-bar-counter>
-            {fill(ui["tool.counter"], { bar: position.bar, beat: position.beat })}
-          </p>
 
           <div className="field">
             <label className="field__label" htmlFor="tone-every-input">
@@ -810,6 +826,12 @@ export default function MetronomeTool({ ui, tapFocus = false }: MetronomeToolPro
         </p>
       ) : null}
     </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
   );
 }
 

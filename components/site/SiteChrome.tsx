@@ -1,47 +1,45 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import type { SiteConfig } from "../../lib/site-config";
 
-interface NavLink {
-  label: string;
-  href: string;
-}
+/**
+ * The shared chrome of the site. The header renders `config.nav` as its one
+ * visible strip, the footer renders `config.footerGroups` so every legal
+ * route stays reachable. The active link comes from the router, so no page
+ * has to pass its own path for `aria-current` to be right.
+ */
+export function SiteHeader({
+  config,
+  currentPath,
+  route,
+}: {
+  config: SiteConfig;
+  currentPath?: string;
+  route?: string;
+}) {
+  const pathname = usePathname();
+  const activePath = currentPath ?? pathname ?? route ?? "/";
+  const links = config.nav ?? [];
 
-interface FooterGroup {
-  title?: string;
-  label?: string;
-  links?: { label: string; href: string }[];
-}
+  const isCurrent = (href: string) => {
+    const clean = href.replace(/\/+$/, "");
+    const current = activePath.replace(/\/+$/, "");
+    return clean === current;
+  };
 
-function navLinks(config: SiteConfig): NavLink[] {
-  return ((config as unknown as { nav?: NavLink[] }).nav ?? []) as NavLink[];
-}
-
-function footerGroups(config: SiteConfig): FooterGroup[] {
-  return ((config as unknown as { footerGroups?: FooterGroup[] }).footerGroups ?? []) as FooterGroup[];
-}
-
-function brandLogo(config: SiteConfig): string {
-  return ((config as unknown as { brandLogo?: string }).brandLogo ?? "") as string;
-}
-
-function footerNote(config: SiteConfig): string {
-  return ((config as unknown as { footerNote?: string }).footerNote ?? "") as string;
-}
-
-function isCurrent(href: string, route: string): boolean {
-  const clean = href.replace(/\/+$/, "");
-  const current = route.replace(/\/+$/, "");
-  if (clean === "") return current === "";
-  return clean === current;
-}
-
-export function SiteHeader({ config, route = "/" }: { config: SiteConfig; route?: string }) {
-  const links = navLinks(config);
   return (
     <header className="site-header">
       <div className="site-header__inner">
         <a className="brand" href="/">
-          {brandLogo(config) ? (
-            <img className="brand__mark" src={brandLogo(config)} alt="" width={28} height={28} />
+          {config.brandLogo ? (
+            <img
+              className="brand-logo"
+              src={config.brandLogo}
+              alt=""
+              width={28}
+              height={28}
+            />
           ) : (
             <span className="brand__mark" aria-hidden="true" />
           )}
@@ -53,7 +51,7 @@ export function SiteHeader({ config, route = "/" }: { config: SiteConfig; route?
               key={link.href}
               className="nav__link"
               href={link.href}
-              aria-current={isCurrent(link.href, route) ? "page" : undefined}
+              aria-current={isCurrent(link.href) ? "page" : undefined}
             >
               {link.label}
             </a>
@@ -70,7 +68,7 @@ export function SiteHeader({ config, route = "/" }: { config: SiteConfig; route?
                 key={link.href}
                 className="mobile-nav__link"
                 href={link.href}
-                aria-current={isCurrent(link.href, route) ? "page" : undefined}
+                aria-current={isCurrent(link.href) ? "page" : undefined}
               >
                 {link.label}
               </a>
@@ -83,8 +81,8 @@ export function SiteHeader({ config, route = "/" }: { config: SiteConfig; route?
 }
 
 export function SiteFooter({ config }: { config: SiteConfig }) {
-  const groups = footerGroups(config);
-  const note = footerNote(config);
+  const groups = config.footerGroups ?? [];
+  const note = config.footerNote ?? "";
   return (
     <footer className="site-footer">
       <div className="container footer__grid">
@@ -95,10 +93,10 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
           </p>
         </div>
         {groups.map((group) => (
-          <div className="footer__group" key={group.title ?? group.label ?? ""}>
-            <h2 className="footer__title">{group.title ?? group.label}</h2>
+          <div className="footer__group" key={group.title}>
+            <h2 className="footer__title">{group.title}</h2>
             <ul className="footer__list">
-              {(group.links ?? []).map((link) => (
+              {group.links.map((link) => (
                 <li key={link.href}>
                   <a href={link.href}>{link.label}</a>
                 </li>

@@ -122,8 +122,8 @@ export default function PricingPlans({ tiers, labels, forLines, savePct, deadlin
           <a
             className="btn btn--primary"
             style={hidden("month")}
-            href="/api/pay/checkout?plan=practice"
-            data-shipsite-checkout
+            href="/contact/?plan=practice"
+           
             data-product="practice"
           >
             {labels.practice}
@@ -131,8 +131,8 @@ export default function PricingPlans({ tiers, labels, forLines, savePct, deadlin
           <a
             className="btn btn--primary"
             style={hidden("year")}
-            href="/api/pay/checkout?plan=practice-annual"
-            data-shipsite-checkout
+            href="/contact/?plan=practice-annual"
+           
             data-product="practice-annual"
           >
             {labels.practice}
@@ -164,8 +164,8 @@ export default function PricingPlans({ tiers, labels, forLines, savePct, deadlin
           <a
             className="btn"
             style={hidden("month")}
-            href="/api/pay/checkout?plan=studio"
-            data-shipsite-checkout
+            href="/contact/?plan=studio"
+           
             data-product="studio"
           >
             {labels.studio}
@@ -173,8 +173,8 @@ export default function PricingPlans({ tiers, labels, forLines, savePct, deadlin
           <a
             className="btn"
             style={hidden("year")}
-            href="/api/pay/checkout?plan=studio-annual"
-            data-shipsite-checkout
+            href="/contact/?plan=studio-annual"
+           
             data-product="studio-annual"
           >
             {labels.studio}

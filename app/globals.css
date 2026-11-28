@@ -128,6 +128,9 @@ img {
   align-items: center;
   gap: 24px;
   min-height: var(--header-h);
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: clamp(16px, 4vw, 32px);
 }
 
 .brand {
@@ -523,11 +526,18 @@ img {
   padding: clamp(28px, 4vw, 44px) 0 0;
 }
 
+/* The instrument card reaches the container's outer edge so that its own
+   padding puts the controls on the same reading edge as the rest of the page. */
+.tool-section__inner {
+  max-width: var(--container);
+  margin-inline: auto;
+}
+
 .instrument {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: clamp(18px, 2.4vw, 28px);
+  padding: clamp(18px, 2.4vw, 28px) 32px;
 }
 
 .instrument__grid {
@@ -1464,4 +1474,234 @@ code {
   .band__photo { display: none; }
   .tool-section { padding-top: 22px; }
   .readout__num { font-size: 52px; }
+}
+
+/* ---------- phone: the instrument keeps the page's own edge ---------- */
+
+@media (max-width: 860px) {
+  .tool-section__inner {
+    padding-inline: clamp(16px, 4vw, 32px);
+  }
+  .instrument {
+    padding: 18px 16px;
+  }
+}
+
+/* ---------- phone: headline, two lines of lede, then the tool ---------- */
+
+@media (max-width: 860px) {
+  .band {
+    padding: 18px 0 20px;
+  }
+  .band__title {
+    font-size: 27px;
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+  .band__lede {
+    font-size: 15.5px;
+    line-height: 1.45;
+    margin-bottom: 12px;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+  .band__meta {
+    margin-top: 12px;
+  }
+  .tool-section {
+    padding-top: 16px;
+  }
+}
+
+/* ---------- tables: the first line never touches the box edge ---------- */
+
+.table-wrap caption {
+  caption-side: top;
+  text-align: left;
+  padding: 12px 16px 8px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ---------- phone: the hero steps aside so the tool's first control is in the upper half ---------- */
+
+@media (max-width: 860px) {
+  .band { padding: 16px 0 18px; }
+  .band__title { font-size: 26px; line-height: 1.1; margin-bottom: 8px; }
+  .band__lede {
+    font-size: 15px;
+    line-height: 1.35;
+    max-height: 4.05em;
+    overflow: hidden;
+  }
+  .band__photo { display: none; }
+  .band__meta { margin-top: 10px; }
+  .tool-section { padding-top: 12px; }
+  .instrument { padding: 14px 14px 16px; }
+  .readout { padding: 12px 14px; }
+  .readout__num { font-size: 46px; }
+}
+
+/* ---------- phone: the tempo controls sit high, the transport in thumb reach ---------- */
+
+@media (max-width: 860px) {
+  :root { --header-h: 52px; }
+
+  /* the hero keeps its approved words; only the space around them tightens */
+  .band { padding: 12px 0 14px; }
+  .band__title { font-size: 24px; line-height: 1.14; margin-bottom: 6px; }
+  .band__lede {
+    font-size: 15px;
+    line-height: 1.35;
+    display: block;
+    -webkit-line-clamp: none;
+    max-height: none;
+  }
+  .band__meta { margin-top: 10px; gap: 8px 10px; }
+  .band__meta .btn { min-height: 44px; }
+
+  .section--lead { padding-top: 16px; }
+  .section__title { font-size: 24px; line-height: 1.14; }
+  .section__lede { font-size: 15px; line-height: 1.4; }
+
+  .tool-section { padding-top: 12px; }
+  .instrument { padding: 14px 14px 16px; }
+
+  /* the tempo zone in the order a thumb works it: number, slider, display */
+  .zone--tempo { display: flex; flex-direction: column; }
+  .zone--tempo > .zone__title { order: 0; }
+  .zone--tempo > .field-row--bpm { order: 1; }
+  .zone--tempo > .sliderblock { order: 2; }
+  .zone--tempo > .readout { order: 3; }
+  .zone--tempo > .notice { order: 4; }
+  .zone--tempo > .tapstrip { order: 5; }
+  .zone--tempo > .field-row--subdivision { order: 6; }
+  .zone--tempo > .field__hint { order: 7; }
+
+  .field-row--bpm {
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+    margin-top: 10px;
+  }
+  .field-row--bpm .field { flex: 1 1 auto; min-width: 0; }
+  .field-row--bpm .stepper { flex: 0 0 auto; margin-top: 0; gap: 6px; }
+  .field-row--bpm .stepper__btn { width: 42px; height: 42px; font-size: 20px; }
+
+  .readout { padding: 10px 12px; }
+  .readout__num { font-size: 40px; }
+  .readout__facts { margin-top: 4px; font-size: 14px; gap: 8px 12px; }
+
+  .sliderblock { margin-top: 12px; }
+  .tapstrip { margin-top: 16px; padding-top: 14px; }
+
+  /* the transport stays in thumb reach while the card scrolls */
+  .transport-slot:has(.transport--docked) { min-height: 104px; }
+  .transport { margin-top: 14px; }
+  .transport--docked {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    margin: 0;
+    padding: 10px 16px 12px;
+    background: var(--surface);
+    box-shadow: 0 -10px 26px rgba(20, 22, 26, 0.10);
+  }
+  .transport--docked .transport__state { color: var(--ink-soft); }
+  .zone--tempo > .transport-slot { order: 4; }
+  .transport .btn { flex: 1 1 auto; }
+  body { padding-bottom: 96px; }
+}
+
+/* ---------- phone: the headline is one block, the tool is the next thing ---------- */
+
+@media (max-width: 860px) {
+  .band { padding: 10px 0 12px; }
+  .band h1 {
+    max-width: none;
+    font-size: 25px;
+    line-height: 1.12;
+    margin-bottom: 6px;
+  }
+  .band__lede {
+    font-size: 15px;
+    line-height: 1.35;
+    margin-top: 10px;
+  }
+  .band__meta { margin-top: 10px; gap: 8px; }
+  .band__meta .btn {
+    font-size: 14px;
+    padding: 0 14px;
+    min-height: 44px;
+  }
+
+  .section--lead { padding-top: 12px; }
+  .section__title { font-size: 24px; line-height: 1.12; }
+  .section__lede {
+    font-size: 14.5px;
+    line-height: 1.35;
+    margin-top: 10px;
+  }
+
+  .tool-section { padding-top: 10px; }
+  .instrument { padding: 12px 12px 14px; }
+  .zone--tempo > .zone__title { margin-bottom: 6px; }
+  .field-row--bpm { margin-top: 6px; }
+}
+
+@media (max-width: 860px) {
+  .band { padding: 8px 0 10px; }
+  .band__meta { margin-top: 8px; }
+  .section--lead { padding-top: 10px; }
+  .section--lead .section__lede { margin-top: 8px; }
+  .section__title { font-size: 23px; }
+  .tool-section { padding-top: 8px; }
+  .instrument { padding: 10px 12px 14px; }
+  .zone--tempo > .zone__title { margin-bottom: 4px; }
+  .field-row--bpm { margin-top: 4px; }
+}
+
+/* ---------- desktop: the whole loop in one screen ---------- */
+
+@media (min-width: 861px) {
+  .band { padding: 34px 0 38px; }
+  .band h1 {
+    font-size: clamp(32px, 3.2vw, 44px);
+    line-height: 1.08;
+    max-width: 24ch;
+    margin-bottom: 10px;
+  }
+  .band__lede {
+    font-size: 17px;
+    line-height: 1.5;
+    max-width: 62ch;
+    margin-top: 0;
+  }
+  .band__meta { margin-top: 14px; }
+  .band__photo { height: 190px; }
+}
+
+/* ---------- the beat lamps sit with the meter they belong to ---------- */
+
+@media (max-width: 860px) {
+  .zone--meter { display: flex; flex-direction: column; }
+  .zone--meter > .zone__title { order: 0; }
+  .zone--meter > .readout { order: 1; }
+  .zone--meter > .lamps { order: 2; }
+  .zone--meter > .lamps__hint { order: 3; }
+  .zone--meter > .counter { order: 4; }
+  .zone--meter > .chips { order: 5; }
+  .zone--meter > .field-row--meter { order: 6; }
+}
+
+/* ---------- tables keep their first line off the box edge ---------- */
+
+.table-wrap { padding-top: 6px; }
+
+/* The six capability surfaces are logical groupings of one instrument card. */
+.capability {
+  display: block;
+  width: 100%;
 }

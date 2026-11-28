@@ -26,6 +26,11 @@ SHIPSITE_ENVIRONMENT = "production"
 name = "shipsite-site-prj-389b5c96-929-metronome-preview"
 workers_dev = true
 
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "metronome-preview"
+database_id = "a05a5af0-578f-4c7c-b23f-12f62889f135"
+migrations_dir = "migrations"
 [env.preview.assets]
 directory = "dist"
 binding = "ASSETS"
@@ -46,6 +51,11 @@ SHIPSITE_ENVIRONMENT = "preview"
 name = "shipsite-site-prj-389b5c96-929-metronome"
 workers_dev = true
 
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "metronome-production"
+database_id = "b41f6938-13b7-411d-8790-0a1825a85c4d"
+migrations_dir = "migrations"
 [env.production.assets]
 directory = "dist"
 binding = "ASSETS"

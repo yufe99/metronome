@@ -43,11 +43,9 @@ export default function ContactPage({
           </div>
         </section>
 
-        <div className="container">
-          {(page.sections ?? []).map((section) => (
-            <SectionView key={section.id ?? section.title} section={section} />
-          ))}
-        </div>
+        {(page.sections ?? []).map((section) => (
+          <SectionView key={section.id ?? section.title} section={section} />
+        ))}
 
         <FaqView faq={page.faq} />
       </main>

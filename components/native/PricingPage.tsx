@@ -62,7 +62,7 @@ export default function PricingPage({
 
   const ctas: LocalCta[] = (content.ctas ?? []).map((cta) =>
     cta.action === "checkout" && cta.product
-      ? { ...cta, href: `/api/pay/checkout?plan=${cta.product}` }
+      ? { ...cta, href: `/contact/?plan=${cta.product}` }
       : cta,
   );
 
@@ -88,7 +88,7 @@ export default function PricingPage({
         <section className="section section--surface" id="plans">
           <div className="container">
             <h2>{plansSection?.title}</h2>
-            {plansSection?.body ? <p className="lead">{plansSection.body}</p> : null}
+            {plansSection?.body ? <p className="lead"><InlineText text={plansSection.body} /></p> : null}
             <PricingPlans
               tiers={PLAN_TIERS}
               labels={labels}
@@ -109,7 +109,7 @@ export default function PricingPage({
               <section className="section section--surface" id="faq" key="faq">
                 <div className="container">
                   {section.title ? <h2>{section.title}</h2> : null}
-                  {section.body ? <p className="lead">{section.body}</p> : null}
+                  {section.body ? <p className="lead"><InlineText text={section.body} /></p> : null}
                   <div className="faq">
                     {(content.faq ?? []).map((item) => (
                       <div className="faq__item" key={item.question}>

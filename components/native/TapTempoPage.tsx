@@ -31,16 +31,14 @@ export default function TapTempoPage({
         </section>
 
         <section className="tool-section" id="tool">
-          <div className="container">
+          <div className="tool-section__inner">
             <MetronomeTool ui={ui} tapFocus />
           </div>
         </section>
 
-        <div className="container">
-          {(page.sections ?? []).map((section) => (
-            <SectionView key={section.id ?? section.title} section={section} />
-          ))}
-        </div>
+        {(page.sections ?? []).map((section) => (
+          <SectionView key={section.id ?? section.title} section={section} />
+        ))}
 
         <FaqView faq={page.faq} />
       </main>
