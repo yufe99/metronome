@@ -1,1 +1,8 @@
-{}
+{
+  "/images/metronome-hero.png": {
+    "src": "/images/derived/share/metronome-hero.e85b69a8.1200x630.jpg",
+    "width": 1200,
+    "height": 630,
+    "sha": "e85b69a89712f2ee6445c69442cdbff01eff529bd5ae7d33ab0c15c8ea425a48"
+  }
+}

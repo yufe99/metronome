@@ -1,54 +1,95 @@
-// The words the site's own code writes, in every language the site serves.
-//
-// Page copy lives in content/*.json. Everything else a visitor reads comes
-// from here: a tool's labels, buttons, placeholders, progress and result
-// states, error messages and their fixes, aria-labels, the header's and the
-// footer's own words. A component never writes a sentence inline.
-//
-// How a page uses it: the page (a server component) knows its language
-// (the resolved locale's code, or siteConfig.language) and passes
-// `uiStringsFor(language)` to its "use client" tool as a prop; the tool
-// renders `t.someKey`. This module imports nothing, so a client component
-// that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
+// Every word the site's own code shows a visitor lives here, keyed by string.
+// Client components receive this map as a prop and never import lib/site-config.
+export type UiStrings = Record<string, string>;
 
-/** Every string the site's code uses, in the primary language. */
-const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
-} satisfies Record<string, string>;
+const EN: UiStrings = {
+  "chrome.skip": "Skip to the metronome",
+  "chrome.menu": "Menu",
+  "chrome.close": "Close",
 
-export type UiStringKey = keyof typeof primary;
-export type UiStrings = Record<UiStringKey, string>;
+  "tool.tempoZone": "Tempo",
+  "tool.meterZone": "Meter and position",
+  "tool.start": "Start the click",
+  "tool.stop": "Stop the click",
+  "tool.ready": "Ready. The click starts from beat 1.",
+  "tool.running": "Running · Bar {bar} · Beat {beat}",
+  "tool.bpm": "Beats per minute",
+  "tool.perBeat": "per beat",
+  "tool.sliderLabel": "Tempo slider",
+  "tool.slowerBy5": "Five beats per minute slower",
+  "tool.slowerBy1": "One beat per minute slower",
+  "tool.fasterBy1": "One beat per minute faster",
+  "tool.fasterBy5": "Five beats per minute faster",
+  "tool.tap": "Tap",
+  "tool.tapHint": "Tap three times and the tempo appears.",
+  "tool.taps": "Taps {n}",
+  "tool.spread": "Spread {n} ms",
+  "tool.soundOn": "Sound on",
+  "tool.soundOff": "Sound off",
+  "tool.soundBlocked": "The browser is holding the sound back. Press Start once, or switch on silent lights.",
+  "tool.silentLights": "Silent lights",
+  "tool.mute": "Mute the click",
+  "tool.timbre": "Click sound",
+  "tool.volume": "Volume",
+  "tool.more": "More options",
+  "tool.keys": "Space starts and stops the click, the arrow keys change the tempo by 1, Shift with an arrow by 5, T taps and M mutes.",
+  "tool.themeLight": "Light",
+  "tool.themeDark": "Dark",
+  "tool.fullscreen": "Full-screen practice view",
+  "tool.exitFullscreen": "Leave full screen",
+  "tool.latency": "Audio latency",
+  "tool.latencyText": "{n} ms output delay, so the click is shifted {n} ms earlier and lands with what you hear.",
+  "tool.measure": "Measure",
+  "tool.calibrationTap": "Tap with the click",
+  "tool.calibrationHint": "Start the click, tap along with it, and the offset is measured.",
+  "tool.share": "Share this setup",
+  "tool.copyLink": "Copy link",
+  "tool.copied": "Link copied",
+  "tool.plateCaption": "The Maelzel scale, with the pointer on your tempo.",
+  "tool.lamps": "Beat lamps",
+  "tool.lampsHint": "Beat 1 carries the accent. Choose a lamp to change that beat.",
+  "tool.beatLabel": "Beat {n}",
+  "tool.beatAccent": "Accent",
+  "tool.beatNormal": "Normal",
+  "tool.beatSoft": "Soft",
+  "tool.beatSilent": "Silent",
+  "tool.counter": "Bar {bar} · Beat {beat}",
+  "tool.tone": "Change tone every {n} bars",
+  "tool.toneSame": "Same tone every bar",
+  "tool.toneEvery": "Change the tone every N bars",
+  "tool.meters": "Common meters",
+  "tool.customMeter": "Custom meter",
+  "tool.beats": "Beats",
+  "tool.beatUnit": "Beat unit",
+  "tool.grouping": "Grouping",
+  "tool.groupingHint": "For example 2+2+3",
+  "tool.signature": "Signature",
+  "tool.subdivision": "Subdivision",
+  "tool.swing": "Swing",
+  "tool.swingHint": "50% to 75%",
+  "tool.subNone": "Quarter notes — 1 click per beat",
+  "tool.subEighth": "Eighth notes — 2 clicks per beat",
+  "tool.subTriplet": "Triplets — 3 clicks per beat",
+  "tool.subSixteenth": "Sixteenth notes — 4 clicks per beat",
+  "tool.subSwing": "Swung eighth notes — 2 clicks per beat, {n}% swing",
+  "tool.optNone": "None",
+  "tool.optEighth": "Eighth notes",
+  "tool.optTriplet": "Triplets",
+  "tool.optSixteenth": "Sixteenth notes",
+  "tool.optSwing": "Swing",
+  "tool.tempoMarks": "Tempo markings",
+  "tool.timbre.0": "Wood block",
+  "tool.timbre.1": "Cowbell",
+  "tool.timbre.2": "Rim click",
+  "tool.timbre.3": "Key click",
+  "tool.timbre.4": "Marimba",
+  "tool.timbre.5": "Digital beep",
 
-/** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word: its examples, units and
- * genres are the ones its visitors know. A key left out shows the primary
- * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
+  "pricing.ctaFree": "Open the free metronome",
+  "pricing.ctaPractice": "Start the Practice plan",
+  "pricing.ctaStudio": "Start the Studio plan",
 };
 
-/** The strings of one language, the primary text filling any key it lacks. */
 export function uiStringsFor(language: string): UiStrings {
-  const code = (language || "").trim().toLowerCase();
-  const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
-  return { ...primary, ...own } as UiStrings;
-}
-
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
-export function formatMessage(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
-}
-
-/** A number as this language writes it (1,234.5 or 1.234,5). */
-export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
-  return new Intl.NumberFormat(language || "en", options).format(value);
-}
-
-/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
-export function formatPrice(amount: number, currency: string, language: string): string {
-  return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
+  return EN;
 }
