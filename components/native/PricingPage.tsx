@@ -72,8 +72,8 @@ export default function PricingPage({
   // Sales are paused: no plan can be bought, so the hero offers the free
   // metronome as its one action and the two paid tiers as waitlist links.
   const ctas: LocalCta[] = (content.ctas ?? []).map((cta) => {
-    if (cta.action === "checkout" && cta.product) {
-      const plan = cta.product === "studio" ? "studio" : "practice";
+    if (cta.product === "practice" || cta.product === "studio") {
+      const plan = cta.product;
       return {
         label: plan === "studio" ? labels.studio : labels.practice,
         href: `/contact/?plan=${plan}`,

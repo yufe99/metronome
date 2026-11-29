@@ -11,19 +11,17 @@
     },
     {
       "label": "Start the Practice plan",
-      "href": "/pricing/",
+      "href": "#plans",
       "primary": true,
-      "action": "checkout",
-      "product": "practice",
-      "provider": "stripe"
+      "action": "link",
+      "product": "practice"
     },
     {
       "label": "Start the Studio plan",
-      "href": "/pricing/",
+      "href": "#plans",
       "primary": false,
-      "action": "checkout",
-      "product": "studio",
-      "provider": "stripe"
+      "action": "link",
+      "product": "studio"
     }
   ],
   "sections": [
