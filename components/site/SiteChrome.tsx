@@ -1,0 +1,124 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+import type { SiteConfig } from "../../lib/site-config";
+
+/**
+ * The shared chrome of the site. The header renders `config.nav` as its one
+ * visible strip, the footer renders `config.footerGroups` so every legal
+ * route stays reachable. The active link comes from the router, so no page
+ * has to pass its own path for `aria-current` to be right.
+ */
+export function SiteHeader({
+  config,
+  currentPath,
+  route,
+}: {
+  config: SiteConfig;
+  currentPath?: string;
+  route?: string;
+}) {
+  const pathname = usePathname();
+  const activePath = currentPath ?? pathname ?? route ?? "/";
+  const links = config.nav ?? [];
+
+  const isCurrent = (href: string) => {
+    const clean = href.replace(/\/+$/, "");
+    const current = activePath.replace(/\/+$/, "");
+    return clean === current;
+  };
+
+  return (
+    <header className="site-header">
+      <div className="site-header__inner">
+        <a className="brand" href="/">
+          {config.brandLogo ? (
+            <img
+              className="brand-logo"
+              src={config.brandLogo}
+              alt=""
+              width={28}
+              height={28}
+            />
+          ) : (
+            <span className="brand__mark" aria-hidden="true" />
+          )}
+          <span className="brand__name">Metronome</span>
+        </a>
+        <nav className="nav" aria-label="Primary">
+          {links.map((link) => (
+            <a
+              key={link.href}
+              className="nav__link"
+              href={link.href}
+              aria-current={isCurrent(link.href) ? "page" : undefined}
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
+        <a className="header-action" href="/tap-tempo/">
+          Tap tempo
+        </a>
+        <details className="menu-toggle">
+          <summary className="btn btn--small">Menu</summary>
+          <div className="mobile-nav">
+            {links.map((link) => (
+              <a
+                key={link.href}
+                className="mobile-nav__link"
+                href={link.href}
+                aria-current={isCurrent(link.href) ? "page" : undefined}
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
+        </details>
+      </div>
+    </header>
+  );
+}
+
+export function SiteFooter({ config }: { config: SiteConfig }) {
+  const groups = config.footerGroups ?? [];
+  const note = config.footerNote ?? "";
+  return (
+    <footer className="site-footer">
+      <div className="container footer__grid">
+        <div className="footer__brand">
+          <span className="brand__name">Metronome</span>
+          <p className="footer__blurb">
+            A metronome that runs in your browser. No account, no ads, and the click never leaves the page.
+          </p>
+        </div>
+        {groups.map((group) => (
+          <div className="footer__group" key={group.title}>
+            <h2 className="footer__title">{group.title}</h2>
+            <ul className="footer__list">
+              {group.links.map((link) => (
+                <li key={link.href}>
+                  <a href={link.href}>{link.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <div className="container footer__bottom">
+        {note ? <p className="footer__note">{note}</p> : null}
+        <p className="footer__note">
+          Built with <a href="https://shipsite.ai">ShipSite</a>
+        </p>
+      </div>
+    </footer>
+  );
+}
+
+export function SkipLink() {
+  return (
+    <a className="skip-link" href="#main">
+      Skip to the metronome
+    </a>
+  );
+}

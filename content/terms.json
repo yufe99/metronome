@@ -1,0 +1,114 @@
+{
+  "title": "Terms of Use — Metronome",
+  "description": "The rules for using Metronome: what the service does, what an account is for, and how paid plans, renewal and billing work.",
+  "h1": "Terms of Use",
+  "heroText": "Metronome is an independent site run by its owner. These terms cover the metronome itself, the account a paid plan needs, and the billing behind it.",
+  "ctas": [
+    {
+      "label": "Open the metronome",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-the-service-does",
+      "title": "What the service does",
+      "body": "The service is a metronome: a click track at a tempo you set, with a time signature, per-beat accents and subdivisions.",
+      "items": [
+        {
+          "title": "The click track",
+          "body": "A steady beat from 10 to 1000 BPM, with the beat lamp showing your place in the bar and a counter for bars and beats."
+        },
+        {
+          "title": "Time signature and accents",
+          "body": "Any time signature, including odd meters such as 7/8, with each beat set to accented, normal, soft or silent and an accented downbeat on the first beat."
+        },
+        {
+          "title": "Subdivisions",
+          "body": "Eighth notes, triplets, sixteenth notes and swing between the beats, with the swing amount chosen as a percentage."
+        },
+        {
+          "title": "Tempo marking and ramps",
+          "body": "A tempo marking such as a quarter note at 60 is a number you read from the score and set yourself. The service holds one tempo for a run: there is no tempo ramp."
+        }
+      ]
+    },
+    {
+      "id": "your-account",
+      "title": "Your account",
+      "body": "An account exists for a paid plan and for the messages you send. It is not needed to use the metronome.",
+      "items": [
+        {
+          "title": "Keep access to yourself",
+          "body": "The email address on an account is yours. Do not share a sign-in with someone you would not hand your recordings to."
+        },
+        {
+          "title": "Your content stays yours",
+          "body": "Saved practices, practice takes and library files remain your material. No rights over them are claimed here, and they are not published or shared."
+        }
+      ]
+    },
+    {
+      "id": "billing-and-plans",
+      "title": "Billing and plans",
+      "body": "Paid plans are billed in advance, monthly or yearly, and renew until they are stopped. The [pricing page](/pricing/) lists what each plan includes.",
+      "items": [
+        {
+          "title": "Renewal",
+          "body": "A plan renews at the same price on the same date each period, until it is stopped from the account page."
+        },
+        {
+          "title": "Stopping a plan",
+          "body": "Stopping takes effect at the end of the period already paid for. A payment already made is handled as described on the [refund and cancellation policy](/refund-policy/)."
+        },
+        {
+          "title": "Introductory prices",
+          "body": "There is no free trial. An introductory price applies to a first paid month, to new customers only, and lasts until the date shown on the pricing page."
+        }
+      ]
+    },
+    {
+      "id": "limits-and-termination",
+      "title": "Limits and ending the service",
+      "body": "Two honest limits: the accuracy depends on the browser and audio device you use, and the service can change.",
+      "items": [
+        {
+          "title": "Timing depends on your device",
+          "body": "Audio output latency differs between laptops, phones and headphones. The metronome measures and corrects for it, but cannot make a worn-out speaker accurate."
+        },
+        {
+          "title": "No promise of continuous availability",
+          "body": "The site is offered as it is, without a promise that it will be reachable at every moment of the day."
+        },
+        {
+          "title": "Ending the service",
+          "body": "Features may change or be withdrawn, and an account used to break the law or to abuse the service may be closed."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of Use — Metronome",
+    "url": "https://site.example/terms/",
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Metronome",
+          "item": "https://site.example/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Terms",
+          "item": "https://site.example/terms/"
+        }
+      ]
+    }
+  }
+}

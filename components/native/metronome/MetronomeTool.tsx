@@ -1,0 +1,1242 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { UiStrings } from "../../../lib/ui-strings";
+
+type BeatState = "accent" | "normal" | "soft" | "silent";
+type Subdivision = "none" | "eighth" | "triplet" | "sixteenth" | "swing";
+
+interface Setup {
+  bpm: number;
+  beatsPerBar: number;
+  denominator: number;
+  grouping: string;
+  beatStates: BeatState[];
+  subdivision: Subdivision;
+  swingPercent: number;
+  toneEveryBars: number;
+  tone: number;
+  timbre: number;
+  volume: number;
+  muted: boolean;
+  silentLamps: boolean;
+  latencyMs: number;
+}
+
+const BPM_MIN = 10;
+const BPM_MAX = 1000;
+const DEFAULT_BPM = 120;
+
+const METER_PRESETS: { label: string; beats: number; denominator: number; grouping: string }[] = [
+  { label: "2/4", beats: 2, denominator: 4, grouping: "" },
+  { label: "3/4", beats: 3, denominator: 4, grouping: "" },
+  { label: "4/4", beats: 4, denominator: 4, grouping: "" },
+  { label: "5/4", beats: 5, denominator: 4, grouping: "" },
+  { label: "6/8", beats: 6, denominator: 8, grouping: "2+2+2" },
+  { label: "7/8", beats: 7, denominator: 8, grouping: "2+2+3" },
+  { label: "9/8", beats: 9, denominator: 8, grouping: "3+3+3" },
+  { label: "12/8", beats: 12, denominator: 8, grouping: "3+3+3+3" },
+  { label: "5/8", beats: 5, denominator: 8, grouping: "2+3" },
+  { label: "7/16", beats: 7, denominator: 16, grouping: "2+2+3" },
+  { label: "2/2", beats: 2, denominator: 2, grouping: "" },
+  { label: "4/2", beats: 4, denominator: 2, grouping: "" },
+];
+
+const TEMPO_MARKS: { name: string; min: number; max: number }[] = [
+  { name: "Largo", min: 10, max: 59 },
+  { name: "Adagio", min: 60, max: 75 },
+  { name: "Andante", min: 76, max: 107 },
+  { name: "Moderato", min: 108, max: 119 },
+  { name: "Allegro", min: 120, max: 167 },
+  { name: "Presto", min: 168, max: 199 },
+  { name: "Prestissimo", min: 200, max: 1000 },
+];
+
+const TEMPO_PRESETS: { name: string; bpm: number }[] = [
+  { name: "Largo", bpm: 60 },
+  { name: "Adagio", bpm: 72 },
+  { name: "Andante", bpm: 90 },
+  { name: "Moderato", bpm: 112 },
+  { name: "Allegro", bpm: 132 },
+  { name: "Presto", bpm: 184 },
+];
+
+const TIMBRES: { wave: OscillatorType; freq: number; decay: number }[] = [
+  { wave: "square", freq: 1180, decay: 0.06 },
+  { wave: "square", freq: 820, decay: 0.12 },
+  { wave: "triangle", freq: 2400, decay: 0.045 },
+  { wave: "sine", freq: 1760, decay: 0.05 },
+  { wave: "sine", freq: 660, decay: 0.18 },
+  { wave: "square", freq: 1980, decay: 0.09 },
+];
+
+const BEAT_STATES: BeatState[] = ["accent", "normal", "soft", "silent"];
+
+function fill(template: string, values: Record<string, string | number>): string {
+  return template.replace(/\{(\w+)\}/g, (match, key) =>
+    key in values ? String(values[key]) : match,
+  );
+}
+
+function clampBpm(value: number): number {
+  if (!Number.isFinite(value)) return DEFAULT_BPM;
+  return Math.min(BPM_MAX, Math.max(BPM_MIN, Math.round(value)));
+}
+
+function tempoMarking(bpm: number): string {
+  const mark = TEMPO_MARKS.find((entry) => bpm >= entry.min && bpm <= entry.max);
+  return mark ? mark.name : "Allegro";
+}
+
+function formatSignature(beats: number, denominator: number): string {
+  return `${beats}/${denominator}`;
+}
+
+function parseSignature(text: string): { beats: number; denominator: number } | null {
+  const match = /^(\d{1,2})\s*\/\s*(\d{1,2})$/.exec(text.trim());
+  if (!match) return null;
+  const beats = Number(match[1]);
+  const denominator = Number(match[2]);
+  if (!Number.isFinite(beats) || !Number.isFinite(denominator)) return null;
+  if (beats < 1 || beats > 16) return null;
+  if (![2, 4, 8, 16].includes(denominator)) return null;
+  return { beats, denominator };
+}
+
+function defaultSetup(): Setup {
+  return {
+    bpm: DEFAULT_BPM,
+    beatsPerBar: 4,
+    denominator: 4,
+    grouping: "",
+    beatStates: ["accent", "normal", "normal", "normal"],
+    subdivision: "none",
+    swingPercent: 50,
+    toneEveryBars: 4,
+    tone: 0,
+    timbre: 0,
+    volume: 0.8,
+    muted: false,
+    silentLamps: false,
+    latencyMs: 0,
+  };
+}
+
+function subdivisionOffsets(subdivision: Subdivision, swingPercent: number): number[] {
+  switch (subdivision) {
+    case "eighth":
+      return [0, 0.5];
+    case "triplet":
+      return [0, 1 / 3, 2 / 3];
+    case "sixteenth":
+      return [0, 0.25, 0.5, 0.75];
+    case "swing": {
+      const ratio = Math.min(0.75, Math.max(0.5, swingPercent / 100));
+      return [0, ratio];
+    }
+    default:
+      return [0];
+  }
+}
+
+function subdivisionClicks(subdivision: Subdivision): number {
+  switch (subdivision) {
+    case "eighth":
+    case "swing":
+      return 2;
+    case "triplet":
+      return 3;
+    case "sixteenth":
+      return 4;
+    default:
+      return 1;
+  }
+}
+
+export default function MetronomeTool({
+  ui,
+  tapFocus = false,
+}: {
+  ui: UiStrings;
+  tapFocus?: boolean;
+}) {
+  const [setup, setSetup] = useState<Setup>(defaultSetup);
+  const [bpmText, setBpmText] = useState(String(DEFAULT_BPM));
+  const [signatureText, setSignatureText] = useState("4/4");
+  const [beatsText, setBeatsText] = useState("4");
+  const [denominator, setDenominator] = useState(4);
+  const [groupingText, setGroupingText] = useState("");
+  const [running, setRunning] = useState(false);
+  const [position, setPosition] = useState({ bar: 1, beat: 1 });
+  const [tapCount, setTapCount] = useState(0);
+  const [tapSpread, setTapSpread] = useState<number | null>(null);
+  const [copied, setCopied] = useState(false);
+  const [warning, setWarning] = useState<string | null>(null);
+  const [docked, setDocked] = useState(false);
+  const [soundState, setSoundState] = useState<"on" | "off" | "blocked">("off");
+  const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [fullScreen, setFullScreen] = useState(false);
+  const [calibrationTaps, setCalibrationTaps] = useState(0);
+
+  const setupRef = useRef(setup);
+  setupRef.current = setup;
+  const cardRef = useRef<HTMLDivElement | null>(null);
+  const ctxRef = useRef<AudioContext | null>(null);
+  const masterRef = useRef<GainNode | null>(null);
+  const timerRef = useRef<number | null>(null);
+  const nextBeatTimeRef = useRef(0);
+  const positionRef = useRef({ bar: 1, beat: 1 });
+  const tapTimesRef = useRef<number[]>([]);
+  const clickTimesRef = useRef<number[]>([]);
+
+  /* ------------------------------------------------------------------ tempo */
+
+  const setBpm = useCallback((value: number, silent = false) => {
+    const clamped = clampBpm(value);
+    setBpmText(String(clamped));
+    setSetup((previous) => ({ ...previous, bpm: clamped }));
+    if (!silent) {
+      if (Number.isFinite(value) && value > BPM_MAX) {
+        setWarning(
+          fill(ui["tool.outOfRange"] ?? "BPM above {max} is out of range, so {max} is used.", {
+            max: BPM_MAX,
+          }),
+        );
+      } else if (Number.isFinite(value) && value < BPM_MIN) {
+        setWarning(
+          fill(ui["tool.underRange"] ?? "BPM below {min} is out of range, so {min} is used.", {
+            min: BPM_MIN,
+          }),
+        );
+      } else {
+        setWarning(null);
+      }
+    }
+  }, [ui]);
+
+  const nudge = useCallback(
+    (delta: number) => {
+      setBpm(setupRef.current.bpm + delta);
+    },
+    [setBpm],
+  );
+
+  /* ------------------------------------------------------------------ meter */
+
+  const applySignature = useCallback(
+    (beats: number, den: number, grouping: string) => {
+      const nextStates: BeatState[] = [];
+      for (let index = 0; index < beats; index += 1) {
+        nextStates.push(setupRef.current.beatStates[index] ?? "normal");
+      }
+      if (nextStates.length > 0) nextStates[0] = "accent";
+      setSetup((previous) => ({
+        ...previous,
+        beatsPerBar: beats,
+        denominator: den,
+        grouping,
+        beatStates: nextStates,
+      }));
+      setSignatureText(formatSignature(beats, den));
+      setBeatsText(String(beats));
+      setDenominator(den);
+      setGroupingText(grouping);
+    },
+    [],
+  );
+
+  const cycleBeatState = useCallback((index: number) => {
+    setSetup((previous) => {
+      const states = [...previous.beatStates];
+      const position = BEAT_STATES.indexOf(states[index] ?? "normal");
+      states[index] = BEAT_STATES[(position + 1) % BEAT_STATES.length];
+      return { ...previous, beatStates: states };
+    });
+  }, []);
+
+  const meterValue = useMemo(() => {
+    const preset = METER_PRESETS.find(
+      (entry) =>
+        entry.beats === setup.beatsPerBar &&
+        entry.denominator === setup.denominator &&
+        entry.grouping === setup.grouping,
+    );
+    return preset ? preset.label : "custom";
+  }, [setup.beatsPerBar, setup.denominator, setup.grouping]);
+
+  /* ------------------------------------------------------------------ audio */
+
+  const ensureContext = useCallback(async () => {
+    if (typeof window === "undefined") return null;
+    const Ctor =
+      window.AudioContext ??
+      (window as unknown as { webkitAudioContext?: typeof AudioContext })
+        .webkitAudioContext;
+    if (!Ctor) return null;
+    if (!ctxRef.current) {
+      try {
+        ctxRef.current = new Ctor();
+        masterRef.current = ctxRef.current.createGain();
+        masterRef.current.gain.value = 0.9;
+        masterRef.current.connect(ctxRef.current.destination);
+      } catch {
+        ctxRef.current = null;
+        return null;
+      }
+    }
+    if (ctxRef.current.state === "suspended") {
+      try {
+        await ctxRef.current.resume();
+      } catch {
+        /* the browser keeps it suspended until a gesture lands */
+      }
+    }
+    setSoundState(ctxRef.current.state === "running" ? "on" : "blocked");
+    return ctxRef.current;
+  }, []);
+
+  const scheduleBeat = useCallback((time: number) => {
+    const ctx = ctxRef.current;
+    const master = masterRef.current;
+    if (!ctx || !master) return;
+    const current = setupRef.current;
+    const beatDuration = 60 / current.bpm;
+    const beatIndex = positionRef.current.beat - 1;
+    const state: BeatState = current.beatStates[beatIndex] ?? "normal";
+    const accent = state === "accent";
+    const offsets = subdivisionOffsets(current.subdivision, current.swingPercent);
+    const toneIndex =
+      current.toneEveryBars > 0
+        ? Math.floor((positionRef.current.bar - 1) / current.toneEveryBars) % TIMBRES.length
+        : 0;
+    const timbre = TIMBRES[(current.tone + toneIndex) % TIMBRES.length];
+    const volume = current.muted ? 0 : current.volume;
+    const level = state === "silent" ? 0 : volume * (accent ? 0.9 : state === "soft" ? 0.28 : 0.62);
+
+    offsets.forEach((offset, index) => {
+      const raw = time + offset * beatDuration - current.latencyMs / 1000;
+      const when = Math.max(raw, ctx.currentTime + 0.005);
+      if (level > 0) {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = timbre.wave;
+        osc.frequency.setValueAtTime(timbre.freq, when);
+        if (accent && index === 0) {
+          osc.frequency.exponentialRampToValueAtTime(timbre.freq * 0.6, when + 0.05);
+        }
+        gain.gain.setValueAtTime(0.0001, when);
+        gain.gain.exponentialRampToValueAtTime(level, when + 0.003);
+        gain.gain.exponentialRampToValueAtTime(0.0001, when + timbre.decay);
+        osc.connect(gain);
+        gain.connect(master);
+        osc.start(when);
+        osc.stop(when + timbre.decay + 0.05);
+      }
+    });
+
+    const delay = Math.max(0, (time - current.latencyMs / 1000 - ctx.currentTime) * 1000);
+    const shown = { ...positionRef.current };
+    window.setTimeout(() => {
+      setPosition(shown);
+    }, delay);
+
+    const nextBeat = shown.beat + 1;
+    if (nextBeat > current.beatsPerBar) {
+      positionRef.current = { bar: shown.bar + 1, beat: 1 };
+    } else {
+      positionRef.current = { bar: shown.bar, beat: nextBeat };
+    }
+  }, []);
+
+  const stop = useCallback(() => {
+    if (timerRef.current !== null) {
+      window.clearInterval(timerRef.current);
+      timerRef.current = null;
+    }
+    setRunning(false);
+  }, []);
+
+  const start = useCallback(async () => {
+    const ctx = await ensureContext();
+    if (!ctx) {
+      setSoundState("blocked");
+      return;
+    }
+    positionRef.current = { bar: 1, beat: 1 };
+    setPosition({ bar: 1, beat: 1 });
+    nextBeatTimeRef.current = ctx.currentTime + 0.1;
+    if (timerRef.current !== null) window.clearInterval(timerRef.current);
+    timerRef.current = window.setInterval(() => {
+      const audio = ctxRef.current;
+      if (!audio) return;
+      const beatDuration = 60 / setupRef.current.bpm;
+      while (nextBeatTimeRef.current < audio.currentTime + 0.15) {
+        scheduleBeat(nextBeatTimeRef.current);
+        nextBeatTimeRef.current += beatDuration;
+      }
+    }, 25);
+    setRunning(true);
+  }, [ensureContext, scheduleBeat]);
+
+  const toggle = useCallback(() => {
+    if (running) stop();
+    else void start();
+  }, [running, start, stop]);
+
+  /* ------------------------------------------------------------------- taps */
+
+  const tap = useCallback(() => {
+    const now = performance.now();
+    const times = [...tapTimesRef.current, now].slice(-6);
+    tapTimesRef.current = times;
+    setTapCount(times.length);
+    if (times.length >= 2) {
+      const intervals = times.slice(1).map((value, index) => value - times[index]);
+      const recent = intervals.slice(-5);
+      const sorted = [...recent].sort((a, b) => a - b);
+      const middle = Math.floor(sorted.length / 2);
+      const median =
+        sorted.length % 2 === 0
+          ? (sorted[middle - 1] + sorted[middle]) / 2
+          : sorted[middle];
+      if (median > 0) {
+        const next = clampBpm(60000 / median);
+        setBpm(next, true);
+        setWarning(null);
+      }
+      setTapSpread(Math.round(Math.max(...recent) - Math.min(...recent)));
+    } else {
+      setTapSpread(null);
+    }
+  }, [setBpm]);
+
+  /* --------------------------------------------------------------- latency */
+
+  const calibrationTap = useCallback(() => {
+    const now = performance.now();
+    const times = [...clickTimesRef.current, now].slice(-8);
+    clickTimesRef.current = times;
+    setCalibrationTaps(times.length);
+    if (times.length >= 5) {
+      const intervals = times.slice(1).map((value, index) => value - times[index]);
+      const sorted = [...intervals].sort((a, b) => a - b);
+      const middle = Math.floor(sorted.length / 2);
+      const median = sorted[middle];
+      const measured = Math.min(600, Math.max(1, Math.round(median)));
+      setSetup((previous) => ({ ...previous, latencyMs: measured }));
+    }
+  }, []);
+
+  /* ----------------------------------------------------------------- share */
+
+  const shareQuery = useMemo(() => {
+    const params = new URLSearchParams();
+    params.set("bpm", String(setup.bpm));
+    params.set("meter", formatSignature(setup.beatsPerBar, setup.denominator));
+    if (setup.grouping) params.set("grouping", setup.grouping);
+    params.set("subdivision", setup.subdivision);
+    if (setup.subdivision === "swing") params.set("swing", String(setup.swingPercent));
+    params.set("tone", String(setup.tone));
+    params.set("timbre", String(setup.timbre));
+    params.set("bars", String(setup.toneEveryBars));
+    return params.toString();
+  }, [setup]);
+
+  const copyShare = useCallback(() => {
+    const link = `${window.location.origin}${window.location.pathname}?${shareQuery}`;
+    setCopied(true);
+    if (typeof navigator !== "undefined" && navigator.clipboard) {
+      void navigator.clipboard.writeText(link).catch(() => undefined);
+    }
+  }, [shareQuery]);
+
+  /* -------------------------------------------------------------- keyboard */
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (target && ["INPUT", "SELECT", "TEXTAREA"].includes(target.tagName)) return;
+      if (event.code === "Space") {
+        event.preventDefault();
+        toggle();
+      } else if (event.code === "ArrowLeft") {
+        event.preventDefault();
+        nudge(event.shiftKey ? -5 : -1);
+      } else if (event.code === "ArrowRight") {
+        event.preventDefault();
+        nudge(event.shiftKey ? 5 : 1);
+      } else if (event.key === "t" || event.key === "T") {
+        tap();
+      } else if (event.key === "m" || event.key === "M") {
+        setSetup((previous) => ({ ...previous, muted: !previous.muted }));
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [nudge, tap, toggle]);
+
+  /* ------------------------------------------------- restore from the URL */
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (!params.toString()) return;
+    const next = defaultSetup();
+    const bpm = Number(params.get("bpm"));
+    if (Number.isFinite(bpm) && bpm > 0) next.bpm = clampBpm(bpm);
+    const meter = params.get("meter");
+    if (meter) {
+      const parsed = parseSignature(meter);
+      if (parsed) {
+        next.beatsPerBar = parsed.beats;
+        next.denominator = parsed.denominator;
+      }
+    }
+    const grouping = params.get("grouping");
+    if (grouping) next.grouping = grouping;
+    const subdivision = params.get("subdivision") as Subdivision | null;
+    if (subdivision && ["none", "eighth", "triplet", "sixteenth", "swing"].includes(subdivision)) {
+      next.subdivision = subdivision;
+    }
+    const swing = Number(params.get("swing"));
+    if (Number.isFinite(swing) && swing > 0) next.swingPercent = Math.min(75, Math.max(50, swing));
+    const tone = Number(params.get("tone"));
+    if (Number.isFinite(tone)) next.tone = ((tone % TIMBRES.length) + TIMBRES.length) % TIMBRES.length;
+    const timbre = Number(params.get("timbre"));
+    if (Number.isFinite(timbre)) next.timbre = ((timbre % TIMBRES.length) + TIMBRES.length) % TIMBRES.length;
+    const bars = Number(params.get("bars"));
+    if (Number.isFinite(bars) && bars > 0) next.toneEveryBars = Math.min(16, Math.round(bars));
+    const states: BeatState[] = [];
+    for (let index = 0; index < next.beatsPerBar; index += 1) states.push(index === 0 ? "accent" : "normal");
+    next.beatStates = states;
+    setSetup(next);
+    setBpmText(String(next.bpm));
+    setSignatureText(formatSignature(next.beatsPerBar, next.denominator));
+    setBeatsText(String(next.beatsPerBar));
+    setDenominator(next.denominator);
+    setGroupingText(next.grouping);
+  }, []);
+
+  /* --------------------------------------------------------------- chrome */
+
+  useEffect(() => {
+    const onScroll = () => {
+      const card = cardRef.current;
+      if (!card) return;
+      setDocked(window.scrollY > 240 && card.getBoundingClientRect().bottom < 160);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
+
+  useEffect(
+    () => () => {
+      if (timerRef.current !== null) window.clearInterval(timerRef.current);
+    },
+    [],
+  );
+
+  const msPerBeat = useMemo(() => Math.round((60 / setup.bpm) * 1000), [setup.bpm]);
+  const hz = useMemo(() => (setup.bpm / 60).toFixed(2), [setup.bpm]);
+  const marking = useMemo(() => tempoMarking(setup.bpm), [setup.bpm]);
+  const stateText = running
+    ? fill(ui["tool.running"], { bar: position.bar, beat: position.beat })
+    : ui["tool.ready"];
+  const subdivisionText = useMemo(() => {
+    const clicks = subdivisionClicks(setup.subdivision);
+    switch (setup.subdivision) {
+      case "eighth":
+        return ui["tool.subEighth"];
+      case "triplet":
+        return ui["tool.subTriplet"];
+      case "sixteenth":
+        return ui["tool.subSixteenth"];
+      case "swing":
+        return fill(ui["tool.subSwing"], { n: setup.swingPercent });
+      default:
+        return ui["tool.subNone"];
+    }
+  }, [setup.subdivision, setup.swingPercent, ui]);
+
+  const beatLabel = (state: BeatState) => {
+    switch (state) {
+      case "accent":
+        return ui["tool.beatAccent"];
+      case "soft":
+        return ui["tool.beatSoft"];
+      case "silent":
+        return ui["tool.beatSilent"];
+      default:
+        return ui["tool.beatNormal"];
+    }
+  };
+
+  const tempoState = warning ? "error" : "success";
+
+  return (
+    <div
+      className="instrument"
+      id="metronome-tool"
+      ref={cardRef}
+      data-tool-output
+      data-instrument
+    >
+      <div className="instrument__grid">
+        <section
+          className="zone zone--tempo"
+          data-capability="metronome-tempo"
+          data-operation="metronome-tempo"
+          data-state={tempoState}
+        >
+          <h2 className="zone__title">{ui["tool.tempoZone"]}</h2>
+
+          <div className="readout" data-bpm-readout>
+            <span className="readout__row">
+              <span className="readout__num">{setup.bpm}</span>
+              <span className="readout__unit">BPM</span>
+              <span className="readout__mark">{marking}</span>
+            </span>
+            <span className="readout__facts">
+              <span>
+                {msPerBeat} ms {ui["tool.perBeat"]}
+              </span>
+              <span>{hz} Hz</span>
+              <span>
+                {soundState === "on" ? ui["tool.soundOn"] : ui["tool.soundOff"]}
+              </span>
+            </span>
+          </div>
+
+          <div className="sliderblock">
+            <input
+              className="slider"
+              type="range"
+              min={BPM_MIN}
+              max={BPM_MAX}
+              step={1}
+              value={setup.bpm}
+              aria-label={ui["tool.sliderLabel"]}
+              onChange={(event) => setBpm(Number(event.target.value))}
+            />
+          </div>
+
+          <div className="field-row field-row--bpm">
+            <div className="field">
+              <label className="field__label" htmlFor="bpm-number">
+                {ui["tool.bpm"]}
+              </label>
+              <input
+                id="bpm-number"
+                className="numfield"
+                type="number"
+                inputMode="numeric"
+                min={BPM_MIN}
+                max={BPM_MAX}
+                step={1}
+                value={bpmText}
+                data-tool-input="bpm"
+                onChange={(event) => {
+                  const raw = event.target.value;
+                  setBpmText(raw);
+                  const value = Number(raw);
+                  if (raw !== "" && Number.isFinite(value)) setBpm(value);
+                }}
+                onBlur={() => setBpmText(String(setupRef.current.bpm))}
+              />
+            </div>
+            <div className="stepper" role="group" aria-label={ui["tool.bpm"]}>
+              <button
+                type="button"
+                className="stepper__btn"
+                aria-label={ui["tool.slowerBy5"]}
+                onClick={() => nudge(-5)}
+              >
+                −5
+              </button>
+              <button
+                type="button"
+                className="stepper__btn"
+                aria-label={ui["tool.slowerBy1"]}
+                onClick={() => nudge(-1)}
+              >
+                −1
+              </button>
+              <button
+                type="button"
+                className="stepper__btn"
+                aria-label={ui["tool.fasterBy1"]}
+                onClick={() => nudge(1)}
+              >
+                +1
+              </button>
+              <button
+                type="button"
+                className="stepper__btn"
+                aria-label={ui["tool.fasterBy5"]}
+                onClick={() => nudge(5)}
+              >
+                +5
+              </button>
+            </div>
+          </div>
+
+          <div className="transport-slot">
+            <div className={`transport ${docked ? "transport--docked" : ""}`}>
+              <button
+                type="button"
+                className="btn btn--primary btn--wide"
+                data-primary
+                data-jtbd-action="start"
+                onClick={toggle}
+              >
+                {running ? ui["tool.stop"] : ui["tool.start"]}
+              </button>
+              <p className="transport__state" role="status">
+                {stateText}
+              </p>
+            </div>
+          </div>
+
+          {warning ? (
+            <p className="notice" data-bpm-warning role="alert">
+              {warning}
+            </p>
+          ) : null}
+
+          <div className="tapstrip">
+            <button
+              type="button"
+              className="tapbtn"
+              data-tap-pad
+              onClick={tap}
+              autoFocus={tapFocus}
+            >
+              {ui["tool.tap"]}
+            </button>
+            <div className="tapstats">
+              <span data-tap-count>{fill(ui["tool.taps"], { n: tapCount })}</span>
+              {tapSpread !== null ? (
+                <span>{fill(ui["tool.spread"], { n: tapSpread })}</span>
+              ) : null}
+            </div>
+            <p className="field__hint">{ui["tool.tapHint"]}</p>
+          </div>
+        </section>
+
+        <section
+          className="zone zone--meter"
+          data-capability="metronome-meter"
+          data-operation="metronome-meter"
+        >
+          <h2 className="zone__title">{ui["tool.meterZone"]}</h2>
+          <p className="signature" data-meter-signature>
+            {setup.grouping
+              ? `${formatSignature(setup.beatsPerBar, setup.denominator)}, ${setup.grouping}`
+              : formatSignature(setup.beatsPerBar, setup.denominator)}
+          </p>
+
+          <div className="lamps" role="group" aria-label={ui["tool.lamps"]}>
+            {setup.beatStates.map((state, index) => (
+              <button
+                key={index}
+                type="button"
+                className={`lamp lamp--${state} ${
+                  running && position.beat === index + 1 ? "is-current" : ""
+                }`}
+                aria-label={`${ui["tool.beatLabel"]} ${index + 1}: ${beatLabel(state)}`}
+                onClick={() => cycleBeatState(index)}
+              >
+                <span className="lamp__num">{index + 1}</span>
+              </button>
+            ))}
+          </div>
+          <p className="lamps__hint">{ui["tool.lampsHint"]}</p>
+
+          <div className="field">
+            <label className="field__label" htmlFor="meter-select">
+              {ui["tool.signature"]}
+            </label>
+            <div className="selectwrap">
+              <select
+                id="meter-select"
+                className="select"
+                data-tool-input="meter"
+                value={meterValue}
+                onChange={(event) => {
+                  const preset = METER_PRESETS.find((entry) => entry.label === event.target.value);
+                  if (!preset) return;
+                  applySignature(preset.beats, preset.denominator, preset.grouping);
+                }}
+              >
+                {METER_PRESETS.map((preset) => (
+                  <option key={preset.label} value={preset.label}>
+                    {preset.label}
+                  </option>
+                ))}
+                <option value="custom">{ui["tool.customMeter"]}</option>
+              </select>
+            </div>
+          </div>
+
+          <div className="field-row field-row--meter">
+            <div className="field">
+              <label className="field__label" htmlFor="meter-beats">
+                {ui["tool.beats"]}
+              </label>
+              <input
+                id="meter-beats"
+                className="numfield"
+                type="number"
+                min={1}
+                max={16}
+                step={1}
+                value={beatsText}
+                data-tool-input="numerator"
+                onChange={(event) => {
+                  const raw = event.target.value;
+                  setBeatsText(raw);
+                  const value = Math.round(Number(raw));
+                  if (!Number.isFinite(value) || value < 1 || value > 16) return;
+                  applySignature(value, setupRef.current.denominator, setupRef.current.grouping);
+                }}
+              />
+            </div>
+            <div className="field">
+              <label className="field__label" htmlFor="meter-denominator">
+                {ui["tool.beatUnit"]}
+              </label>
+              <div className="selectwrap">
+                <select
+                  id="meter-denominator"
+                  className="select"
+                  data-tool-input="denominator"
+                  value={denominator}
+                  onChange={(event) => {
+                    const value = Number(event.target.value);
+                    setDenominator(value);
+                    applySignature(
+                      setupRef.current.beatsPerBar,
+                      value,
+                      setupRef.current.grouping,
+                    );
+                  }}
+                >
+                  <option value={2}>2</option>
+                  <option value={4}>4</option>
+                  <option value={8}>8</option>
+                  <option value={16}>16</option>
+                </select>
+              </div>
+            </div>
+            <div className="field">
+              <label className="field__label" htmlFor="meter-grouping">
+                {ui["tool.grouping"]}
+              </label>
+              <input
+                id="meter-grouping"
+                className="numfield"
+                type="text"
+                value={groupingText}
+                data-tool-input="grouping"
+                onChange={(event) => {
+                  const raw = event.target.value;
+                  setGroupingText(raw);
+                  const value = raw.trim();
+                  if (value === "" || /^\d+(\+\d+)*$/.test(value)) {
+                    applySignature(
+                      setupRef.current.beatsPerBar,
+                      setupRef.current.denominator,
+                      value,
+                    );
+                  }
+                }}
+                placeholder="2+2+3"
+              />
+            </div>
+          </div>
+          <p className="field__hint">{ui["tool.groupingHint"]}</p>
+
+          <button
+            type="button"
+            className="btn btn--small"
+            data-jtbd-action="reset-meter"
+            onClick={() => applySignature(4, 4, "")}
+          >
+            {ui["tool.resetMeter"]}
+          </button>
+        </section>
+
+        <section
+          className="zone zone--bars"
+          data-capability="metronome-bars"
+          data-operation="metronome-bars"
+        >
+          <p className="counter" data-bar-counter>
+            {fill(ui["tool.counter"], { bar: position.bar, beat: position.beat })}
+          </p>
+          <div className="field">
+            <label className="field__label" htmlFor="tone-every">
+              {ui["tool.toneEvery"]}
+            </label>
+            <input
+              id="tone-every"
+              className="numfield"
+              type="number"
+              min={1}
+              max={16}
+              step={1}
+              value={setup.toneEveryBars}
+              data-tool-input="changetoneeverybars"
+              onChange={(event) => {
+                const value = Math.round(Number(event.target.value));
+                if (!Number.isFinite(value) || value < 1) return;
+                setSetup((previous) => ({ ...previous, toneEveryBars: value }));
+              }}
+            />
+            <span className="field__hint" data-tone-setting>
+              {setup.toneEveryBars > 0
+                ? fill(ui["tool.tone"], { n: setup.toneEveryBars })
+                : ui["tool.toneSame"]}
+            </span>
+          </div>
+          <button
+            type="button"
+            className="btn btn--small"
+            data-jtbd-action="reset-bars"
+            onClick={() => {
+              positionRef.current = { bar: 1, beat: 1 };
+              setPosition({ bar: 1, beat: 1 });
+            }}
+          >
+            {ui["tool.resetBars"]}
+          </button>
+        </section>
+
+        <details className="more">
+          <summary>{ui["tool.more"]}</summary>
+          <div className="more__body">
+            <section
+              className="capability"
+              data-capability="metronome-subdivision"
+              data-operation="metronome-subdivision"
+            >
+              <div className="field-row more__row">
+                <div className="field">
+                  <label className="field__label" htmlFor="subdivision">
+                    {ui["tool.subdivision"]}
+                  </label>
+                  <div className="selectwrap">
+                    <select
+                      id="subdivision"
+                      className="select"
+                      data-tool-input="subdivision"
+                      value={setup.subdivision}
+                      onChange={(event) =>
+                        setSetup((previous) => ({
+                          ...previous,
+                          subdivision: event.target.value as Subdivision,
+                        }))
+                      }
+                    >
+                      <option value="none">{ui["tool.optNone"]}</option>
+                      <option value="eighth">{ui["tool.optEighth"]}</option>
+                      <option value="triplet">{ui["tool.optTriplet"]}</option>
+                      <option value="sixteenth">{ui["tool.optSixteenth"]}</option>
+                      <option value="swing">{ui["tool.optSwing"]}</option>
+                    </select>
+                  </div>
+                </div>
+                <div className="field">
+                  <label className="field__label" htmlFor="swing">
+                    {ui["tool.swing"]}
+                  </label>
+                  <input
+                    id="swing"
+                    className="numfield"
+                    type="number"
+                    min={50}
+                    max={75}
+                    step={1}
+                    value={setup.swingPercent}
+                    data-tool-input="swingpercent"
+                    onChange={(event) => {
+                      const value = Math.round(Number(event.target.value));
+                      if (!Number.isFinite(value)) return;
+                      setSetup((previous) => ({
+                        ...previous,
+                        swingPercent: Math.min(75, Math.max(50, value)),
+                      }));
+                    }}
+                  />
+                </div>
+              </div>
+              <p className="readout__facts" data-subdivision-readout>
+                {subdivisionText}
+              </p>
+              <button
+                type="button"
+                className="btn btn--small"
+                data-jtbd-action="reset-subdivision"
+                onClick={() =>
+                  setSetup((previous) => ({
+                    ...previous,
+                    subdivision: "none",
+                    swingPercent: 50,
+                  }))
+                }
+              >
+                {ui["tool.resetSubdivision"]}
+              </button>
+            </section>
+
+            <section
+              className="capability"
+              data-capability="metronome-latency"
+              data-operation="metronome-latency"
+            >
+              <div className="field-row more__row">
+                <div className="field">
+                  <label className="field__label" htmlFor="output-delay">
+                    {ui["tool.latency"]}
+                  </label>
+                  <input
+                    id="output-delay"
+                    className="numfield"
+                    type="number"
+                    min={0}
+                    max={600}
+                    step={1}
+                    value={setup.latencyMs}
+                    data-tool-input="outputdelayms"
+                    onChange={(event) => {
+                      const value = Math.round(Number(event.target.value));
+                      if (!Number.isFinite(value)) return;
+                      setSetup((previous) => ({
+                        ...previous,
+                        latencyMs: Math.min(600, Math.max(0, value)),
+                      }));
+                    }}
+                  />
+                </div>
+                <div className="field">
+                  <button
+                    type="button"
+                    className="btn btn--small"
+                    data-calibration-tap
+                    data-jtbd-action="calibrate"
+                    onClick={calibrationTap}
+                  >
+                    {ui["tool.calibrationTap"]}
+                  </button>
+                </div>
+              </div>
+              <p className="readout__facts" data-latency-readout>
+                {fill(ui["tool.latencyText"] ?? "{n} ms output delay, so the click is shifted {n} ms earlier and lands with what you hear.", {
+                  n: setup.latencyMs,
+                })}
+              </p>
+              <p className="field__hint">
+                {calibrationTaps >= 5
+                  ? ui["tool.measure"]
+                  : fill(ui["tool.calibrationHint"] ?? "Tap {n} times with the click playing.", {
+                      n: Math.max(0, 5 - calibrationTaps),
+                    })}
+              </p>
+            </section>
+
+            <section
+              className="capability"
+              data-capability="metronome-share"
+              data-operation="metronome-share"
+            >
+              <div className="field-row more__row">
+                <div className="field field--wide">
+                  <label className="field__label" htmlFor="share-link">
+                    {ui["tool.share"]}
+                  </label>
+                  <code className="sharelink" id="share-link" data-share-link>
+                    ?{shareQuery}
+                  </code>
+                </div>
+                <div className="field">
+                  <button
+                    type="button"
+                    className="btn btn--small"
+                    data-share-copy
+                    data-jtbd-action="copy"
+                    onClick={copyShare}
+                  >
+                    {ui["tool.copyLink"]}
+                  </button>
+                </div>
+              </div>
+              <p className="readout__facts" data-share-status role="status">
+                {copied ? ui["tool.copied"] : ""}
+              </p>
+            </section>
+
+            <div className="more__row">
+              <div className="field">
+                <label className="field__label" htmlFor="timbre">
+                  {ui["tool.timbre"]}
+                </label>
+                <div className="selectwrap">
+                  <select
+                    id="timbre"
+                    className="select"
+                    data-tool-input="timbre"
+                    value={setup.timbre}
+                    onChange={(event) =>
+                      setSetup((previous) => ({
+                        ...previous,
+                        timbre: Number(event.target.value),
+                      }))
+                    }
+                  >
+                    {TIMBRES.map((timbre, index) => (
+                      <option key={timbre.freq} value={index}>
+                        {ui[`tool.timbre.${index}`]}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+              <div className="field">
+                <label className="field__label" htmlFor="volume">
+                  {ui["tool.volume"]}
+                </label>
+                <input
+                  id="volume"
+                  className="slider"
+                  type="range"
+                  min={0}
+                  max={1}
+                  step={0.05}
+                  value={setup.volume}
+                  data-tool-input="volume"
+                  onChange={(event) =>
+                    setSetup((previous) => ({
+                      ...previous,
+                      volume: Number(event.target.value),
+                    }))
+                  }
+                />
+              </div>
+              <label className="checkline">
+                <input
+                  type="checkbox"
+                  checked={setup.muted}
+                  data-tool-input="mute"
+                  onChange={(event) =>
+                    setSetup((previous) => ({ ...previous, muted: event.target.checked }))
+                  }
+                />
+                <span>{ui["tool.mute"]}</span>
+              </label>
+              <label className="checkline">
+                <input
+                  type="checkbox"
+                  checked={setup.silentLamps}
+                  data-tool-input="silentlamps"
+                  onChange={(event) =>
+                    setSetup((previous) => ({
+                      ...previous,
+                      silentLamps: event.target.checked,
+                    }))
+                  }
+                />
+                <span>{ui["tool.silentLights"]}</span>
+              </label>
+              <button
+                type="button"
+                className="btn btn--small"
+                onClick={() => setTheme(theme === "light" ? "dark" : "light")}
+              >
+                {theme === "light" ? ui["tool.themeDark"] : ui["tool.themeLight"]}
+              </button>
+              <button
+                type="button"
+                className="btn btn--small"
+                onClick={() => setFullScreen(!fullScreen)}
+              >
+                {fullScreen ? ui["tool.exitFullscreen"] : ui["tool.fullscreen"]}
+              </button>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div className="plate">
+        <svg
+          className="plate__svg"
+          viewBox="0 0 600 76"
+          role="img"
+          aria-label={ui["tool.plateCaption"]}
+        >
+          <rect x="0" y="20" width="600" height="36" rx="3" fill="var(--plate-face)" />
+          <line x1="28" y1="20" x2="28" y2="56" stroke="var(--plate-ink)" strokeWidth="2" />
+          <line x1="572" y1="20" x2="572" y2="56" stroke="var(--plate-ink)" strokeWidth="2" />
+          {Array.from({ length: 25 }, (_, index) => {
+            const value = BPM_MIN + ((BPM_MAX - BPM_MIN) * index) / 24;
+            const x = 28 + (index / 24) * 544;
+            const major = index % 4 === 0;
+            return (
+              <g key={value}>
+                <line
+                  x1={x}
+                  y1={major ? 22 : 30}
+                  x2={x}
+                  y2={major ? 46 : 40}
+                  stroke="var(--plate-ink)"
+                  strokeWidth={major ? 2 : 1}
+                />
+                {major ? (
+                  <text
+                    x={x}
+                    y="68"
+                    textAnchor="middle"
+                    fontSize="11"
+                    fill="var(--plate-ink)"
+                  >
+                    {Math.round(value)}
+                  </text>
+                ) : null}
+              </g>
+            );
+          })}
+          {TEMPO_MARKS.map((mark) => {
+            const x = 28 + ((mark.min + mark.max) / 2 - BPM_MIN) / (BPM_MAX - BPM_MIN) * 544;
+            return (
+              <text
+                key={mark.name}
+                x={x}
+                y="16"
+                textAnchor="middle"
+                fontSize="11"
+                fill="var(--plate-ink)"
+              >
+                {mark.name}
+              </text>
+            );
+          })}
+          <g
+            style={{
+              transform: `translateX(${28 + ((setup.bpm - BPM_MIN) / (BPM_MAX - BPM_MIN)) * 544}px)`,
+              transition: "transform 120ms ease-out",
+            }}
+          >
+            <polygon points="-7,56 7,56 0,42" fill="var(--accent)" />
+            <line x1="0" y1="42" x2="0" y2="56" stroke="var(--accent)" strokeWidth="3" />
+          </g>
+        </svg>
+        <p className="plate__caption">{ui["tool.plateCaption"]}</p>
+      </div>
+
+      <p className="keyhint">{ui["tool.keys"]}</p>
+    </div>
+  );
+}

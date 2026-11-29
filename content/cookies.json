@@ -1,0 +1,92 @@
+{
+  "title": "Cookies and Local Storage — Metronome",
+  "description": "What Metronome stores in your browser, which of it is a cookie and which is local storage, and how to clear each one.",
+  "h1": "Cookies and Local Storage",
+  "heroText": "Metronome uses no advertising cookies and no cross-site trackers. What it does keep is small, and mostly sits in your browser rather than on a server.",
+  "ctas": [
+    {
+      "label": "Open the metronome",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "The site sets one cookie, and only for people who sign in.",
+      "items": [
+        {
+          "title": "Sign-in session",
+          "body": "Keeps you signed in on a paid account. It is a session cookie and disappears when the browser session ends."
+        },
+        {
+          "title": "Nothing else",
+          "body": "No third-party advertising or analytics script runs here, and nothing on this site follows you across other sites."
+        }
+      ]
+    },
+    {
+      "id": "local-storage",
+      "title": "Local storage",
+      "body": "The metronome's own settings are stored by your browser, not by the server, and do not travel to another device.",
+      "items": [
+        {
+          "title": "What is kept",
+          "body": "Tempo, time signature, per-beat accents, subdivision, swing and the measured audio latency offset, under one key the site owns."
+        },
+        {
+          "title": "Why",
+          "body": "It is how the click track keeps the settings you chose without asking you to sign in for them."
+        },
+        {
+          "title": "Size",
+          "body": "A few kilobytes, and it stays on the device where you set it."
+        }
+      ]
+    },
+    {
+      "id": "clearing",
+      "title": "Clearing it",
+      "body": "Everything above can be removed from your browser without writing to us.",
+      "items": [
+        {
+          "title": "Site data",
+          "body": "The browser's site-data control removes the local storage and the cookies this site set."
+        },
+        {
+          "title": "On a shared device",
+          "body": "Clearing site data after practice leaves no metronome settings behind for the next person."
+        }
+      ]
+    },
+    {
+      "id": "account-data-on-the-server",
+      "title": "Account data on the server",
+      "body": "Local storage is not the same as an account. Saved practices, recordings and library files for a paid plan sit on the server under your account, and the [privacy policy](/privacy/) describes them in full."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookies and Local Storage — Metronome",
+    "url": "https://site.example/cookies/",
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Metronome",
+          "item": "https://site.example/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cookies",
+          "item": "https://site.example/cookies/"
+        }
+      ]
+    }
+  }
+}

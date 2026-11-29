@@ -1,0 +1,113 @@
+[
+ {
+  "id": "free",
+  "name": "Free",
+  "billing_period": "none",
+  "price_usd": 0,
+  "annual_price_usd": null,
+  "first_payment_usd": null,
+  "intro_ends_at": null,
+  "limits": {
+   "saved_practices": 0,
+   "recordings_per_month": 0,
+   "library_mb": 0
+  },
+  "entitlements": [
+   "Tempo from 10 to 1000 BPM: slider, +/- buttons, typing, or tap tempo that reads the median of your taps",
+   "Time signature with per-beat accent, normal, soft and silent states, so 7/8 can run as 2+2+3",
+   "Subdivisions: eighth notes, triplets, sixteenth notes and swing",
+   "Tap-to-calibrate audio latency so clicks land on time on your device",
+   "Visual beat lamps with a bar-and-beat counter",
+   "Tempo marking, milliseconds per beat and pulse in hertz next to the BPM",
+   "A practice link that carries tempo, meter, accents and subdivision to another device",
+   "Silent lamp-only mode for voice and wind players",
+   "No account, no ads, no sign-up"
+  ]
+ },
+ {
+  "id": "practice",
+  "name": "Practice",
+  "billing_period": "month",
+  "price_usd": 3.99,
+  "annual_price_usd": null,
+  "first_payment_usd": 1.99,
+  "intro_ends_at": "2027-03-31T23:59:59Z",
+  "limits": {
+   "saved_practices": 20,
+   "recordings_per_month": 0,
+   "library_mb": 0
+  },
+  "entitlements": [
+   "Everything in the Free plan, still with no ads",
+   "Speed trainer: raise or lower the tempo by bars or seconds while you play",
+   "Gap clicks: silence chosen bars so you keep the count yourself",
+   "Polyrhythm layer against the bar",
+   "Save up to 20 practices and recall them on any device",
+   "Practice timer with the total time of the session"
+  ]
+ },
+ {
+  "id": "practice-annual",
+  "name": "Practice",
+  "billing_period": "year",
+  "price_usd": 39.99,
+  "annual_price_usd": null,
+  "first_payment_usd": null,
+  "intro_ends_at": null,
+  "limits": {
+   "saved_practices": 20,
+   "recordings_per_month": 0,
+   "library_mb": 0
+  },
+  "entitlements": [
+   "Everything in the Free plan, still with no ads",
+   "Speed trainer: raise or lower the tempo by bars or seconds while you play",
+   "Gap clicks: silence chosen bars so you keep the count yourself",
+   "Polyrhythm layer against the bar",
+   "Save up to 20 practices and recall them on any device",
+   "Practice timer with the total time of the session"
+  ]
+ },
+ {
+  "id": "studio",
+  "name": "Studio",
+  "billing_period": "month",
+  "price_usd": 5.99,
+  "annual_price_usd": null,
+  "first_payment_usd": null,
+  "intro_ends_at": null,
+  "limits": {
+   "saved_practices": 200,
+   "recordings_per_month": 60,
+   "library_mb": 2048
+  },
+  "entitlements": [
+   "Everything in the Practice plan",
+   "Record a take and play it back, with a 1, 2 or 4 bar count-in",
+   "Cross-device practice library with progress notes on each entry",
+   "Share links that carry your practice notes for a teacher or bandmate",
+   "Save up to 200 practices, 60 recordings a month and 2 GB of library storage"
+  ]
+ },
+ {
+  "id": "studio-annual",
+  "name": "Studio",
+  "billing_period": "year",
+  "price_usd": 59.99,
+  "annual_price_usd": null,
+  "first_payment_usd": null,
+  "intro_ends_at": null,
+  "limits": {
+   "saved_practices": 200,
+   "recordings_per_month": 60,
+   "library_mb": 2048
+  },
+  "entitlements": [
+   "Everything in the Practice plan",
+   "Record a take and play it back, with a 1, 2 or 4 bar count-in",
+   "Cross-device practice library with progress notes on each entry",
+   "Share links that carry your practice notes for a teacher or bandmate",
+   "Save up to 200 practices, 60 recordings a month and 2 GB of library storage"
+  ]
+ }
+]

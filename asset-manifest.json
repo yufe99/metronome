@@ -1,0 +1,20 @@
+{
+  "available": [
+    "/images/metronome-hero.png",
+    "/images/metronome-mechanism.png",
+    "/images/output-delay.png",
+    "/images/practice-desk.png",
+    "/images/tapping-hands.png",
+    "/images/vision-manifest.json",
+    "/images/entities/tempo-marking-largo.svg",
+    "/images/entities/tempo-marking-adagio.svg",
+    "/images/entities/tempo-marking-andante.svg",
+    "/images/entities/tempo-marking-moderato.svg",
+    "/images/entities/tempo-marking-allegro.svg",
+    "/images/entities/tempo-marking-presto.svg",
+    "/images/entities/saved-practices.svg",
+    "/images/entities/recordings-per-month.svg",
+    "/images/entities/library-storage.svg"
+  ],
+  "missing": []
+}

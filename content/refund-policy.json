@@ -1,0 +1,96 @@
+{
+  "title": "Refund and Cancellation Policy — Metronome",
+  "description": "When a Metronome payment is refunded, how to ask for it, and what happens when you cancel a paid plan before its period ends.",
+  "h1": "Refunds and Cancellations",
+  "heroText": "Cancel from your account and the plan stops at the end of the period you paid for. Refunds are not automatic; they are handled one request at a time, against the cases below.",
+  "ctas": [
+    {
+      "label": "Open the metronome",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-is-refunded",
+      "title": "What can be refunded",
+      "body": "These are the cases this site covers. Anything outside them is not refunded.",
+      "items": [
+        {
+          "title": "The introductory first month",
+          "body": "If you cancel during your first paid month, that charge can be refunded on request."
+        },
+        {
+          "title": "A charge you did not intend",
+          "body": "A renewal that ran while you believed the plan was off can be refunded once, on request."
+        },
+        {
+          "title": "A charge for the wrong plan",
+          "body": "If the wrong plan was bought, the amount can be refunded on request."
+        }
+      ]
+    },
+    {
+      "id": "how-to-ask",
+      "title": "How to ask",
+      "body": "Write through the contact page form with the details below. A request without them cannot be matched to a payment.",
+      "steps": [
+        {
+          "title": "Find the charge date",
+          "body": "The date and amount appear in your own payment history."
+        },
+        {
+          "title": "Write through the contact form",
+          "body": "Give the charge date, the plan name and the email on the account."
+        },
+        {
+          "title": "Keep the reply",
+          "body": "The answer comes to that same email address and says whether the request was approved."
+        }
+      ]
+    },
+    {
+      "id": "what-happens-next",
+      "title": "What happens next",
+      "body": "An approved refund goes back to the card or bank account used for the payment.",
+      "items": [
+        {
+          "title": "Where the money goes",
+          "body": "To the original payment method, not to a different card and not as credit on the account."
+        },
+        {
+          "title": "How long it takes",
+          "body": "The payment provider sets the time it takes for the amount to appear on your statement."
+        }
+      ]
+    },
+    {
+      "id": "cancelling",
+      "title": "Cancelling",
+      "body": "Cancelling is done from your account page, not by email. What you keep until the end of the paid period is described on the [pricing page](/pricing/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund and Cancellation Policy — Metronome",
+    "url": "https://site.example/refund-policy/",
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Metronome",
+          "item": "https://site.example/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Refunds",
+          "item": "https://site.example/refund-policy/"
+        }
+      ]
+    }
+  }
+}
