@@ -68,8 +68,11 @@ export default function PricingPage({
 
   const labels = {
     free: strings["pricing.ctaFree"] ?? "Open the free metronome",
-    practice: strings["pricing.ctaPractice"] ?? "Start the Practice plan",
-    studio: strings["pricing.ctaStudio"] ?? "Start the Studio plan",
+    practice: strings["pricing.ctaPractice"] ?? "Join the Practice waitlist",
+    studio: strings["pricing.ctaStudio"] ?? "Join the Studio waitlist",
+    note:
+      strings["pricing.notForSale"] ??
+      "The paid plans are not on sale yet. These are the prices you will pay when they open, and the waitlist button tells us to let you know the day they do.",
   };
 
   return (

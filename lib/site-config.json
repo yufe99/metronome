@@ -2,7 +2,7 @@
   "title": "Metronome — Free Online Metronome, Tap Tempo, Subdivisions",
   "description": "A free online metronome that runs in your browser: set any tempo, tap it in, choose the meter, add subdivisions and calibrate audio latency. No sign-up, no ads.",
   "brandName": "Metronome",
-  "domain": "metronome.shipsite-preview.dev",
+  "domain": "shipsite-site-prj-389b5c96-929-metronome.yufe99.workers.dev",
   "language": "en",
   "locales": [],
   "routes": [

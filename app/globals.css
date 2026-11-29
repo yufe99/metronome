@@ -2075,3 +2075,78 @@ input[type="range"].slider {
     margin-top: 10px;
   }
 }
+
+/* ---------- tap pad: one control, four numbered cells ---------- */
+.tapbtn--pad {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.tapbtn__cells {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.tapcell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--field-edge);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.tapcell--on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* ---------- pricing: the note that says what the numbers mean ---------- */
+.plan__intro {
+  max-width: 62ch;
+  margin: 0 0 18px;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+/* ---------- one content edge: the instrument card puts its own controls on the page's reading edge ---------- */
+.instrument {
+  padding-left: clamp(16px, 4vw, 32px);
+  padding-right: clamp(16px, 4vw, 32px);
+}
+
+@media (max-width: 860px) {
+  .tool-section__inner {
+    padding-inline: 0;
+  }
+  .instrument {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+/* ---------- tables keep their own padding inside the painted box ---------- */
+.table-wrap {
+  padding: 2px 0 2px;
+}
+.table-wrap table {
+  width: 100%;
+}
+.table-wrap td:first-child,
+.table-wrap th:first-child {
+  padding-left: 16px;
+}
+.table-wrap td:last-child,
+.table-wrap th:last-child {
+  padding-right: 16px;
+}

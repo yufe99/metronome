@@ -14,56 +14,57 @@
     {
       "id": "cookies",
       "title": "Cookies",
-      "body": "The site sets one cookie, and only for people who sign in.",
+      "body": "The metronome page sets no cookies at all. There is no advertising cookie, no tracking cookie and no cookie that identifies you across websites.",
       "items": [
         {
-          "title": "Sign-in session",
-          "body": "Keeps you signed in on a paid account. It is a session cookie and disappears when the browser session ends."
+          "title": "No cookies are set",
+          "body": "Nothing is written to your browser's cookie jar by the metronome, so no banner is needed and no consent is being asked for quietly."
         },
         {
-          "title": "Nothing else",
-          "body": "No third-party advertising or analytics script runs here, and nothing on this site follows you across other sites."
+          "title": "No advertising or profiling",
+          "body": "The site runs no ads and no cross-site tracking. There is no third-party script that reads anything about you while the click plays."
         }
       ]
     },
     {
       "id": "local-storage",
       "title": "Local storage",
-      "body": "The metronome's own settings are stored by your browser, not by the server, and do not travel to another device.",
+      "body": "The metronome keeps nothing in local storage either. Every setting you make — tempo, meter, sound, subdivision — lives in the page's memory for as long as the page is open.",
       "items": [
         {
-          "title": "What is kept",
-          "body": "Tempo, time signature, per-beat accents, subdivision, swing and the measured audio latency offset, under one key the site owns."
+          "title": "Settings live in the open page",
+          "body": "Reload the page and the metronome returns to its starting state, because nothing was written to the device. The share link is the way to carry a setup to another device."
         },
         {
-          "title": "Why",
-          "body": "It is how the click track keeps the settings you chose without asking you to sign in for them."
+          "title": "Your taps are never stored",
+          "body": "Tap readings, the tempo they produce and the latency offset you measure are computed in the page and shown on screen, then discarded when the page closes."
         },
         {
-          "title": "Size",
-          "body": "A few kilobytes, and it stays on the device where you set it."
+          "title": "Your browser's own storage is not ours",
+          "body": "Your browser may keep its own history and cache entries. That is the browser's storage on your device and not something this site can read back."
         }
       ]
     },
     {
       "id": "clearing",
       "title": "Clearing it",
-      "body": "Everything above can be removed from your browser without writing to us.",
+      "body": "Because the site stores nothing on your device, there is usually nothing to clear. If you want to be certain, your browser's own settings will clear its cache and site data for this address.",
       "items": [
         {
-          "title": "Site data",
-          "body": "The browser's site-data control removes the local storage and the cookies this site set."
+          "title": "Clear site data in the browser",
+          "body": "Your browser's site settings list this address and offer to clear its data. Doing so removes anything the browser kept, including its cache."
         },
         {
-          "title": "On a shared device",
-          "body": "Clearing site data after practice leaves no metronome settings behind for the next person."
+          "title": "Start fresh with the page",
+          "body": "Opening the metronome again gives the starting tempo, meter and sound. Nothing carries over from a previous visit except what you put in a share link."
         }
       ]
     },
     {
       "id": "account-data-on-the-server",
       "title": "Account data on the server",
-      "body": "Local storage is not the same as an account. Saved practices, recordings and library files for a paid plan sit on the server under your account, and the [privacy policy](/privacy/) describes them in full."
+      "body": "The free metronome has no account, so there is no account data on the server. The only thing the site stores is a message you choose to send from the contact page: the text, the email address you type and the time it arrived, kept so that a reply can be sent and a genuine bug can be traced. There are no cookies that identify you, no analytics identifiers and no advertising profiles. When paid plans open, the pricing page will say what an account would hold and how long it is kept, and this page will be updated before anything is collected.",
+      "body_note": ""
     }
   ],
   "schema": {

@@ -14,76 +14,76 @@
     {
       "id": "what-the-service-does",
       "title": "What the service does",
-      "body": "The service is a metronome: a click track at a tempo you set, with a time signature, per-beat accents and subdivisions.",
+      "body": "Metronome is a free web tool that plays a click at a tempo you choose. It runs in your own browser and does one job: to keep time while you practise.",
       "items": [
         {
-          "title": "The click track",
-          "body": "A steady beat from 10 to 1000 BPM, with the beat lamp showing your place in the bar and a counter for bars and beats."
+          "title": "A metronome, not a music service",
+          "body": "The site hosts no music, no recordings and no backing tracks. It makes a click sound in your browser and shows the position of the beat."
         },
         {
-          "title": "Time signature and accents",
-          "body": "Any time signature, including odd meters such as 7/8, with each beat set to accented, normal, soft or silent and an accented downbeat on the first beat."
+          "title": "Free and open",
+          "body": "There is no account, no sign-up and no advertising. The core metronome is available to anyone who can open the page."
         },
         {
-          "title": "Subdivisions",
-          "body": "Eighth notes, triplets, sixteenth notes and swing between the beats, with the swing amount chosen as a percentage."
+          "title": "Your device does the work",
+          "body": "The sound is synthesised locally, so the click is as accurate as your browser's audio timing and is affected by your device's own output delay."
         },
         {
-          "title": "Tempo marking and ramps",
-          "body": "A tempo marking such as a quarter note at 60 is a number you read from the score and set yourself. The service holds one tempo for a run: there is no tempo ramp."
+          "title": "Use it as a practice tool",
+          "body": "The site is for practice, teaching and rehearsal. It is not a substitute for a teacher, an ear, or professional equipment in a recording."
         }
       ]
     },
     {
       "id": "your-account",
       "title": "Your account",
-      "body": "An account exists for a paid plan and for the messages you send. It is not needed to use the metronome.",
+      "body": "The free metronome needs no account. If a paid plan is ever offered, the plan's page will say plainly what an account is used for and what it stores.",
       "items": [
         {
-          "title": "Keep access to yourself",
-          "body": "The email address on an account is yours. Do not share a sign-in with someone you would not hand your recordings to."
+          "title": "No account today",
+          "body": "There is no registration, no password and no profile. Nothing about you is attached to your use of the metronome."
         },
         {
-          "title": "Your content stays yours",
-          "body": "Saved practices, practice takes and library files remain your material. No rights over them are claimed here, and they are not published or shared."
+          "title": "What an account would hold",
+          "body": "If paid plans open, an account would hold only what the plan needs, such as saved practice setups and, only if you ask for it, recordings you make against the click."
         }
       ]
     },
     {
       "id": "billing-and-plans",
       "title": "Billing and plans",
-      "body": "Paid plans are billed in advance, monthly or yearly, and renew until they are stopped. The [pricing page](/pricing/) lists what each plan includes.",
+      "body": "No plan is on sale at the moment, so nothing is charged and no card is ever entered here. When a plan opens, its price, period and what it unlocks will be written on the pricing page before anyone can buy it.",
       "items": [
         {
-          "title": "Renewal",
-          "body": "A plan renews at the same price on the same date each period, until it is stopped from the account page."
+          "title": "Prices and periods",
+          "body": "Any paid plan will be billed for a period stated on the pricing page, in US dollars, and the price shown there will be the price charged."
         },
         {
-          "title": "Stopping a plan",
-          "body": "Stopping takes effect at the end of the period already paid for. A payment already made is handled as described on the [refund and cancellation policy](/refund-policy/)."
+          "title": "Cancellation",
+          "body": "If a plan is ever sold, cancelling it will be one step from the page that manages it, and it will stop the renewal rather than merely hide the button."
         },
         {
-          "title": "Introductory prices",
-          "body": "There is no free trial. An introductory price applies to a first paid month, to new customers only, and lasts until the date shown on the pricing page."
+          "title": "Refunds",
+          "body": "The refund policy on this site explains what can be refunded and how to ask. It applies to every purchase made here."
         }
       ]
     },
     {
       "id": "limits-and-termination",
       "title": "Limits and ending the service",
-      "body": "Two honest limits: the accuracy depends on the browser and audio device you use, and the service can change.",
+      "body": "The site is offered as it is. Because it has no accounts and no stored data, ending the service mostly means closing the page.",
       "items": [
         {
-          "title": "Timing depends on your device",
-          "body": "Audio output latency differs between laptops, phones and headphones. The metronome measures and corrects for it, but cannot make a worn-out speaker accurate."
+          "title": "No warranty",
+          "body": "The click is provided as is. If a browser or a device plays it unevenly, that is a fact about the device and the browser, not something the site can promise away."
         },
         {
-          "title": "No promise of continuous availability",
-          "body": "The site is offered as it is, without a promise that it will be reachable at every moment of the day."
+          "title": "Fair use",
+          "body": "The site is free for practice and teaching. Automated bulk use that burdens the hosting is not part of the agreement."
         },
         {
-          "title": "Ending the service",
-          "body": "Features may change or be withdrawn, and an account used to break the law or to abuse the service may be closed."
+          "title": "Changes and withdrawal",
+          "body": "Features may change or be withdrawn. If the metronome itself is ever withdrawn, the page will say so plainly rather than quietly disappearing."
         }
       ]
     }

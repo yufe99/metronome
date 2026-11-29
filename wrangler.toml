@@ -19,7 +19,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-389b5c96-929-metronome.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://shipsite-site-prj-389b5c96-929-metronome.yufe99.workers.dev"
 SHIPSITE_ENVIRONMENT = "production"
 
 [env.preview]
@@ -44,7 +44,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.preview.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-389b5c96-929-metronome.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://shipsite-site-prj-389b5c96-929-metronome-preview.yufe99.workers.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 
 [env.production]
@@ -69,5 +69,5 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-389b5c96-929-metronome.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://shipsite-site-prj-389b5c96-929-metronome.yufe99.workers.dev"
 SHIPSITE_ENVIRONMENT = "production"

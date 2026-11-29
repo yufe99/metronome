@@ -8,6 +8,7 @@ export interface PricingLabels {
   free: string;
   practice: string;
   studio: string;
+  note: string;
 }
 
 export interface PricingForLines {
@@ -68,6 +69,10 @@ export default function PricingPlans({ tiers, labels, forLines, savePct, deadlin
         </button>
       </div>
 
+      <p className="plan__intro" data-pricing-note>
+        {labels.note}
+      </p>
+
       <div className="plans">
         <article className="plan">
           <h3 className="plan__name">{free.name}</h3>
@@ -124,7 +129,7 @@ export default function PricingPlans({ tiers, labels, forLines, savePct, deadlin
             style={hidden("month")}
             href="/contact/?plan=practice"
            
-            data-product="practice"
+            data-plan="practice"
           >
             {labels.practice}
           </a>
@@ -133,7 +138,7 @@ export default function PricingPlans({ tiers, labels, forLines, savePct, deadlin
             style={hidden("year")}
             href="/contact/?plan=practice-annual"
            
-            data-product="practice-annual"
+            data-plan="practice-annual"
           >
             {labels.practice}
           </a>
@@ -166,7 +171,7 @@ export default function PricingPlans({ tiers, labels, forLines, savePct, deadlin
             style={hidden("month")}
             href="/contact/?plan=studio"
            
-            data-product="studio"
+            data-plan="studio"
           >
             {labels.studio}
           </a>
@@ -175,7 +180,7 @@ export default function PricingPlans({ tiers, labels, forLines, savePct, deadlin
             style={hidden("year")}
             href="/contact/?plan=studio-annual"
            
-            data-product="studio-annual"
+            data-plan="studio-annual"
           >
             {labels.studio}
           </a>

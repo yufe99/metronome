@@ -14,60 +14,61 @@
     {
       "id": "what-is-refunded",
       "title": "What can be refunded",
-      "body": "These are the cases this site covers. Anything outside them is not refunded.",
+      "body": "No plan has been sold yet, so no refund has ever been issued and there is no billing history to refund. This page states the rule that will be applied from the first sale.",
       "items": [
         {
-          "title": "The introductory first month",
-          "body": "If you cancel during your first paid month, that charge can be refunded on request."
+          "title": "The first period",
+          "body": "If a purchase is made while an introductory price is running, that first period is refundable on request. After it, the renewal is not."
         },
         {
-          "title": "A charge you did not intend",
-          "body": "A renewal that ran while you believed the plan was off can be refunded once, on request."
+          "title": "A plan bought by mistake",
+          "body": "If you buy a plan by mistake, write within fourteen days and the purchase is refunded in full, whatever the reason."
         },
         {
-          "title": "A charge for the wrong plan",
-          "body": "If the wrong plan was bought, the amount can be refunded on request."
+          "title": "A plan that stopped working",
+          "body": "If a paid feature is broken and we cannot fix it, the remaining paid period is refunded. Tell us what you did and what you saw."
         }
       ]
     },
     {
       "id": "how-to-ask",
       "title": "How to ask",
-      "body": "Write through the contact page form with the details below. A request without them cannot be matched to a payment.",
+      "body": "Refunds are handled by a person, from the contact page. There is no automatic form and no refund bot.",
       "steps": [
         {
-          "title": "Find the charge date",
-          "body": "The date and amount appear in your own payment history."
+          "title": "Write to the contact page",
+          "body": "Say which plan you bought, the date, and why you are asking for a refund. If it was a mistake, that is enough."
         },
         {
-          "title": "Write through the contact form",
-          "body": "Give the charge date, the plan name and the email on the account."
+          "title": "Wait for the answer",
+          "body": "The reply confirms whether the refund is approved and, if it is, how the money returns to the method you paid with."
         },
         {
           "title": "Keep the reply",
-          "body": "The answer comes to that same email address and says whether the request was approved."
+          "body": "The reply is your record of the refund. Most payment providers return the money within a few working days of it being approved."
         }
       ]
     },
     {
       "id": "what-happens-next",
       "title": "What happens next",
-      "body": "An approved refund goes back to the card or bank account used for the payment.",
+      "body": "The process is short because there is nothing complex to decide: a refund is either allowed under the rules above or it is not, and you are told which.",
       "items": [
         {
-          "title": "Where the money goes",
-          "body": "To the original payment method, not to a different card and not as credit on the account."
+          "title": "A decision, not a queue",
+          "body": "Every request gets a yes or no with a reason. If it is no, the reply says what would make it yes."
         },
         {
-          "title": "How long it takes",
-          "body": "The payment provider sets the time it takes for the amount to appear on your statement."
+          "title": "The money comes back the same way",
+          "body": "Refunds go back to the card or account you paid from. The site's own timing depends on your payment provider."
         }
       ]
     },
     {
       "id": "cancelling",
       "title": "Cancelling",
-      "body": "Cancelling is done from your account page, not by email. What you keep until the end of the paid period is described on the [pricing page](/pricing/)."
+      "body": "Cancelling is not a refund and is treated separately. If a plan is on sale, cancelling stops the next renewal from being taken and leaves you with the plan until the period you paid for ends. Cancelling while an introductory price is running does not by itself give the first period back; if you want that money returned, ask for a refund as well, using the rules above.",
+      "body_note": ""
     }
   ],
   "schema": {

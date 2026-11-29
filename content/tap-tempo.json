@@ -18,110 +18,110 @@
   "sections": [
     {
       "id": "tapper",
-      "title": "The tap tempo tool",
-      "body": "The button is at the top of the page. Every tap is timed, and the reading comes from the middle of your last intervals.",
+      "title": "What the tap tempo shows you",
+      "body": "The tap pad is at the top of the metronome card. Tap it in time with whatever you are listening to, and the tempo field updates as you go.",
       "items": [
         {
-          "title": "What it shows",
-          "body": "The BPM, the tempo marking, the length of one beat in milliseconds, the number of taps, and how wide your intervals spread."
+          "title": "A tap count that moves",
+          "body": "Each tap is counted, so you can see at a glance whether the tool has heard enough of them. The count sits next to the pad, not inside it."
         },
         {
-          "title": "The number a score gives you",
-          "body": "A metronome mark in a score is the tempo in beats per minute: 60 is one beat a second and 120 is twice as fast ([Wikipedia's tempo entry](https://en.wikipedia.org/wiki/Tempo))."
+          "title": "A median, not an average",
+          "body": "The reading is the median of your last four or five intervals. One late tap after a missed beat does not drag the number away, which is what an average would do."
         },
         {
-          "title": "How the number is chosen",
-          "body": "The reading is the median of your last intervals, not their average, so one fumbled tap moves it by a beat or two instead of twenty."
+          "title": "How even your tapping was",
+          "body": "The spread figure is the distance between your fastest and slowest recent interval, in milliseconds. A small spread means the reading is as steady as your pulse."
         },
         {
-          "title": "What the reading is for",
-          "body": "It is the tempo of the pulse you copied, which is what a metronome exists to give you: a steady pulse to play against while you work on the hard part."
+          "title": "The tempo goes straight into the metronome",
+          "body": "The number lands in the tempo field and the readout names the tempo marking for it, so you can start the click at once at the speed you just found."
         },
         {
-          "title": "Straight into the tool",
-          "body": "Open the metronome at the tempo you just found and it starts there, ready to practise against."
+          "title": "Keyboard tapping",
+          "body": "Press T to tap while your hands stay on the instrument. The page lists every shortcut it uses: Space to start and stop, the arrow keys to change the tempo, T to tap and M to mute."
         },
         {
-          "title": "Where the tempo goes next",
-          "body": "The reading is a starting point. The paid plans add a tempo ramp that raises the speed from it, muted bars and a practice timer; [see what each plan adds](/pricing/)."
+          "title": "A link for another device",
+          "body": "The share link carries the tempo, the meter, the accents, the subdivision and the sound, so a phone can pick up the tempo you found on a laptop."
         }
       ]
     },
     {
       "id": "how-to-use",
-      "title": "How to tap a tempo",
-      "body": "Tapping works when you copy a pulse you already know. These steps keep the reading honest.",
+      "title": "How to use it",
+      "body": "Five steps from an unknown speed to a tempo you can practise at.",
       "steps": [
         {
-          "title": "Tap something with a pulse",
-          "body": "Play the recording, the rehearsal track or the riff in your head. A steady pulse to copy is what a tap tempo reading needs, not a passage you are still learning."
+          "title": "Play the passage once through",
+          "body": "Listen to the music without tapping. Find the moment where you can feel the pulse most easily."
         },
         {
-          "title": "Tap the beat, not every note",
-          "body": "Tap what you would count, or what your foot does. Tapping eighth notes gives you exactly double the tempo, which is the usual way to end up at 160 for a song at 80."
+          "title": "Tap the pulse, not the melody",
+          "body": "Tap the steady pulse, not the notes. Tap the same way every time rather than following the tune, which changes speed as the melody moves."
         },
         {
-          "title": "Keep going past the fourth tap",
-          "body": "Four or five taps are enough for a reading, but continuing lets the window settle on your real speed rather than your first guess."
+          "title": "Tap at least four times",
+          "body": "The tool needs three taps to say anything and settles after four or five. Keep tapping in time with the music and watch the number stop moving."
         },
         {
-          "title": "Take the number to the metronome",
-          "body": "[Open the metronome](/) at the tempo you found, set the meter, and play against it. The tap sets the speed; the metronome holds it steady while you work."
+          "title": "Read the spread before you trust it",
+          "body": "If the spread is wide, your tapping is uneven rather than the music being hard. Tap again, or slow the music down and find the pulse there."
         },
         {
-          "title": "Write it down",
-          "body": "Put the number at the top of your practice notes so the next session starts at the same tempo instead of hunting for it again."
+          "title": "Set the tempo and practise against it",
+          "body": "Put the found tempo into the field, add the meter the piece is written in, and practise the hard bar at that speed. Raise it only when the passage is clean."
         }
       ]
     },
     {
       "id": "accuracy",
-      "title": "What the reading can and cannot tell you",
-      "body": "A tapped number is a human measurement. Here is how far you can trust it.",
+      "title": "What the reading means",
+      "body": "Tap tempo is a measurement of you, not of the recording.",
       "items": [
         {
-          "title": "A human number, not a machine one",
-          "body": "The intervals come from your fingers, so they carry the same wobble you do. Expect a few beats per minute of uncertainty and treat the BPM as a close reading rather than a fact."
+          "title": "It measures your pulse",
+          "body": "The tool times the gap between your taps. It cannot know the tempo of the music except through you, so a hesitant tap is read as a hesitant tempo."
         },
         {
-          "title": "The spread is the honest half",
-          "body": "It shows how far apart your widest and narrowest intervals were, so a reading taken from ragged tapping cannot pretend to be a clean one."
+          "title": "The median resists a missed tap",
+          "body": "Taking the median of recent intervals means one late tap is outvoted by the others instead of pulling the whole reading down."
         },
         {
-          "title": "What it does not do",
-          "body": "The tapper reads your taps; it does not listen to the music and cannot tell you which beat you tapped, and it does not judge whether your tempo was right."
+          "title": "A spread of a few milliseconds is good",
+          "body": "Human tapping rarely lands within a couple of milliseconds of itself. A spread in the low tens of milliseconds is normal for a first try."
         },
         {
-          "title": "Expression is not error",
-          "body": "In an expressive performance the pulse often does not line up with the clicks, which is a difference of feeling rather than a fault ([Wikipedia entry on the metronome](https://en.wikipedia.org/wiki/Metronome))."
+          "title": "The range is 10 to 1000 BPM",
+          "body": "A tap outside that range is clamped to the nearest limit and the page says so in words, so you know the reading was adjusted rather than ignored."
         },
         {
-          "title": "Tell us when a reading looks wrong",
-          "body": "If the number does not match what you hear, [send us a note](/contact/) with the BPM and the spread you saw."
+          "title": "Practice and Studio are not on sale yet",
+          "body": "The free metronome already includes the tap tempo, the calibration, the subdivisions and the share link. The [planned plans](/pricing/) add a tempo ramp, muted bars, a polyrhythm layer and a practice timer."
         }
       ]
     }
   ],
   "faq": [
     {
-      "question": "How many times do I need to tap?",
-      "answer": "Four or five taps are enough for a reading. The page counts your taps as you go, so you can see when it has enough to work from."
+      "question": "Does tapping give the same result every time?",
+      "answer": "Not exactly, and the tool shows you why. The reading is the median of your recent intervals, so one late tap does not throw it away, and the spread figure tells you how even your tapping was. A spread of a few milliseconds means the reading is as good as your own pulse."
     },
     {
-      "question": "Can I tap along with a metronome that is already running?",
-      "answer": "Yes, and it is the most accurate way to use the tap tempo. Start the click, tap every beat you hear, and the reading settles at the tempo of that click. [Open the metronome](/) first if you do not have one running."
+      "question": "How many taps do I need?",
+      "answer": "Three at the very least, and four or five give a steadier reading. The counter shows how many taps have been recorded, and the tool says plainly when it has not had enough to work from."
     },
     {
-      "question": "What if there is no music playing?",
-      "answer": "Tap in time with your own pulse or with a click you can hear. The page measures the gaps between your taps, so a beat to copy makes the reading easier to trust."
+      "question": "What is the difference between the tap tempo and the tempo slider?",
+      "answer": "The slider sets an exact number; the tap reads the number out of your own pulse. Use the tap to find a starting point, then set the slider to a round number close to it and practise there."
     },
     {
-      "question": "What is the fastest and slowest tempo I can tap?",
-      "answer": "The tool plays from 10 to 1000 beats per minute, so a reading outside that range cannot be used. Under 10 there is barely a pulse to copy, and above 1000 your fingers are guessing."
+      "question": "Can I use the tap tempo with a track playing?",
+      "answer": "Yes. Tap along with the music, let the tool settle on a tempo, then mute the track and practise against the click at the same speed. If the reading feels too fast for the passage, take it down by five and try again."
     },
     {
-      "question": "Does the tap tempo save my reading?",
-      "answer": "No. It runs in the page you are looking at, with no account and no stored list. Reload the page and you start with an empty count."
+      "question": "Does the tap tempo work on a phone?",
+      "answer": "Yes. The tap pad is a large target and the T key is a shortcut when you are on a keyboard. Tapping the pad is the more accurate method, because the time between your finger and the sound is the same each time."
     }
   ],
   "schema": {

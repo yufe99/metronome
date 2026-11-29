@@ -14,64 +14,65 @@
     {
       "id": "what-stays-in-your-browser",
       "title": "What stays in your browser",
-      "body": "The metronome's own settings live in your browser's local storage, so they survive a refresh without an account.",
+      "body": "The metronome runs entirely on your own device. The audio is synthesised in the page, the tempo and meter you set live in the page's memory, and nothing about your practice is sent anywhere.",
       "items": [
         {
-          "title": "The settings you choose",
-          "body": "Tempo, time signature, per-beat accents, subdivision, swing and the measured audio latency offset are written to local storage on your own device."
+          "title": "Your tempo, meter and sound",
+          "body": "The settings you make are held in the page while it is open. Closing the tab clears them, and nothing is written to a file on your device."
         },
         {
-          "title": "Share links",
-          "body": "A share link carries the tempo, time signature, accents, subdivision and sound in the address itself, so nothing about it is stored on our servers."
+          "title": "Your taps and your calibration",
+          "body": "Tap readings and the latency offset you measure are computed and shown on screen. They are not uploaded, and they are not kept after the page closes."
         },
         {
-          "title": "Clearing them",
-          "body": "Your browser's site-data control removes these settings, and the metronome then opens at its defaults."
+          "title": "No account, no profile",
+          "body": "The free metronome asks for no name, no email and no password, so there is no profile to build and nothing to sign in to."
         }
       ]
     },
     {
       "id": "what-the-server-keeps",
       "title": "What the server keeps",
-      "body": "A paid account needs a server; a free one does not. This is everything stored about an account.",
+      "body": "Only one thing reaches the server: a message you send from the contact form. The rest of the site is static files.",
       "items": [
         {
-          "title": "Account details",
-          "body": "The email address you sign in with and the plan you are on, so your saved practices and recordings can be attached to you."
+          "title": "Contact messages",
+          "body": "Your message, the email address you type and the time you sent it are stored in the site's own database so a reply can be sent and a genuine bug can be traced back to what was reported."
         },
         {
-          "title": "Saved practices and recordings",
-          "body": "Your named practice setups, your practice takes and the library files you upload are stored under your account until you delete them."
+          "title": "Server logs",
+          "body": "The site is served through a hosting platform that keeps short-lived request logs so that errors can be investigated. These logs are not used to build a profile of you."
         },
         {
-          "title": "Messages you send",
-          "body": "Messages sent through the contact form are kept with your replies so the same thread can be followed. They are never used for marketing."
+          "title": "No analytics on the metronome",
+          "body": "The metronome page sends no telemetry about your tempo, your taps or your practice. Nothing about how you use the tool leaves the browser."
         }
       ]
     },
     {
       "id": "payments-and-deletion",
       "title": "Payments, and deleting your data",
-      "body": "Payments are handled by Stripe, so card details never reach this site's servers; only the transaction record does. Deletion requests go through the same contact form.",
+      "body": "No plan is on sale at the moment, so no card details are ever entered on this site. When a paid plan opens, the payment page is handled by the payment provider and no card number reaches the site's servers.",
       "items": [
         {
-          "title": "Stripe",
-          "body": "Card number, expiry date and security code go to the payment provider, not to this site."
+          "title": "No payment data here",
+          "body": "Until a paid plan is on sale, the site takes no payments and stores no card details, receipts or invoices."
         },
         {
-          "title": "What a deletion request covers",
-          "body": "Name the account and the email on it. The request covers saved practices, recordings, library files and stored messages."
+          "title": "Asking us to delete your message",
+          "body": "Write to us and ask for your contact message to be deleted. We remove it from the database and confirm in the same reply."
         },
         {
-          "title": "What happens afterwards",
-          "body": "The account and its stored items are removed from the server once the request has been processed."
+          "title": "What we keep after a deletion",
+          "body": "We keep nothing about you except what is needed to answer the message you asked about, and nothing at all once that message is closed."
         }
       ]
     },
     {
       "id": "terms-and-changes",
       "title": "Terms and changes",
-      "body": "The terms of use say how the service is provided; this page covers the data side. Both are written for this site and updated when the service changes."
+      "body": "This policy describes what the site does today. If the site changes in a way that affects what is stored, this page is updated before the change takes effect, and the date at the top changes with it. Questions about anything here can go to the contact page; if you have not seen a working way to reach us on a page, that is a bug worth reporting.",
+      "body_note": ""
     }
   ],
   "schema": {

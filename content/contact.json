@@ -14,57 +14,57 @@
     {
       "id": "what-to-write-about",
       "title": "What to write about",
-      "body": "Four kinds of message get answered fastest, and each needs a few details attached.",
+      "body": "Tell us what the metronome did and what you expected. The fastest way to a fix is a short description, your browser and device, and what you saw on screen.",
       "items": [
         {
-          "title": "A result that looks wrong",
-          "body": "Give the tempo, the time signature, the subdivision and the beat you were on, then say what you heard instead of what you expected."
+          "title": "A tempo that reads wrong",
+          "body": "Say what you tapped, how many times, and the reading you got. A few words about the piece you were trying to match helps."
         },
         {
-          "title": "A feature you need",
-          "body": "Say what you were trying to practise and what the tool could not do. One line of context is worth more than a long description."
+          "title": "A click that sounds off",
+          "body": "Name the sound you had chosen, the device and the browser. If the sound was silent, say whether the beat lamps still moved."
         },
         {
-          "title": "A paid plan or billing question",
-          "body": "Say which plan you are on and what the charge looks like. Card numbers are never needed and should not be sent."
+          "title": "A missing feature",
+          "body": "Describe the practice you want to do and the control you expected to find. We read every message and answer the ones we can act on."
         },
         {
-          "title": "A privacy or deletion request",
-          "body": "Say what you want removed or exported, and which account it belongs to, using the email you signed up with."
+          "title": "A mistake in a page",
+          "body": "Say which page and which sentence is wrong. Factual corrections are the fastest kind of message to resolve."
         }
       ]
     },
     {
       "id": "how-to-reach-us",
       "title": "How to reach us",
-      "body": "There is one channel: the form on this page. It is kept with your replies so a thread can be followed to the end.",
+      "body": "The form on this page sends your message to the site owner's inbox and stores a copy with the site, so a reply is always possible. There is no phone number and no chat widget; email is the only channel.",
       "steps": [
         {
-          "title": "Choose a subject",
-          "body": "Pick the closest subject so the message is read by the right person."
-        },
-        {
           "title": "Write the message",
-          "body": "Say what you were doing, what happened, and what you expected instead."
+          "body": "Use the form above. A short description, your device and browser, and one email address we can reply to is enough."
         },
         {
-          "title": "Leave an email to reply to",
-          "body": "A reply goes to the address you give, and to nowhere else."
+          "title": "Send it",
+          "body": "Press Send. The page tells you whether the message was stored; if it was not, nothing is lost and you can send it again."
+        },
+        {
+          "title": "Wait for the reply",
+          "body": "We read messages in the order they arrive and answer from the address you gave. There is no automatic reply, so a reply means a person read it."
         }
       ]
     },
     {
       "id": "what-we-cannot-help-with",
       "title": "What we cannot help with",
-      "body": "A few requests sit outside what this site can do, so it is better to say so than to leave you waiting.",
+      "body": "This is a one-page metronome that runs in your browser. It has no account system and no library of recordings, so most of what people ask for is outside what it does.",
       "items": [
         {
-          "title": "Recovering a recording you deleted",
-          "body": "Deleted takes are gone from the server and cannot be restored from here."
+          "title": "Tuning, music theory and lessons",
+          "body": "We cannot give music lessons, name a key, or recommend an instrument. The tool sets a tempo and keeps time; the rest is between you and your teacher."
         },
         {
-          "title": "Finding the score for a piece",
-          "body": "This site hosts no music library and no sheet music."
+          "title": "Copyrighted recordings and backing tracks",
+          "body": "We host no music and cannot supply a backing track for a song. Play what you are entitled to play alongside the click."
         }
       ]
     }

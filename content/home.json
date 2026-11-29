@@ -19,38 +19,38 @@
     {
       "id": "tool",
       "title": "What the tool gives you",
-      "body": "The metronome runs at the top of the page. Each control has one job. The click is generated in your browser, not loaded from a recording.",
+      "body": "The metronome sits at the top of the page. Every control has one job, and the click is generated in your browser rather than loaded from a recording.",
       "items": [
         {
           "title": "Tempo",
-          "body": "Set beats per minute from 10 to 1000 with the slider, the plus and minus buttons, or by typing. The readout gives the tempo marking. It also shows the length of one beat in milliseconds."
+          "body": "Set beats per minute from 10 to 1000 with the slider, the number field, the plus and minus buttons, or by typing a number. The readout names the tempo marking and gives the length of one beat in milliseconds and its frequency in hertz. The buttons move by 1 or 5, and the keyboard does the same."
         },
         {
-          "title": "Meter",
-          "body": "Build any time signature, including odd meters such as 5/4 or 7/8. Each beat can be accented, normal, soft or silent. You can build patterns such as 2+2+3 in 7/8. Place the accent where you want it."
+          "title": "Tap tempo",
+          "body": "Tap the pad four or five times and the tool takes the median of your last intervals, shows how many taps it has counted and how far your intervals spread. The reading goes straight into the tempo field."
+        },
+        {
+          "title": "Meter and beats",
+          "body": "Twelve common time signatures are one tap away, and you can set any number of beats from 1 to 16 with your own denominator. Beats can be accented, normal, soft or silent, and a grouping like 2+2+3 gives 7/8 its uneven feel."
         },
         {
           "title": "Subdivisions",
-          "body": "Choose eighth notes, triplets, sixteenth notes or swung eighth notes between beats. Swing stretches off-beat subdivisions by your chosen percentage."
+          "body": "Add eighth notes, triplets, sixteenth notes or swung eighth notes between the beats. The swing amount is a continuous setting from 50 to 75 percent, so you can move from straight to shuffled in one percent steps."
         },
         {
-          "title": "Position",
-          "body": "Beat lamps show the current beat. A counter shows bar and beat position while the click runs."
+          "title": "Sound and position",
+          "body": "Six click sounds are synthesised in the browser: wood block, cowbell, rim click, key click, marimba and a digital beep. You set the volume, mute the sound for a silent lamp-only practice, and change the click sound every few bars. The beat lamps show the current beat with the accent in its own colour."
         },
         {
-          "title": "Calibration",
-          "body": "Tap along to measure your device's audio latency. The tool schedules the click that much earlier. It also shows the measured delay in milliseconds."
-        },
-        {
-          "title": "Sharing",
-          "body": "A link preserves tempo, meter, accents, subdivision and sound. It reopens the same setup on another device."
+          "title": "Calibration, count and sharing",
+          "body": "Calibration measures the audio delay of your device and shifts the click schedule by that amount. The bar and beat counter stays readable while the click runs, and a share link carries the tempo, meter, accents, subdivision and sound to another device."
         }
       ]
     },
     {
       "id": "how-to-practice",
       "title": "How to practise with it",
-      "body": "A short routine beats a long one. These steps make the click useful rather than noisy.",
+      "body": "Six steps that turn a speed into a habit.",
       "steps": [
         {
           "title": "Read the tempo marking",
@@ -58,23 +58,23 @@
         },
         {
           "title": "Set the meter the piece is written in",
-          "body": "A passage may feel wrong because its meter is wrong, not its speed. Give each beat the accent shown in the score."
+          "body": "A passage can feel wrong because its meter is wrong, not its speed. Give each beat the accent shown in the score."
         },
         {
           "title": "Add a subdivision when the notes hide the beat",
-          "body": "If your notes fall between clicks, add eighth notes or sixteenth notes. If the score gives no number, [find the tempo by tapping](/tap-tempo/)."
+          "body": "If your notes fall between clicks, add eighth notes or sixteenth notes. If the score gives no number at all, [find the tempo by tapping](/tap-tempo/)."
         },
         {
           "title": "Play the hard bar twice",
-          "body": "Play the hard bar once with the click. Then play it with the metronome silent and keep the count yourself. This pass shows whether your pulse feels secure."
+          "body": "Play the hard bar once with the click. Then play it with the metronome silent and keep the count yourself. That pass shows whether your pulse feels secure."
         },
         {
           "title": "Raise the speed in small steps",
-          "body": "Raise the speed a little when the passage feels clean. Repeat the passage at the new speed. Ten beats per minute at a time builds reliable muscle memory."
+          "body": "When the passage feels clean, raise the speed a little and play it again. Ten beats per minute at a time is what builds reliable muscle memory."
         },
         {
           "title": "Use the training tools when the basics are easy",
-          "body": "Paid plans add a tempo ramp, muted bars, a polyrhythm layer and a practice timer. The ramp raises the speed bar by bar. [See what each plan adds](/pricing/)."
+          "body": "Practice and Studio are being designed to add a tempo ramp, muted bars, a polyrhythm layer and a practice timer. They are not on sale yet; [see what each plan adds](/pricing/)."
         }
       ]
     },
@@ -181,27 +181,27 @@
     {
       "id": "accuracy-and-limits",
       "title": "Accuracy and limits",
-      "body": "What the click measures, what it cannot promise, and where it stops.",
+      "body": "What the numbers mean, and where they stop.",
       "items": [
         {
-          "title": "What calibration measures",
-          "body": "Calibration reports the delay measured on your device. It shifts the click schedule by that amount. The sound then arrives with the beat, rather than after it."
+          "title": "Calibration measures your device",
+          "body": "Calibration reports the delay measured on your device and shifts the click schedule by that amount, so the sound arrives with the beat instead of after it. Headphones or another output need their own calibration."
         },
         {
           "title": "A measurement, not a promise",
-          "body": "The number on screen describes your device on that day. Headphones or another connection need their own calibration."
+          "body": "The number on screen describes your device on that day, with that pair of headphones. It is a reading, not a guarantee about the next session."
         },
         {
           "title": "The click is scheduled, not fired by a timer",
-          "body": "Beats are scheduled ahead against the browser's audio clock, not a countdown. This keeps the pulse steady through a long session."
+          "body": "Beats are scheduled ahead against the browser's audio clock rather than counted down. That keeps the pulse steady through a long session and through a slow tab."
         },
         {
           "title": "What it does not do",
-          "body": "It plays a reference pulse, not music. It does not provide instruction, medical or psychological advice. Browser audio can pause when you switch apps or lock the screen. Keep the page in front of you."
+          "body": "It plays a reference pulse, not music. It gives no instruction, medical or psychological advice, and browser audio can pause when you switch apps or lock the screen."
         },
         {
-          "title": "Where the site's rules live",
-          "body": "The [privacy policy](/privacy/) lists what is recorded. The [terms of use](/terms/) cover using the site."
+          "title": "Free, and free of the usual strings",
+          "body": "Every control described above is free, with no account, no ads and no sign-up. The site stores nothing in your browser between visits."
         },
         {
           "title": "Tell us when a reading looks wrong",
@@ -213,15 +213,15 @@
   "faq": [
     {
       "question": "What is a metronome?",
-      "answer": "A metronome produces clicks at regular intervals. Its speed is usually measured in beats per minute. Johann Maelzel named his wind-up machine and patented it in English in 1815. He began making the pyramid-shaped device under his own name in 1816. The [Wikipedia entry on the metronome](https://en.wikipedia.org/wiki/Metronome) covers the instrument and its history."
+      "answer": "A metronome is a device that keeps a steady pulse, marked as a fixed number of beats per minute. It does not play the music: it gives you the grid to practise against, and this one does it in your browser with no install."
     },
     {
       "question": "What is the difference between a metronome and a click track?",
-      "answer": "A click track is audio. It is a recorded or rendered loop of clicks that you play along with. A metronome generates its pulse as it runs. Its tempo, meter and accents can change during playback. You can slow it down, add a subdivision and return to the same setup later."
+      "answer": "They are the same thing. A click track is the recording or sound of a metronome used in a recording studio, and it marks the same beats per minute this page plays."
     },
     {
       "question": "What does the lower number in the time signature mean?",
-      "answer": "The lower number tells you which note value counts as one beat. In 4/4, that is a quarter note. The click always marks that beat. A passage of sixteenth notes in 4/4 still receives one click on every quarter note."
+      "answer": "It is the note value that counts as one beat. In 4/4 that is a quarter note, so the click lands on every quarter note. In 6/8 the click lands on every eighth note, and the grouping field is what tells you where the 3+3 sits."
     }
   ],
   "schema": {

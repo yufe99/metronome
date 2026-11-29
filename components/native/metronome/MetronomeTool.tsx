@@ -21,6 +21,8 @@ interface Setup {
   muted: boolean;
   silentLamps: boolean;
   latencyMs: number;
+  /** Offset measured by tapping along with the click, in ms. */
+  measuredOffsetMs: number | null;
 }
 
 const BPM_MIN = 10;
@@ -119,6 +121,7 @@ function defaultSetup(): Setup {
     muted: false,
     silentLamps: false,
     latencyMs: 0,
+    measuredOffsetMs: null,
   };
 }
 
@@ -313,8 +316,9 @@ export default function MetronomeTool({
     const volume = current.muted ? 0 : current.volume;
     const level = state === "silent" ? 0 : volume * (accent ? 0.9 : state === "soft" ? 0.28 : 0.62);
 
+    const shiftMs = current.latencyMs + (current.measuredOffsetMs ?? 0);
     offsets.forEach((offset, index) => {
-      const raw = time + offset * beatDuration - current.latencyMs / 1000;
+      const raw = time + offset * beatDuration - shiftMs / 1000;
       const when = Math.max(raw, ctx.currentTime + 0.005);
       if (level > 0) {
         const osc = ctx.createOscillator();
@@ -334,7 +338,7 @@ export default function MetronomeTool({
       }
     });
 
-    const delay = Math.max(0, (time - current.latencyMs / 1000 - ctx.currentTime) * 1000);
+    const delay = Math.max(0, (time - shiftMs / 1000 - ctx.currentTime) * 1000);
     const shown = { ...positionRef.current };
     window.setTimeout(() => {
       setPosition(shown);
@@ -417,13 +421,13 @@ export default function MetronomeTool({
     const times = [...clickTimesRef.current, now].slice(-8);
     clickTimesRef.current = times;
     setCalibrationTaps(times.length);
-    if (times.length >= 5) {
+    if (times.length >= 4) {
       const intervals = times.slice(1).map((value, index) => value - times[index]);
       const sorted = [...intervals].sort((a, b) => a - b);
       const middle = Math.floor(sorted.length / 2);
       const median = sorted[middle];
       const measured = Math.min(600, Math.max(1, Math.round(median)));
-      setSetup((previous) => ({ ...previous, latencyMs: measured }));
+      setSetup((previous) => ({ ...previous, measuredOffsetMs: measured }));
     }
   }, []);
 
@@ -710,12 +714,24 @@ export default function MetronomeTool({
           <div className="tapstrip">
             <button
               type="button"
-              className="tapbtn"
+              className="tapbtn tapbtn--pad"
               data-tap-pad
               onClick={tap}
               autoFocus={tapFocus}
+              aria-label={ui["tool.tap"]}
             >
-              {ui["tool.tap"]}
+              <span className="tapbtn__label">{ui["tool.tap"]}</span>
+              <span className="tapbtn__cells" aria-hidden="true">
+                {[0, 1, 2, 3].map((i) => (
+                  <span
+                    key={i}
+                    className={i < tapCount ? "tapcell tapcell--on" : "tapcell"}
+                    data-tap-pad
+                  >
+                    {i + 1}
+                  </span>
+                ))}
+              </span>
             </button>
             <div className="tapstats">
               <span data-tap-count>{fill(ui["tool.taps"], { n: tapCount })}</span>
@@ -1120,12 +1136,24 @@ export default function MetronomeTool({
                 <div className="field">
                   <button
                     type="button"
-                    className="btn btn--small"
+                    className="btn btn--small tapbtn tapbtn--pad"
                     data-calibration-tap
                     data-jtbd-action="calibrate"
                     onClick={calibrationTap}
+                    aria-label={ui["tool.calibrationTap"]}
                   >
-                    {ui["tool.calibrationTap"]}
+                    <span className="tapbtn__label">{ui["tool.calibrationTap"]}</span>
+                    <span className="tapbtn__cells" aria-hidden="true">
+                      {[0, 1, 2, 3].map((i) => (
+                        <span
+                          key={i}
+                          className={i < calibrationTaps ? "tapcell tapcell--on" : "tapcell"}
+                          data-calibration-tap
+                        >
+                          {i + 1}
+                        </span>
+                      ))}
+                    </span>
                   </button>
                 </div>
               </div>
@@ -1134,11 +1162,23 @@ export default function MetronomeTool({
                   n: setup.latencyMs,
                 })}
               </p>
+              {setup.measuredOffsetMs !== null && (
+                <p className="readout__facts" data-latency-measured>
+                  {fill(
+                    ui["tool.latencyMeasured"] ??
+                      "Measured device offset: {m} ms. The click now runs {t} ms earlier than the delay you set.",
+                    {
+                      m: setup.measuredOffsetMs,
+                      t: setup.latencyMs + setup.measuredOffsetMs,
+                    },
+                  )}
+                </p>
+              )}
               <p className="field__hint">
-                {calibrationTaps >= 5
-                  ? ui["tool.measure"]
+                {calibrationTaps >= 4
+                  ? ui["tool.calibrated"] ?? "Offset measured from your taps. Tap again to measure a new one."
                   : fill(ui["tool.calibrationHint"] ?? "Tap {n} times with the click playing.", {
-                      n: Math.max(0, 5 - calibrationTaps),
+                      n: Math.max(0, 4 - calibrationTaps),
                     })}
               </p>
             </section>

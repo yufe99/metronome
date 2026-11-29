@@ -30,22 +30,22 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "The metronome itself is free and needs no account. Two paid plans add storage and recording.",
+      "body": "The metronome itself is free and needs no account. Two paid plans are designed and priced, but they are not on sale yet: while we finish payment setup, every feature of the metronome costs nothing and there is nothing to pay.",
       "items": [
         {
           "title": "Practice — for players who practise the same setups weekly",
-          "body": "$3.99 a month, or $39.99 a year, which comes to $3.33 a month and saves 17%. Your first month is $1.99, new customers only, until 31 March 2027."
+          "body": "Planned at $3.99 a month, or $39.99 a year, which comes to $3.33 a month and saves 17%. The first month for new customers is planned at $1.99, until 31 March 2027."
         },
         {
           "title": "Studio — for teachers, recording sessions and full setups",
-          "body": "$5.99 a month, or $59.99 a year, which comes to $5.00 a month and saves 17%."
+          "body": "Planned at $5.99 a month, or $59.99 a year, which comes to $5.00 a month and saves 17%."
         }
       ]
     },
     {
       "id": "billing",
       "title": "Monthly or Yearly",
-      "body": "Every plan can be billed monthly or yearly, and the toggle above the cards switches between the two views.",
+      "body": "Both paid plans can be billed monthly or yearly, and the toggle above the cards switches between the two views.",
       "items": [
         {
           "title": "Monthly",
@@ -60,7 +60,7 @@
     {
       "id": "comparison",
       "title": "Compare the plans",
-      "body": "What each plan allows, line by line. The prices are on the cards above.",
+      "body": "What each planned plan allows, line by one. The prices are on the cards above.",
       "table": {
         "caption": "Practice and Studio limits",
         "columns": [
@@ -106,39 +106,39 @@
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "The questions buyers ask before they start a paid plan."
+      "body": "The questions buyers ask most, answered plainly. The free metronome needs none of them."
     },
     {
       "id": "refunds-and-cancellations",
       "title": "Refunds and cancellations",
-      "body": "Cancelling takes one click in your account, and it stops the next renewal. Which charges can be refunded, and how to ask, is set out in the [refund and cancellation policy](/refund-policy/)."
+      "body": "No plan has been sold yet, so nothing has been charged and nothing needs cancelling. When the paid plans open, each plan is cancelled from the billing portal that took the payment, in one step, and our refund policy page sets out exactly what is refunded and how quickly."
     },
     {
       "id": "checkout",
-      "title": "Checkout",
-      "body": "Checkout runs through Stripe, so card details never reach this site's own servers. What the site keeps about you is described in the [privacy policy](/privacy/)."
+      "title": "How paying will work",
+      "body": "When the paid plans open, payment will run through a hosted checkout page provided by our payment processor, so your card details never reach this site's servers. Until then there is nothing to buy and no card details to enter. Joining the waitlist asks only for an email address, and that address is used to tell you the day the plans open."
     }
   ],
   "faq": [
     {
-      "question": "When am I charged?",
-      "answer": "Immediately after checkout, and then on the same date each period until you stop the plan."
+      "question": "Is the metronome really free?",
+      "answer": "Yes. Every feature of the metronome — 10 to 1000 BPM, tap tempo, time signatures with accent and silent beats, subdivisions and swing, latency calibration, visual beat lamps, practice links and the silent lamp-only mode — works without an account and without paying. The site carries no ads and no sign-up wall."
     },
     {
-      "question": "Do I need an account to use the metronome?",
-      "answer": "No. Nothing about running the click asks for a sign-in. An account is needed only for the parts a plan keeps for you between visits."
+      "question": "When do the paid plans open?",
+      "answer": "They are not on sale yet. We are finishing payment setup first, so the prices on this page are the planned prices rather than a bill you can pay today. Joining the waitlist with an email address is how we tell you the day they open."
     },
     {
-      "question": "How do I cancel?",
-      "answer": "The plan stops at the end of the period you have already paid for, and it does not renew afterwards."
+      "question": "What does the free plan include?",
+      "answer": "The whole metronome: a tempo from 10 to 1000 BPM set by slider, +/- buttons, typing or tap tempo; every time signature from 1 to 16 beats with accent, normal, soft and silent states; eighth notes, triplets, sixteenth notes and swing; audio latency calibration; numbered beat lamps with a bar-and-beat counter; tempo markings with milliseconds per beat and pulse in hertz; a practice link that carries your setup to another device; and the silent lamp-only mode for voice and wind players."
     },
     {
-      "question": "Can I get a refund?",
-      "answer": "A refund is possible in a few cases: a first month cancelled early, a renewal you did not intend, or the wrong plan bought. Send the charge date, the plan name and the account email through the [contact form](/contact/), and the answer comes to that same address."
+      "question": "Can I cancel any time?",
+      "answer": "There is nothing to cancel today, because no plan has been sold. When the paid plans open, cancelling is one step from the billing portal that took the payment, and the refund policy page states exactly what is refunded and how quickly a refund arrives."
     },
     {
-      "question": "Can I use it on a phone and a laptop?",
-      "answer": "Yes. The click is generated by your own browser, so any current browser on a phone, tablet or desktop works, and nothing has to be installed."
+      "question": "Do I need an account?",
+      "answer": "No. The metronome keeps your last setup in your own browser's local storage, so nothing is uploaded and there is nothing to sign in to. The waitlist for the paid plans asks only for an email address, which is used to tell you when they open."
     }
   ],
   "schema": {

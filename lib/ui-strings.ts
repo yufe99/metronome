@@ -39,7 +39,9 @@ const EN: UiStrings = {
   "tool.exitFullscreen": "Leave full screen",
   "tool.latency": "Audio latency",
   "tool.latencyText": "{n} ms output delay, so the click is shifted {n} ms earlier and lands with what you hear.",
+  "tool.latencyMeasured": "Measured device offset: {m} ms. The click now runs {t} ms earlier than the delay you set.",
   "tool.measure": "Measure",
+  "tool.calibrated": "Offset measured from your taps. Tap again to measure a new one.",
   "tool.calibrationTap": "Tap with the click",
   "tool.calibrationHint": "Start the click, tap along with it, and the offset is measured.",
   "tool.share": "Share this setup",
@@ -91,8 +93,9 @@ const EN: UiStrings = {
   "tool.timbre.5": "Digital beep",
 
   "pricing.ctaFree": "Open the free metronome",
-  "pricing.ctaPractice": "Start the Practice plan",
-  "pricing.ctaStudio": "Start the Studio plan",
+  "pricing.ctaPractice": "Join the Practice waitlist",
+  "pricing.ctaStudio": "Join the Studio waitlist",
+  "pricing.notForSale": "The paid plans are not on sale yet. These are the prices you will pay when they open, and the waitlist button tells us to let you know the day they do.",
 };
 
 export function uiStringsFor(language: string): UiStrings {

@@ -203,9 +203,6 @@ export function CtaRow({
           key={`${cta.href}-${index}`}
           className={cta.primary ? primaryClass : quietClass}
           href={cta.href}
-          {...(cta.action === "checkout" && cta.product
-            ? { "data-shipsite-checkout": true, "data-product": cta.product }
-            : {})}
         >
           {cta.label}
         </a>
