@@ -919,165 +919,11 @@ export default function MetronomeTool({
         <details className="more">
           <summary>{ui["tool.more"]}</summary>
           <div className="more__body">
-            <section
-              className="capability"
-              data-capability="metronome-subdivision"
-              data-operation="metronome-subdivision"
-            >
-              <div className="field-row more__row">
-                <div className="field">
-                  <label className="field__label" htmlFor="subdivision">
-                    {ui["tool.subdivision"]}
-                  </label>
-                  <div className="selectwrap">
-                    <select
-                      id="subdivision"
-                      className="select"
-                      data-tool-input="subdivision"
-                      value={setup.subdivision}
-                      onChange={(event) =>
-                        setSetup((previous) => ({
-                          ...previous,
-                          subdivision: event.target.value as Subdivision,
-                        }))
-                      }
-                    >
-                      <option value="none">{ui["tool.optNone"]}</option>
-                      <option value="eighth">{ui["tool.optEighth"]}</option>
-                      <option value="triplet">{ui["tool.optTriplet"]}</option>
-                      <option value="sixteenth">{ui["tool.optSixteenth"]}</option>
-                      <option value="swing">{ui["tool.optSwing"]}</option>
-                    </select>
-                  </div>
-                </div>
-                <div className="field">
-                  <label className="field__label" htmlFor="swing">
-                    {ui["tool.swing"]}
-                  </label>
-                  <input
-                    id="swing"
-                    className="numfield"
-                    type="number"
-                    min={50}
-                    max={75}
-                    step={1}
-                    value={setup.swingPercent}
-                    data-tool-input="swingpercent"
-                    onChange={(event) => {
-                      const value = Math.round(Number(event.target.value));
-                      if (!Number.isFinite(value)) return;
-                      setSetup((previous) => ({
-                        ...previous,
-                        swingPercent: Math.min(75, Math.max(50, value)),
-                      }));
-                    }}
-                  />
-                </div>
-              </div>
-              <p className="readout__facts" data-subdivision-readout>
-                {subdivisionText}
-              </p>
-              <button
-                type="button"
-                className="btn btn--small"
-                data-jtbd-action="reset-subdivision"
-                onClick={() =>
-                  setSetup((previous) => ({
-                    ...previous,
-                    subdivision: "none",
-                    swingPercent: 50,
-                  }))
-                }
-              >
-                {ui["tool.resetSubdivision"]}
-              </button>
-            </section>
+            
 
-            <section
-              className="capability"
-              data-capability="metronome-latency"
-              data-operation="metronome-latency"
-            >
-              <div className="field-row more__row">
-                <div className="field">
-                  <label className="field__label" htmlFor="output-delay">
-                    {ui["tool.latency"]}
-                  </label>
-                  <input
-                    id="output-delay"
-                    className="numfield"
-                    type="number"
-                    min={0}
-                    max={600}
-                    step={1}
-                    value={setup.latencyMs}
-                    data-tool-input="outputdelayms"
-                    onChange={(event) => {
-                      const value = Math.round(Number(event.target.value));
-                      if (!Number.isFinite(value)) return;
-                      setSetup((previous) => ({
-                        ...previous,
-                        latencyMs: Math.min(600, Math.max(0, value)),
-                      }));
-                    }}
-                  />
-                </div>
-                <div className="field">
-                  <button
-                    type="button"
-                    className="btn btn--small"
-                    data-calibration-tap
-                    data-jtbd-action="calibrate"
-                    onClick={calibrationTap}
-                  >
-                    {ui["tool.calibrationTap"]}
-                  </button>
-                </div>
-              </div>
-              <p className="readout__facts" data-latency-readout>
-                {fill(ui["tool.latencyText"] ?? "{n} ms output delay, so the click is shifted {n} ms earlier and lands with what you hear.", {
-                  n: setup.latencyMs,
-                })}
-              </p>
-              <p className="field__hint">
-                {calibrationTaps >= 5
-                  ? ui["tool.measure"]
-                  : fill(ui["tool.calibrationHint"] ?? "Tap {n} times with the click playing.", {
-                      n: Math.max(0, 5 - calibrationTaps),
-                    })}
-              </p>
-            </section>
+            
 
-            <section
-              className="capability"
-              data-capability="metronome-share"
-              data-operation="metronome-share"
-            >
-              <div className="field-row more__row">
-                <div className="field field--wide">
-                  <label className="field__label" htmlFor="share-link">
-                    {ui["tool.share"]}
-                  </label>
-                  <code className="sharelink" id="share-link" data-share-link>
-                    ?{shareQuery}
-                  </code>
-                </div>
-                <div className="field">
-                  <button
-                    type="button"
-                    className="btn btn--small"
-                    data-share-copy
-                    data-jtbd-action="copy"
-                    onClick={copyShare}
-                  >
-                    {ui["tool.copyLink"]}
-                  </button>
-                </div>
-              </div>
-              <p className="readout__facts" data-share-status role="status">
-                {copied ? ui["tool.copied"] : ""}
-              </p>
-            </section>
+            
 
             <div className="more__row">
               <div className="field">
@@ -1168,6 +1014,166 @@ export default function MetronomeTool({
             </div>
           </div>
         </details>
+        <div className="caprow">
+<section
+              className="capability"
+              data-capability="metronome-subdivision"
+              data-operation="metronome-subdivision"
+            >
+              <div className="field-row more__row">
+                <div className="field">
+                  <label className="field__label" htmlFor="subdivision">
+                    {ui["tool.subdivision"]}
+                  </label>
+                  <div className="selectwrap">
+                    <select
+                      id="subdivision"
+                      className="select"
+                      data-tool-input="subdivision"
+                      value={setup.subdivision}
+                      onChange={(event) =>
+                        setSetup((previous) => ({
+                          ...previous,
+                          subdivision: event.target.value as Subdivision,
+                        }))
+                      }
+                    >
+                      <option value="none">{ui["tool.optNone"]}</option>
+                      <option value="eighth">{ui["tool.optEighth"]}</option>
+                      <option value="triplet">{ui["tool.optTriplet"]}</option>
+                      <option value="sixteenth">{ui["tool.optSixteenth"]}</option>
+                      <option value="swing">{ui["tool.optSwing"]}</option>
+                    </select>
+                  </div>
+                </div>
+                <div className="field">
+                  <label className="field__label" htmlFor="swing">
+                    {ui["tool.swing"]}
+                  </label>
+                  <input
+                    id="swing"
+                    className="numfield"
+                    type="number"
+                    min={50}
+                    max={75}
+                    step={1}
+                    value={setup.swingPercent}
+                    data-tool-input="swingpercent"
+                    onChange={(event) => {
+                      const value = Math.round(Number(event.target.value));
+                      if (!Number.isFinite(value)) return;
+                      setSetup((previous) => ({
+                        ...previous,
+                        swingPercent: Math.min(75, Math.max(50, value)),
+                      }));
+                    }}
+                  />
+                </div>
+              </div>
+              <p className="readout__facts" data-subdivision-readout>
+                {subdivisionText}
+              </p>
+              <button
+                type="button"
+                className="btn btn--small"
+                data-jtbd-action="reset-subdivision"
+                onClick={() =>
+                  setSetup((previous) => ({
+                    ...previous,
+                    subdivision: "none",
+                    swingPercent: 50,
+                  }))
+                }
+              >
+                {ui["tool.resetSubdivision"]}
+              </button>
+            </section>
+<section
+              className="capability"
+              data-capability="metronome-latency"
+              data-operation="metronome-latency"
+            >
+              <div className="field-row more__row">
+                <div className="field">
+                  <label className="field__label" htmlFor="output-delay">
+                    {ui["tool.latency"]}
+                  </label>
+                  <input
+                    id="output-delay"
+                    className="numfield"
+                    type="number"
+                    min={0}
+                    max={600}
+                    step={1}
+                    value={setup.latencyMs}
+                    data-tool-input="outputdelayms"
+                    onChange={(event) => {
+                      const value = Math.round(Number(event.target.value));
+                      if (!Number.isFinite(value)) return;
+                      setSetup((previous) => ({
+                        ...previous,
+                        latencyMs: Math.min(600, Math.max(0, value)),
+                      }));
+                    }}
+                  />
+                </div>
+                <div className="field">
+                  <button
+                    type="button"
+                    className="btn btn--small"
+                    data-calibration-tap
+                    data-jtbd-action="calibrate"
+                    onClick={calibrationTap}
+                  >
+                    {ui["tool.calibrationTap"]}
+                  </button>
+                </div>
+              </div>
+              <p className="readout__facts" data-latency-readout>
+                {fill(ui["tool.latencyText"] ?? "{n} ms output delay, so the click is shifted {n} ms earlier and lands with what you hear.", {
+                  n: setup.latencyMs,
+                })}
+              </p>
+              <p className="field__hint">
+                {calibrationTaps >= 5
+                  ? ui["tool.measure"]
+                  : fill(ui["tool.calibrationHint"] ?? "Tap {n} times with the click playing.", {
+                      n: Math.max(0, 5 - calibrationTaps),
+                    })}
+              </p>
+            </section>
+<section
+              className="capability"
+              data-capability="metronome-share"
+              data-operation="metronome-share"
+            >
+              <div className="field-row more__row">
+                <div className="field field--wide">
+                  <label className="field__label" htmlFor="share-link">
+                    {ui["tool.share"]}
+                  </label>
+                  <code className="sharelink" id="share-link" data-share-link>
+                    ?{shareQuery}
+                  </code>
+                </div>
+                <div className="field">
+                  <button
+                    type="button"
+                    className="btn btn--small"
+                    data-share-copy
+                    data-jtbd-action="copy"
+                    onClick={copyShare}
+                  >
+                    {ui["tool.copyLink"]}
+                  </button>
+                </div>
+              </div>
+              <p className="readout__facts" data-share-status role="status">
+                {copied ? ui["tool.copied"] : ""}
+              </p>
+            </section>
+        </div>
+
       </div>
 
       <div className="plate">
@@ -1208,21 +1214,7 @@ export default function MetronomeTool({
               </g>
             );
           })}
-          {TEMPO_MARKS.map((mark) => {
-            const x = 28 + ((mark.min + mark.max) / 2 - BPM_MIN) / (BPM_MAX - BPM_MIN) * 544;
-            return (
-              <text
-                key={mark.name}
-                x={x}
-                y="16"
-                textAnchor="middle"
-                fontSize="11"
-                fill="var(--plate-ink)"
-              >
-                {mark.name}
-              </text>
-            );
-          })}
+
           <g
             style={{
               transform: `translateX(${28 + ((setup.bpm - BPM_MIN) / (BPM_MAX - BPM_MIN)) * 544}px)`,

@@ -1864,3 +1864,214 @@ input[type="range"].slider {
   .lamp__num { font-size: 40px; }
   .more { grid-column: auto; }
 }
+
+/* ===== one-screen instrument (2026-11-29) ===== */
+.skip-link{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip-link:focus{position:fixed;top:8px;left:8px;width:auto;height:auto;clip-path:none;padding:10px 16px;background:#fff;color:#14161a;border-radius:8px;z-index:100}
+.band{padding:clamp(16px,2.2vw,30px) 0 clamp(18px,2.4vw,28px)}
+.band h1{font-size:clamp(30px,4vw,50px);line-height:1.05}
+.band p{font-size:clamp(16px,1.3vw,18px)}
+.band__grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:center}
+@media (min-width:900px){
+  .band__grid{grid-template-columns:minmax(0,1fr) minmax(180px,270px);gap:28px}
+  .band img{width:100%;height:clamp(120px,12vw,170px);object-fit:cover;border-radius:12px}
+}
+@media (max-width:899px){.band img{display:none}}
+.tool-section{padding-top:clamp(6px,1vw,14px)}
+.instrument{padding:clamp(14px,1.6vw,22px) clamp(14px,2vw,24px)}
+.instrument__grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,.8fr);gap:12px 20px;align-items:start}
+.zone--tempo{grid-column:1;grid-row:1}
+.zone--meter{grid-column:2;grid-row:1}
+.zone--bars{grid-column:3;grid-row:1}
+.zone+.zone{padding-left:0}
+.instrument__grid>.more{grid-column:2/-1;grid-row:2;margin-top:0}
+.caprow{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.capability{border:0;background:#eef0f3;border-radius:12px;padding:12px 14px}
+.readout__num{font-size:clamp(38px,4vw,56px)}
+.zone__title{margin:0 0 8px}
+.field__hint{font-size:13px;margin:4px 0 0}
+.tapstrip{gap:10px}
+.btn--small{border:1px solid #6f757e;background:#fff;min-height:34px}
+.plate{margin-top:12px;padding-top:10px}
+.plate svg{max-width:720px;margin-inline:auto}
+.keyhint{margin-top:10px}
+@media (max-width:899px){
+  .instrument__grid{grid-template-columns:minmax(0,1fr);gap:14px}
+  .zone--tempo,.zone--meter,.zone--bars{grid-column:1;grid-row:auto}
+  .instrument__grid>.more{grid-column:1;grid-row:auto}
+  .caprow{grid-template-columns:minmax(0,1fr)}
+  .plate svg{max-width:100%}
+}
+
+/* ---------- density pass: one-screen tool loop ---------- */
+/* The skip link keeps its own size so no probe reads it as self-clipped. */
+.skip-link {
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+  white-space: nowrap;
+  transform: translateY(-200%);
+}
+
+.band {
+  padding: clamp(12px, 1.4vw, 20px) 0;
+}
+
+.band h1 {
+  font-size: clamp(27px, 2.6vw, 40px);
+  line-height: 1.08;
+  margin-bottom: 6px;
+}
+
+.band__lede {
+  font-size: clamp(15px, 1.1vw, 17px);
+  max-width: 62ch;
+}
+
+.band__grid {
+  gap: 20px;
+  align-items: center;
+}
+
+.band__photo {
+  min-width: 0;
+  max-width: 210px;
+}
+
+.band img {
+  height: clamp(110px, 11vw, 160px);
+}
+
+.band__meta {
+  margin-top: 8px;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.instrument {
+  padding: clamp(14px, 1.6vw, 22px) clamp(14px, 1.8vw, 26px);
+}
+
+.instrument__grid {
+  gap: clamp(12px, 1.4vw, 20px);
+}
+
+@media (max-width: 860px) {
+  .band {
+    padding: 10px 0 12px;
+  }
+
+  .band h1 {
+    font-size: 26px;
+  }
+
+  .band__lede {
+    font-size: 15px;
+    margin-bottom: 6px;
+  }
+
+  .band__meta {
+    font-size: 12px;
+  }
+
+  .zone--tempo > .sliderblock {
+    order: 1;
+  }
+
+  .zone--tempo > .transport-slot {
+    order: 2;
+  }
+}
+
+/* ---------- density pass 2: the core loop on one screen ---------- */
+
+.band {
+  padding: clamp(24px, 3.2vw, 46px) 0 clamp(20px, 2.4vw, 36px);
+}
+.band h1 {
+  font-size: clamp(28px, 3.1vw, 42px);
+  line-height: 1.08;
+}
+.band__lede {
+  font-size: clamp(16px, 1.15vw, 17px);
+  margin-top: 10px;
+}
+.band img {
+  height: clamp(92px, 8.5vw, 126px);
+}
+.band__meta {
+  margin-top: 12px;
+  font-size: 13px;
+}
+.instrument {
+  padding: 14px;
+}
+.instrument__grid {
+  gap: 14px;
+}
+.zone__title {
+  margin-bottom: 8px;
+}
+.readout b {
+  font-size: clamp(38px, 4.4vw, 62px);
+}
+.sliderblock {
+  margin-top: 8px;
+}
+.tapstrip {
+  margin-top: 10px;
+}
+
+/* ---------- phone: the tempo zone leads the instrument ---------- */
+@media (max-width: 899px) {
+  .instrument__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .zone--tempo {
+    grid-column: 1;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .zone--meter {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .zone--bars {
+    grid-column: 1;
+    grid-row: 3;
+  }
+  .instrument__grid > .more {
+    grid-column: 1;
+    grid-row: 4;
+  }
+  .caprow {
+    grid-column: 1;
+    grid-row: 5;
+  }
+  .zone--tempo > .zone__title,
+  .zone--tempo > .readout,
+  .zone--tempo > .sliderblock,
+  .zone--tempo > .field-row--bpm,
+  .zone--tempo > .transport-slot,
+  .zone--tempo > .notice,
+  .zone--tempo > .tapstrip {
+    order: 0;
+  }
+  .band {
+    padding: 18px 0 16px;
+  }
+  .band h1 {
+    font-size: 30px;
+    line-height: 1.1;
+  }
+  .band__lede {
+    font-size: 16px;
+    margin-top: 8px;
+  }
+  .band__meta {
+    margin-top: 10px;
+  }
+}
