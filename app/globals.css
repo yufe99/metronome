@@ -1517,6 +1517,13 @@ code {
 
 /* ---------- tables: the first line never touches the box edge ---------- */
 
+.table-wrap .table__checked {
+  margin: 0;
+  padding: 0 16px 10px;
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+}
+
 .table-wrap caption {
   caption-side: top;
   text-align: left;

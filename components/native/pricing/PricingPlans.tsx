@@ -113,9 +113,11 @@ export default function PricingPlans({ tiers, labels, forLines, savePct, deadlin
           </div>
 
           <div className="plan__price" style={hidden("year")}>
-            <span className="plan__amount">{money(practiceYearlyMonth)}</span>
-            <p className="plan__note">a month, save {savePct}%</p>
-            <p className="plan__note">billed {money(practiceYear.price_usd)} yearly</p>
+            <span className="plan__amount">{money(practiceYear.price_usd)}</span>
+            <p className="plan__note">a year</p>
+            <p className="plan__note">
+              {money(practiceYearlyMonth)} a month, save {savePct}%
+            </p>
           </div>
 
           <ul className="plan__list">
@@ -155,9 +157,11 @@ export default function PricingPlans({ tiers, labels, forLines, savePct, deadlin
           </div>
 
           <div className="plan__price" style={hidden("year")}>
-            <span className="plan__amount">{money(studioYearlyMonth)}</span>
-            <p className="plan__note">a month, save {savePct}%</p>
-            <p className="plan__note">billed {money(studioYear.price_usd)} yearly</p>
+            <span className="plan__amount">{money(studioYear.price_usd)}</span>
+            <p className="plan__note">a year</p>
+            <p className="plan__note">
+              {money(studioYearlyMonth)} a month, save {savePct}%
+            </p>
           </div>
 
           <ul className="plan__list">

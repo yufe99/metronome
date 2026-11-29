@@ -122,7 +122,7 @@
   "faq": [
     {
       "question": "Is the metronome really free?",
-      "answer": "Yes. Every feature of the metronome — 10 to 1000 BPM, tap tempo, time signatures with accent and silent beats, subdivisions and swing, latency calibration, visual beat lamps, practice links and the silent lamp-only mode — works without an account and without paying. The site carries no ads and no sign-up wall."
+      "answer": "Yes. Every control on the free page works without an account, and there is no ad and no sign-up wall. The paid plans add saved practices, recordings and library space on top of it."
     },
     {
       "question": "When do the paid plans open?",
@@ -130,7 +130,7 @@
     },
     {
       "question": "What does the free plan include?",
-      "answer": "The whole metronome: a tempo from 10 to 1000 BPM set by slider, +/- buttons, typing or tap tempo; every time signature from 1 to 16 beats with accent, normal, soft and silent states; eighth notes, triplets, sixteenth notes and swing; audio latency calibration; numbered beat lamps with a bar-and-beat counter; tempo markings with milliseconds per beat and pulse in hertz; a practice link that carries your setup to another device; and the silent lamp-only mode for voice and wind players."
+      "answer": "The whole metronome, exactly as it is on the home page. Nothing is held back and nothing expires; the tier table above shows the free tier beside the two paid ones."
     },
     {
       "question": "Can I cancel any time?",
@@ -138,7 +138,7 @@
     },
     {
       "question": "Do I need an account?",
-      "answer": "No. The metronome keeps your last setup in your own browser's local storage, so nothing is uploaded and there is nothing to sign in to. The waitlist for the paid plans asks only for an email address, which is used to tell you when they open."
+      "answer": "Not for the free metronome. It stores nothing on your device, and a share link carries your setup in the address itself. An account only arrives with the paid plans, where saved practices, recordings and library files need somewhere to live."
     }
   ],
   "schema": {

@@ -44,7 +44,7 @@ function forLine(
 function savePercent(section: LocalSection | undefined): string {
   const text = (section?.items ?? []).map((item) => item.body ?? "").join(" ");
   const match = text.match(/saves (\d+)%/);
-  return match ? `${match[1]}%` : "17%";
+  return match ? match[1] : "17";
 }
 
 export default function PricingPage({
@@ -60,12 +60,6 @@ export default function PricingPage({
   const sections = (content.sections ?? []) as LocalSection[];
   const plansSection = sections.find((section) => section.id === "plans");
 
-  const ctas: LocalCta[] = (content.ctas ?? []).map((cta) =>
-    cta.action === "checkout" && cta.product
-      ? { ...cta, href: `/contact/?plan=${cta.product}` }
-      : cta,
-  );
-
   const labels = {
     free: strings["pricing.ctaFree"] ?? "Open the free metronome",
     practice: strings["pricing.ctaPractice"] ?? "Join the Practice waitlist",
@@ -74,6 +68,20 @@ export default function PricingPage({
       strings["pricing.notForSale"] ??
       "The paid plans are not on sale yet. These are the prices you will pay when they open, and the waitlist button tells us to let you know the day they do.",
   };
+
+  // Sales are paused: no plan can be bought, so the hero offers the free
+  // metronome as its one action and the two paid tiers as waitlist links.
+  const ctas: LocalCta[] = (content.ctas ?? []).map((cta) => {
+    if (cta.action === "checkout" && cta.product) {
+      const plan = cta.product === "studio" ? "studio" : "practice";
+      return {
+        label: plan === "studio" ? labels.studio : labels.practice,
+        href: `/contact/?plan=${plan}`,
+        primary: false,
+      };
+    }
+    return { label: labels.free, href: "/", primary: true };
+  });
 
   return (
     <>
