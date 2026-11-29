@@ -2157,3 +2157,486 @@ input[type="range"].slider {
 .table-wrap th:last-child {
   padding-right: 16px;
 }
+
+/* ---------- text that only a screen reader needs ---------- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- density pass 3: the whole tool loop on one 1440x900 screen ---------- */
+@media (min-width: 900px) {
+  .band {
+    padding: 20px 0 18px;
+  }
+  .band h1 {
+    font-size: clamp(26px, 2.5vw, 34px);
+    line-height: 1.1;
+  }
+  .band__lede {
+    font-size: 16px;
+    margin-top: 8px;
+  }
+  .band img {
+    height: 96px;
+  }
+  .band__meta {
+    margin-top: 8px;
+    font-size: 12px;
+  }
+
+  .instrument {
+    padding: 12px 14px;
+  }
+  .instrument__grid {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    grid-template-areas:
+      "tempo meter"
+      "tempo cap"
+      "bars more";
+    gap: 12px;
+    align-items: start;
+  }
+  .zone--tempo {
+    grid-area: tempo;
+  }
+  .zone--meter {
+    grid-area: meter;
+  }
+  .zone--bars {
+    grid-area: bars;
+  }
+  .instrument__grid > .caprow {
+    grid-area: cap;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .instrument__grid > .more {
+    grid-area: more;
+  }
+
+  .zone {
+    padding: 12px 14px;
+  }
+  .zone__title {
+    margin: 0 0 6px;
+    font-size: 13px;
+  }
+  .readout b {
+    font-size: clamp(34px, 3.2vw, 46px);
+  }
+  .readout__facts {
+    margin-top: 4px;
+    font-size: 12px;
+  }
+  .sliderblock {
+    margin-top: 6px;
+  }
+  .field-row--bpm {
+    gap: 6px;
+  }
+  .numfield,
+  .select {
+    padding: 6px 8px;
+  }
+  .transport-slot {
+    margin-top: 8px;
+  }
+  .tapstrip {
+    margin-top: 8px;
+  }
+  .capability {
+    padding: 8px 10px;
+  }
+  .lamps {
+    gap: 6px;
+  }
+  .lamp {
+    min-width: 40px;
+    min-height: 40px;
+  }
+  .plate {
+    max-height: 84px;
+  }
+  .plate__caption {
+    font-size: 11px;
+  }
+  .keyhint {
+    font-size: 12px;
+    margin-top: 8px;
+  }
+}
+
+/* ---------- one-screen tool loop (desktop desk) ----------
+   The whole loop - input, start, the result it produces, the controls that
+   adjust that result and the share control - sits on one 1440x900 screen.
+   The opening band is a compact strip; the instrument is a three-column desk
+   with the Maelzel tempo plate above the tempo slider. */
+@media (min-width: 1100px) {
+  .band {
+    padding: 10px 0 12px;
+  }
+  .band__grid {
+    grid-template-columns: minmax(0, 1fr) 168px;
+    gap: 22px;
+    align-items: center;
+  }
+  .band h1 {
+    font-size: clamp(24px, 2vw, 30px);
+    line-height: 1.08;
+    max-width: 52ch;
+    margin-bottom: 4px;
+  }
+  .band__lede {
+    font-size: 14px;
+    line-height: 1.35;
+    max-width: 104ch;
+    margin: 0 0 8px;
+  }
+  .band__photo {
+    width: 100%;
+    height: 96px;
+    object-fit: cover;
+  }
+  .band .cta-row {
+    gap: 10px;
+  }
+  .band .btn {
+    min-height: 40px;
+  }
+
+  .section--lead {
+    padding: 10px 0 12px;
+  }
+  .section--lead .section__title {
+    font-size: clamp(24px, 2vw, 30px);
+    line-height: 1.08;
+    margin-bottom: 4px;
+  }
+  .section--lead .section__lede {
+    font-size: 14px;
+    line-height: 1.35;
+    max-width: 104ch;
+    margin: 0 0 8px;
+  }
+
+  .tool-section {
+    padding-top: 8px;
+  }
+  .instrument {
+    padding: 10px 14px 8px;
+  }
+  .instrument__grid {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 0.92fr);
+    grid-template-areas:
+      "a-tempo a-meter a-sub"
+      "a-tempo a-bars  a-lat"
+      "a-tempo a-more  a-share";
+    gap: 8px 14px;
+    align-items: start;
+  }
+  .zone--tempo {
+    grid-area: a-tempo;
+  }
+  .zone--meter {
+    grid-area: a-meter;
+  }
+  .zone--bars {
+    grid-area: a-bars;
+  }
+  .instrument__grid > .more {
+    grid-area: a-more;
+  }
+  .instrument__grid > .caprow {
+    grid-area: auto;
+    display: contents;
+  }
+  [data-capability="metronome-subdivision"] {
+    grid-area: a-sub;
+  }
+  [data-capability="metronome-latency"] {
+    grid-area: a-lat;
+  }
+  [data-capability="metronome-share"] {
+    grid-area: a-share;
+  }
+
+  .zone {
+    padding: 8px 10px;
+  }
+  .zone__title {
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    margin-bottom: 4px;
+  }
+  .readout {
+    padding: 6px 10px;
+  }
+  .readout__num {
+    font-size: 38px;
+  }
+  .readout__facts {
+    font-size: 12px;
+    gap: 3px 10px;
+    margin-top: 4px;
+  }
+  .plate {
+    margin: 4px 0 0;
+    padding-top: 0;
+  }
+  .plate svg {
+    max-height: 42px;
+  }
+  .plate__caption {
+    font-size: 10.5px;
+    margin-top: 1px;
+  }
+  .sliderblock {
+    margin-top: 6px;
+  }
+  .field-row {
+    gap: 8px;
+  }
+  .numfield,
+  .select {
+    min-height: 36px;
+    padding: 0 8px;
+    font-size: 13.5px;
+  }
+  .field__label {
+    font-size: 11.5px;
+    margin-bottom: 3px;
+  }
+  .field__hint {
+    font-size: 11.5px;
+    margin-top: 3px;
+  }
+  .btn--small {
+    min-height: 38px;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+  .transport-slot {
+    margin-top: 8px;
+  }
+  .tapstrip {
+    margin-top: 8px;
+  }
+  .tapstrip__row {
+    gap: 8px;
+  }
+  .tapbtn {
+    min-height: 44px;
+  }
+  .capability {
+    padding: 7px 9px;
+  }
+  .capability .readout__facts {
+    font-size: 11.5px;
+  }
+  .capability .field-row.more__row {
+    gap: 6px;
+  }
+  .capability .field-row.more__row .field {
+    min-width: 0;
+  }
+  .zone--meter .field-row--meter {
+    gap: 6px;
+  }
+  .zone--bars .counter {
+    font-size: 20px;
+  }
+  .keyhint {
+    margin-top: 4px;
+    font-size: 11px;
+  }
+}
+
+/* The Maelzel plate rides with the tempo zone on every width. */
+@media (max-width: 1099px) {
+  .zone--tempo > .plate {
+    order: 6;
+  }
+}
+
+/* ---------- desktop: the whole loop inside one screen (2026-11-29) ---------- */
+/* Three balanced columns of instrument surfaces. Each surface keeps its own
+   readout beside the control that changes it, so the loop reads as one desk. */
+@media (min-width: 1100px) {
+  .band {
+    padding: 14px 0 16px;
+  }
+  .band h1 {
+    font-size: clamp(26px, 2.3vw, 34px);
+    margin-bottom: 4px;
+  }
+  .band__lede {
+    font-size: 15px;
+    max-width: 82ch;
+    margin-top: 4px;
+  }
+  .band__meta {
+    margin-top: 6px;
+  }
+  .band img {
+    height: 74px;
+  }
+  .section--lead {
+    padding: 14px 0 16px;
+  }
+  .section--lead h1 {
+    font-size: clamp(26px, 2.3vw, 34px);
+    margin-bottom: 4px;
+  }
+  .section--lead .lead,
+  .section--lead > p {
+    font-size: 15px;
+    margin-top: 4px;
+  }
+
+  .instrument__grid {
+    display: block;
+    columns: 3 330px;
+    column-gap: 14px;
+  }
+  .instrument__grid > * {
+    break-inside: avoid;
+    margin-bottom: 12px;
+  }
+  .caprow {
+    display: contents;
+  }
+
+  /* the tempo column: the readout sits beside the Maelzel plate */
+  .zone--tempo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 4px 12px;
+    align-content: start;
+  }
+  .zone--tempo > .zone__title {
+    grid-column: 1 / -1;
+  }
+  .zone--tempo > .readout {
+    grid-column: 1;
+  }
+  .zone--tempo > .plate {
+    grid-column: 2;
+    align-self: center;
+    margin-top: 0;
+  }
+  .zone--tempo > .sliderblock,
+  .zone--tempo > .field-row--bpm,
+  .zone--tempo > .transport-slot,
+  .zone--tempo > .tapstrip {
+    grid-column: 1 / -1;
+  }
+  .zone--tempo > .plate svg {
+    max-height: 46px;
+  }
+  .zone--tempo > .plate .plate__caption {
+    font-size: 10px;
+  }
+
+  /* transport and tap strip read as one row each */
+  .transport-slot .transport {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .transport-slot .transport__state {
+    margin-top: 0;
+  }
+  .tapstrip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .tapstrip .tapstats {
+    margin-top: 0;
+  }
+
+  /* the meter readout keeps its signature beside the beat lamps */
+  [data-capability="metronome-meter"] > [data-tool-output] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+  }
+
+  /* each small surface: its readout beside the control that changes it */
+  .capability {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 8px;
+    align-items: end;
+  }
+  .capability > .zone__title,
+  .capability > h3 {
+    grid-column: 1 / -1;
+  }
+  .capability > .field-row,
+  .capability > .field,
+  .capability > .field__hint {
+    grid-column: 1 / -1;
+  }
+  .capability > .readout__facts {
+    grid-column: 1;
+  }
+  .capability > .btn {
+    grid-column: 2;
+  }
+  .capability .field-row.more__row {
+    grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+    gap: 8px;
+  }
+
+  /* the bar counter sits beside its field and action */
+  .zone--bars {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 8px;
+    align-items: end;
+  }
+  .zone--bars > .zone__title,
+  .zone--bars > .counter,
+  .zone--bars > .field__hint {
+    grid-column: 1 / -1;
+  }
+  .zone--bars > .field {
+    grid-column: 1;
+  }
+  .zone--bars > .btn {
+    grid-column: 2;
+  }
+}
+
+/* The BPM stepper keeps its four buttons inside the tempo column: the
+   number field gives up the width, so no button hangs over the column
+   edge and the targets keep their 44px hit area. */
+@media (min-width: 1100px) {
+  .field-row--bpm {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+  }
+  .field-row--bpm .stepper {
+    gap: 8px;
+    margin-top: 0;
+  }
+  .field-row--bpm .stepper__btn {
+    width: 44px;
+    height: 44px;
+    font-size: 19px;
+  }
+}

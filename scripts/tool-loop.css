@@ -1,0 +1,154 @@
+
+/* ---------- desktop: the whole loop inside one screen (2026-11-29) ---------- */
+/* Three balanced columns of instrument surfaces. Each surface keeps its own
+   readout beside the control that changes it, so the loop reads as one desk. */
+@media (min-width: 1100px) {
+  .band {
+    padding: 14px 0 16px;
+  }
+  .band h1 {
+    font-size: clamp(26px, 2.3vw, 34px);
+    margin-bottom: 4px;
+  }
+  .band__lede {
+    font-size: 15px;
+    max-width: 82ch;
+    margin-top: 4px;
+  }
+  .band__meta {
+    margin-top: 6px;
+  }
+  .band img {
+    height: 74px;
+  }
+  .section--lead {
+    padding: 14px 0 16px;
+  }
+  .section--lead h1 {
+    font-size: clamp(26px, 2.3vw, 34px);
+    margin-bottom: 4px;
+  }
+  .section--lead .lead,
+  .section--lead > p {
+    font-size: 15px;
+    margin-top: 4px;
+  }
+
+  .instrument__grid {
+    display: block;
+    columns: 3 330px;
+    column-gap: 14px;
+  }
+  .instrument__grid > * {
+    break-inside: avoid;
+    margin-bottom: 12px;
+  }
+  .caprow {
+    display: contents;
+  }
+
+  /* the tempo column: the readout sits beside the Maelzel plate */
+  .zone--tempo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 4px 12px;
+    align-content: start;
+  }
+  .zone--tempo > .zone__title {
+    grid-column: 1 / -1;
+  }
+  .zone--tempo > .readout {
+    grid-column: 1;
+  }
+  .zone--tempo > .plate {
+    grid-column: 2;
+    align-self: center;
+    margin-top: 0;
+  }
+  .zone--tempo > .sliderblock,
+  .zone--tempo > .field-row--bpm,
+  .zone--tempo > .transport-slot,
+  .zone--tempo > .tapstrip {
+    grid-column: 1 / -1;
+  }
+  .zone--tempo > .plate svg {
+    max-height: 46px;
+  }
+  .zone--tempo > .plate .plate__caption {
+    font-size: 10px;
+  }
+
+  /* transport and tap strip read as one row each */
+  .transport-slot .transport {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .transport-slot .transport__state {
+    margin-top: 0;
+  }
+  .tapstrip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .tapstrip .tapstats {
+    margin-top: 0;
+  }
+
+  /* the meter readout keeps its signature beside the beat lamps */
+  [data-capability="metronome-meter"] > [data-tool-output] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+  }
+
+  /* each small surface: its readout beside the control that changes it */
+  .capability {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 8px;
+    align-items: end;
+  }
+  .capability > .zone__title,
+  .capability > h3 {
+    grid-column: 1 / -1;
+  }
+  .capability > .field-row,
+  .capability > .field,
+  .capability > .field__hint {
+    grid-column: 1 / -1;
+  }
+  .capability > .readout__facts {
+    grid-column: 1;
+  }
+  .capability > .btn {
+    grid-column: 2;
+  }
+  .capability .field-row.more__row {
+    grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+    gap: 8px;
+  }
+
+  /* the bar counter sits beside its field and action */
+  .zone--bars {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 8px;
+    align-items: end;
+  }
+  .zone--bars > .zone__title,
+  .zone--bars > .counter,
+  .zone--bars > .field__hint {
+    grid-column: 1 / -1;
+  }
+  .zone--bars > .field {
+    grid-column: 1;
+  }
+  .zone--bars > .btn {
+    grid-column: 2;
+  }
+}

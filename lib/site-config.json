@@ -1392,14 +1392,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in",
-      "payment_platform"
-    ]
-  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1744,5 +1736,13 @@
       ]
     }
   ],
-  "footerNote": "Metronome is an independent practice tool run by its owner, and is not affiliated with any metronome app or its maker. Tempo marking ranges are rough estimates; the click plays the tempo you set, in your own browser."
+  "footerNote": "Metronome is an independent practice tool run by its owner, and is not affiliated with any metronome app or its maker. Tempo marking ranges are rough estimates; the click plays the tempo you set, in your own browser.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "payment_platform"
+    ]
+  }
 }

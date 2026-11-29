@@ -598,7 +598,7 @@ export default function MetronomeTool({
         >
           <h2 className="zone__title">{ui["tool.tempoZone"]}</h2>
 
-          <div className="readout" data-bpm-readout>
+          <div className="readout" data-bpm-readout data-tool-output>
             <span className="readout__row">
               <span className="readout__num">{setup.bpm}</span>
               <span className="readout__unit">BPM</span>
@@ -614,6 +614,58 @@ export default function MetronomeTool({
               </span>
             </span>
           </div>
+
+        <div className="plate">
+          <svg
+            className="plate__svg"
+            viewBox="0 0 600 76"
+            role="img"
+            aria-label={ui["tool.plateCaption"]}
+          >
+            <rect x="0" y="20" width="600" height="36" rx="3" fill="var(--plate-face)" />
+            <line x1="28" y1="20" x2="28" y2="56" stroke="var(--plate-ink)" strokeWidth="2" />
+            <line x1="572" y1="20" x2="572" y2="56" stroke="var(--plate-ink)" strokeWidth="2" />
+            {Array.from({ length: 25 }, (_, index) => {
+              const value = BPM_MIN + ((BPM_MAX - BPM_MIN) * index) / 24;
+              const x = 28 + (index / 24) * 544;
+              const major = index % 4 === 0;
+              return (
+                <g key={value}>
+                  <line
+                    x1={x}
+                    y1={major ? 22 : 30}
+                    x2={x}
+                    y2={major ? 46 : 40}
+                    stroke="var(--plate-ink)"
+                    strokeWidth={major ? 2 : 1}
+                  />
+                  {major ? (
+                    <text
+                      x={x}
+                      y="68"
+                      textAnchor="middle"
+                      fontSize="11"
+                      fill="var(--plate-ink)"
+                    >
+                      {Math.round(value)}
+                    </text>
+                  ) : null}
+                </g>
+              );
+            })}
+
+            <g
+              style={{
+                transform: `translateX(${28 + ((setup.bpm - BPM_MIN) / (BPM_MAX - BPM_MIN)) * 544}px)`,
+                transition: "transform 120ms ease-out",
+              }}
+            >
+              <polygon points="-7,56 7,56 0,42" fill="var(--accent)" />
+              <line x1="0" y1="42" x2="0" y2="56" stroke="var(--accent)" strokeWidth="3" />
+            </g>
+          </svg>
+          <p className="plate__caption">{ui["tool.plateCaption"]}</p>
+        </div>
 
           <div className="sliderblock">
             <input
@@ -749,6 +801,7 @@ export default function MetronomeTool({
           data-operation="metronome-meter"
         >
           <h2 className="zone__title">{ui["tool.meterZone"]}</h2>
+          <div className="capability-output" data-tool-output>
           <p className="signature" data-meter-signature>
             {setup.grouping
               ? `${formatSignature(setup.beatsPerBar, setup.denominator)}, ${setup.grouping}`
@@ -763,14 +816,18 @@ export default function MetronomeTool({
                 className={`lamp lamp--${state} ${
                   running && position.beat === index + 1 ? "is-current" : ""
                 }`}
-                aria-label={`${ui["tool.beatLabel"]} ${index + 1}: ${beatLabel(state)}`}
+                aria-label={`${fill(ui["tool.beatLabel"], { n: index + 1 })}: ${beatLabel(state)}`}
                 onClick={() => cycleBeatState(index)}
               >
                 <span className="lamp__num">{index + 1}</span>
+                <span className="sr-only">
+                  {`${index + 1}: ${beatLabel(state)}`}
+                </span>
               </button>
             ))}
           </div>
           <p className="lamps__hint">{ui["tool.lampsHint"]}</p>
+          </div>
 
           <div className="field">
             <label className="field__label" htmlFor="meter-select">
@@ -780,7 +837,7 @@ export default function MetronomeTool({
               <select
                 id="meter-select"
                 className="select"
-                data-tool-input="meter"
+                data-tool-input="meter" data-jtbd-action="apply-meter"
                 value={meterValue}
                 onChange={(event) => {
                   const preset = METER_PRESETS.find((entry) => entry.label === event.target.value);
@@ -879,7 +936,7 @@ export default function MetronomeTool({
           <button
             type="button"
             className="btn btn--small"
-            data-jtbd-action="reset-meter"
+           
             onClick={() => applySignature(4, 4, "")}
           >
             {ui["tool.resetMeter"]}
@@ -891,7 +948,7 @@ export default function MetronomeTool({
           data-capability="metronome-bars"
           data-operation="metronome-bars"
         >
-          <p className="counter" data-bar-counter>
+          <p className="counter" data-bar-counter data-tool-output>
             {fill(ui["tool.counter"], { bar: position.bar, beat: position.beat })}
           </p>
           <div className="field">
@@ -906,7 +963,7 @@ export default function MetronomeTool({
               max={16}
               step={1}
               value={setup.toneEveryBars}
-              data-tool-input="changetoneeverybars"
+              data-tool-input="changetoneeverybars" data-jtbd-action="apply-bars"
               onChange={(event) => {
                 const value = Math.round(Number(event.target.value));
                 if (!Number.isFinite(value) || value < 1) return;
@@ -922,7 +979,7 @@ export default function MetronomeTool({
           <button
             type="button"
             className="btn btn--small"
-            data-jtbd-action="reset-bars"
+           
             onClick={() => {
               positionRef.current = { bar: 1, beat: 1 };
               setPosition({ bar: 1, beat: 1 });
@@ -1045,7 +1102,7 @@ export default function MetronomeTool({
                     <select
                       id="subdivision"
                       className="select"
-                      data-tool-input="subdivision"
+                      data-tool-input="subdivision" data-jtbd-action="apply-subdivision"
                       value={setup.subdivision}
                       onChange={(event) =>
                         setSetup((previous) => ({
@@ -1086,13 +1143,13 @@ export default function MetronomeTool({
                   />
                 </div>
               </div>
-              <p className="readout__facts" data-subdivision-readout>
+              <p className="readout__facts" data-subdivision-readout data-tool-output>
                 {subdivisionText}
               </p>
               <button
                 type="button"
                 className="btn btn--small"
-                data-jtbd-action="reset-subdivision"
+               
                 onClick={() =>
                   setSetup((previous) => ({
                     ...previous,
@@ -1157,7 +1214,7 @@ export default function MetronomeTool({
                   </button>
                 </div>
               </div>
-              <p className="readout__facts" data-latency-readout>
+              <p className="readout__facts" data-latency-readout data-tool-output>
                 {fill(ui["tool.latencyText"] ?? "{n} ms output delay, so the click is shifted {n} ms earlier and lands with what you hear.", {
                   n: setup.latencyMs,
                 })}
@@ -1192,7 +1249,7 @@ export default function MetronomeTool({
                   <label className="field__label" htmlFor="share-link">
                     {ui["tool.share"]}
                   </label>
-                  <code className="sharelink" id="share-link" data-share-link>
+                  <code className="sharelink" id="share-link" data-share-link data-tool-output>
                     ?{shareQuery}
                   </code>
                 </div>
@@ -1214,58 +1271,6 @@ export default function MetronomeTool({
             </section>
         </div>
 
-      </div>
-
-      <div className="plate">
-        <svg
-          className="plate__svg"
-          viewBox="0 0 600 76"
-          role="img"
-          aria-label={ui["tool.plateCaption"]}
-        >
-          <rect x="0" y="20" width="600" height="36" rx="3" fill="var(--plate-face)" />
-          <line x1="28" y1="20" x2="28" y2="56" stroke="var(--plate-ink)" strokeWidth="2" />
-          <line x1="572" y1="20" x2="572" y2="56" stroke="var(--plate-ink)" strokeWidth="2" />
-          {Array.from({ length: 25 }, (_, index) => {
-            const value = BPM_MIN + ((BPM_MAX - BPM_MIN) * index) / 24;
-            const x = 28 + (index / 24) * 544;
-            const major = index % 4 === 0;
-            return (
-              <g key={value}>
-                <line
-                  x1={x}
-                  y1={major ? 22 : 30}
-                  x2={x}
-                  y2={major ? 46 : 40}
-                  stroke="var(--plate-ink)"
-                  strokeWidth={major ? 2 : 1}
-                />
-                {major ? (
-                  <text
-                    x={x}
-                    y="68"
-                    textAnchor="middle"
-                    fontSize="11"
-                    fill="var(--plate-ink)"
-                  >
-                    {Math.round(value)}
-                  </text>
-                ) : null}
-              </g>
-            );
-          })}
-
-          <g
-            style={{
-              transform: `translateX(${28 + ((setup.bpm - BPM_MIN) / (BPM_MAX - BPM_MIN)) * 544}px)`,
-              transition: "transform 120ms ease-out",
-            }}
-          >
-            <polygon points="-7,56 7,56 0,42" fill="var(--accent)" />
-            <line x1="0" y1="42" x2="0" y2="56" stroke="var(--accent)" strokeWidth="3" />
-          </g>
-        </svg>
-        <p className="plate__caption">{ui["tool.plateCaption"]}</p>
       </div>
 
       <p className="keyhint">{ui["tool.keys"]}</p>
