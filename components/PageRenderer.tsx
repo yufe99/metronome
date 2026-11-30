@@ -412,6 +412,8 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
             The page's whole look is the site's own: its recipe below and the
             styles its engineer writes. */}
         {recipeStyles ? (recipeStylesHref ? <link rel="stylesheet" href={recipeStylesHref} /> : <style data-shipsite-sheet="recipe" dangerouslySetInnerHTML={{ __html: recipeStyles }} />) : null}
+        {/* Microsoft Clarity tracking (project zlidyv0tmd). */}
+        <script dangerouslySetInnerHTML={{ __html: `(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "zlidyv0tmd");` }} />
       </head>
       <body data-composition="native-authored">
         {/* Nothing is stamped around the page: the skip link, the preview
