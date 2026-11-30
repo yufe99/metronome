@@ -129,6 +129,9 @@ export function SectionView({ section }: { section: LocalSection }) {
                         {column}
                       </th>
                     ))}
+                    {hasSources ? (
+                      <th scope="col">Source</th>
+                    ) : null}
                   </tr>
                 </thead>
               ) : null}
@@ -140,11 +143,13 @@ export function SectionView({ section }: { section: LocalSection }) {
                         <InlineText text={cell} />
                       </td>
                     ))}
-                    {row.sourceUrl ? (
+                    {hasSources ? (
                       <td>
-                        <a href={row.sourceUrl} rel="noreferrer noopener" target="_blank">
-                          Source
-                        </a>
+                        {row.sourceUrl ? (
+                          <a href={row.sourceUrl} rel="noreferrer noopener" target="_blank">
+                            Source
+                          </a>
+                        ) : null}
                       </td>
                     ) : null}
                   </tr>

@@ -23,7 +23,7 @@ export default function TapTempoPage({
       <SiteHeader config={config} route={route?.path ?? "/tap-tempo/"} />
       <main id="main">
         <article className="page-article">
-        <section className="section section--lead">
+        <section className="section section--lead section--lead--split">
           <div className="container">
             <h1 className="section__title">{page.h1}</h1>
             <p className="section__lede prose"><InlineText text={page.heroText} /></p>

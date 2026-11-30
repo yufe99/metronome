@@ -2157,3 +2157,277 @@ input[type="range"].slider {
 .table-wrap th:last-child {
   padding-right: 16px;
 }
+
+/* A collapsed "More options" must not reserve the space of its hidden body. */
+details.more:not([open]) > .more__body { display: none; }
+
+
+/* =====================================================================
+   The metronome instrument, laid out so the whole loop fits one screen.
+   2026-11-30 — desktop (>=1100px): headline, tempo, meter, bars, the
+   extra tools and the collapsed options all sit above the fold.
+   ===================================================================== */
+@media (min-width: 1100px) {
+  /* the opening band: headline and its buttons left, the lede beside it */
+  .band { padding: 16px 0 14px; }
+  .band__grid { grid-template-columns: minmax(0, 1fr) 220px; gap: 30px; align-items: center; }
+  .band__grid > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+    grid-template-areas: "title lede" "meta lede";
+    column-gap: 30px;
+    row-gap: 10px;
+    align-items: start;
+  }
+  .band__grid > div > h1 { grid-area: title; font-size: clamp(28px, 2.7vw, 38px); line-height: 1.06; margin: 0; }
+  .band__grid > div > .band__lede { grid-area: lede; font-size: 16px; line-height: 1.45; margin: 0; max-width: none; }
+  .band__grid > div > .band__meta { grid-area: meta; margin-top: 0; }
+  .band__photo { max-width: none; width: 100%; height: 126px; object-fit: cover; border-radius: 12px; }
+
+  /* the lead of a tool page: headline left, lede right */
+  .section--lead--split > .container {
+    display: grid;
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+    grid-template-areas: "title lede" "meta lede";
+    column-gap: 30px;
+    row-gap: 10px;
+    align-items: start;
+  }
+  .section--lead--split > .container > h1 { grid-area: title; margin: 0; font-size: clamp(28px, 2.7vw, 38px); line-height: 1.06; }
+  .section--lead--split > .container > .section__lede { grid-area: lede; margin: 0; font-size: 16px; line-height: 1.45; }
+  .section--lead--split > .container > .band__meta { grid-area: meta; margin-top: 0; }
+  .section--lead--split { padding: 14px 0 10px; }
+
+  /* the instrument card: three zones in one row, the extra tools and the
+     collapsed options underneath */
+  .tool-section { padding-top: 10px; }
+  .instrument { padding: 14px 20px 10px; }
+  .instrument__grid {
+    grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr) minmax(0, 0.9fr);
+    gap: 12px 20px;
+    align-items: start;
+  }
+  .zone--tempo { grid-column: 1; grid-row: 1; }
+  .zone--meter { grid-column: 2; grid-row: 1; }
+  .zone--bars { grid-column: 3; grid-row: 1; }
+  .zone + .zone { padding-left: 0; }
+  .zone__title { font-size: 12px; margin: 0 0 8px; }
+
+  /* the tempo zone: readout, slider and number, then the start button and
+     the tap pad side by side */
+  .zone--tempo {
+    display: grid;
+    grid-template-columns: minmax(0, 190px) minmax(0, 1fr);
+    column-gap: 14px;
+    align-content: start;
+  }
+  .zone--tempo > * { grid-column: 1 / -1; }
+  .zone--tempo > .transport-slot { grid-column: 1; }
+  .zone--tempo > .tapstrip { grid-column: 2; }
+  .readout { padding: 8px 12px; gap: 8px; }
+  .readout b { font-size: 44px; }
+  .readout__facts { font-size: 13px; }
+  .sliderblock { margin-top: 10px; }
+  .field-row--bpm { margin-top: 10px; gap: 10px; }
+  .field-row--bpm .field { flex-direction: row; align-items: center; gap: 8px; }
+  .field-row--bpm .field__label { width: auto; margin: 0; font-size: 13px; }
+  .numfield { width: 82px; height: 40px; }
+  .stepper { margin-top: 0; }
+  .stepper__btn { width: 38px; height: 38px; }
+  .transport-slot { margin-top: 12px; }
+  .transport { flex-direction: column; align-items: stretch; gap: 8px; }
+  .transport .btn--wide { width: 100%; min-height: 46px; }
+  .transport__state { font-size: 13px; text-align: center; }
+  .tapstrip {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 6px 10px;
+    align-items: center;
+    margin-top: 12px;
+    padding-top: 10px;
+  }
+  .tapstrip .tapbtn { grid-column: 1; }
+  .tapstrip .tapstats { grid-column: 2; margin: 0; font-size: 13px; }
+  .tapstrip .field__hint { grid-column: 1 / -1; margin: 0; font-size: 13px; }
+
+  /* the meter zone: lamps and the two rows of settings */
+  .lamps { gap: 8px; }
+  .lamp { width: 50px; height: 50px; }
+  .lamps__hint { font-size: 13px; }
+  .field__hint { font-size: 13px; }
+  .field-row--meter { gap: 8px; }
+  .field-row--meter .field { flex: 1 1 0; }
+  .select { height: 40px; }
+  .btn--small { min-height: 36px; }
+
+  /* the three extra tools in one row */
+  .caprow {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 0;
+  }
+  .capability { padding: 10px 12px; }
+  .capability .field-row { gap: 10px; }
+  .capability .field__label { font-size: 12px; margin-bottom: 4px; }
+  .capability .select,
+  .capability .numfield { height: 38px; }
+  .capability .readout__facts { font-size: 13px; }
+  .capability .btn--small { margin-top: 8px; }
+
+  /* rarely used settings collapse into one row at the foot */
+  .instrument__grid > .more { grid-column: 1 / -1; grid-row: 3; margin-top: 0; }
+
+  .plate { margin-top: 10px; padding-top: 8px; }
+  .plate svg { max-height: 54px; }
+  .plate__caption { font-size: 12px; }
+  .keyhint { margin-top: 8px; font-size: 13px; }
+}
+
+
+/* ---------- tempo zone: one compact block, so the whole loop stays in view ---------- */
+@media (min-width: 1100px) {
+  .zone--tempo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "title title"
+      "readout readout"
+      "slider transport"
+      "field field"
+      "tap tap";
+    gap: 10px 14px;
+    align-content: start;
+  }
+  .zone--tempo > .zone__title { grid-area: title; }
+  .zone--tempo > .readout { grid-area: readout; }
+  .zone--tempo > .sliderblock { grid-area: slider; }
+  .zone--tempo > .field-row--bpm { grid-area: field; }
+  .zone--tempo > .transport-slot { grid-area: transport; }
+  .zone--tempo > .tapstrip { grid-area: tap; }
+  .zone--tempo > .readout { padding: 8px 12px; }
+  .zone--tempo > .readout b { font-size: 40px; }
+  .zone--tempo > .transport-slot .transport { gap: 8px; }
+  .zone--tempo > .transport-slot .transport__state { font-size: 13px; line-height: 1.3; }
+  .zone--tempo > .tapstrip {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    margin: 0;
+    padding: 0;
+    border-top: 0;
+  }
+  .zone--tempo > .tapstrip .tapbtn--pad { grid-column: auto; }
+  .zone--tempo > .tapstrip .tapstats { grid-column: auto; margin: 0; font-size: 13px; }
+  .zone--tempo > .tapstrip .field__hint { grid-column: auto; margin: 0; font-size: 12px; line-height: 1.35; flex: 1 1 160px; }
+}
+
+/* =====================================================================
+   Pass 2 (2026-11-30): the whole tool loop inside 1440x900.
+   The opening band is a single row (headline + buttons | lede | photo),
+   the instrument is one row of zones with the extra tools and the
+   collapsed "More options" underneath, so every control of the loop
+   (input, start, result, adjust, share) sits above the fold.
+   ===================================================================== */
+@media (min-width: 1100px) {
+  .band { padding: 14px 0 12px; }
+  .band__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 190px;
+    gap: 24px;
+    align-items: center;
+  }
+  .band__grid > div {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "title" "meta";
+    row-gap: 10px;
+  }
+  .band__grid > div > h1 {
+    grid-area: title;
+    font-size: clamp(26px, 2.3vw, 32px);
+    line-height: 1.08;
+  }
+  .band__grid > div > .band__meta { grid-area: meta; }
+  .band__grid > .band__lede { font-size: 15px; line-height: 1.4; margin: 0; }
+  .band__photo { max-width: none; width: 100%; height: 104px; object-fit: cover; border-radius: 12px; }
+
+  .section--lead--split { padding: 14px 0 12px; }
+  .section--lead--split > .container { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
+  .section--lead--split > .container > h1 { font-size: clamp(26px, 2.3vw, 32px); line-height: 1.08; }
+
+  .instrument__grid {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 0.55fr) minmax(0, 0.55fr);
+  }
+  .zone--bars { grid-column: 3 / 5; }
+  .caprow { grid-column: 1 / 4; grid-row: 2; }
+  .instrument__grid > .more { grid-column: 4; grid-row: 2; }
+  details.more[open] { grid-column: 1 / -1; grid-row: 3; }
+
+  .zone--tempo > .readout { padding: 6px 10px; gap: 4px; }
+  .zone--tempo > .readout b { font-size: 38px; }
+  .zone--tempo > .readout .readout__facts { font-size: 12.5px; line-height: 1.3; }
+  .zone--tempo > .sliderblock { margin-top: 8px; }
+  .zone--tempo > .field-row--bpm { margin-top: 8px; }
+  .zone--tempo > .transport-slot { margin-top: 8px; }
+  .zone--tempo > .tapstrip { margin-top: 8px; padding-top: 8px; }
+}
+
+/* ---------- pass 3: the collapsed options join the first row, the
+   capability cards get the full width ---------- */
+@media (min-width: 1100px) {
+  .instrument__grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr) minmax(0, 0.62fr) minmax(0, 0.58fr);
+  }
+  .zone--bars { grid-column: 3 / 4; grid-row: 1; }
+  .instrument__grid > .more { grid-column: 4 / 5; grid-row: 1; margin-top: 0; align-self: start; }
+  details.more[open] { grid-column: 1 / -1; grid-row: 3; }
+  .caprow { grid-column: 1 / -1; grid-row: 2; }
+  .capability { padding: 10px 12px; }
+  .capability .field-row { flex-wrap: nowrap; align-items: flex-end; gap: 10px; }
+  .capability .field { min-width: 0; }
+  .capability .field--wide { flex: 1 1 auto; }
+  .capability .readout__facts { margin-top: 6px; }
+  .capability .field__hint { margin-top: 4px; }
+}
+
+/* ---------- pass 4: tighter rhythm inside the tempo zone ---------- */
+@media (min-width: 1100px) {
+  .zone--tempo > .readout { margin-top: 10px; }
+  .zone--tempo > .sliderblock { margin-top: 10px; }
+  .zone--tempo > .field-row { margin-top: 10px; }
+  .zone--tempo > .tapstrip { margin-top: 10px; }
+}
+
+/* ---------- pass 5: the transport state sits beside the start button ---------- */
+@media (min-width: 1100px) {
+  .zone--tempo .transport {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+  }
+  .zone--tempo .transport__state {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.3;
+  }
+}
+
+/* ---------- mobile: a compact band and a compact tempo zone ---------- */
+@media (max-width: 1099px) {
+  .band { padding: 16px 0 14px; }
+  .band__photo { display: none; }
+  .band__title { font-size: 25px; line-height: 1.12; }
+  .band__lede { font-size: 14px; line-height: 1.45; }
+  .zone--tempo > .readout { padding: 8px 10px; }
+  .zone--tempo .readout b { font-size: 34px; }
+  .zone--tempo .readout__facts { font-size: 12px; }
+  .zone--tempo .transport {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+  }
+  .zone--tempo .transport__state { margin: 0; font-size: 12.5px; }
+}

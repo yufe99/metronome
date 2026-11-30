@@ -749,7 +749,12 @@ export default function MetronomeTool({
           data-operation="metronome-meter"
         >
           <h2 className="zone__title">{ui["tool.meterZone"]}</h2>
-          <p className="signature" data-meter-signature>
+          <p
+            className="signature capability-output"
+            data-meter-signature
+            data-tool-output
+            data-jtbd-output
+          >
             {setup.grouping
               ? `${formatSignature(setup.beatsPerBar, setup.denominator)}, ${setup.grouping}`
               : formatSignature(setup.beatsPerBar, setup.denominator)}
@@ -763,7 +768,7 @@ export default function MetronomeTool({
                 className={`lamp lamp--${state} ${
                   running && position.beat === index + 1 ? "is-current" : ""
                 }`}
-                aria-label={`${ui["tool.beatLabel"]} ${index + 1}: ${beatLabel(state)}`}
+                aria-label={`${fill(ui["tool.beatLabel"], { n: index + 1 })}: ${beatLabel(state)}`}
                 onClick={() => cycleBeatState(index)}
               >
                 <span className="lamp__num">{index + 1}</span>
@@ -781,6 +786,7 @@ export default function MetronomeTool({
                 id="meter-select"
                 className="select"
                 data-tool-input="meter"
+                data-jtbd-action="set-meter"
                 value={meterValue}
                 onChange={(event) => {
                   const preset = METER_PRESETS.find((entry) => entry.label === event.target.value);
@@ -879,7 +885,7 @@ export default function MetronomeTool({
           <button
             type="button"
             className="btn btn--small"
-            data-jtbd-action="reset-meter"
+            data-meter-reset
             onClick={() => applySignature(4, 4, "")}
           >
             {ui["tool.resetMeter"]}
@@ -891,7 +897,12 @@ export default function MetronomeTool({
           data-capability="metronome-bars"
           data-operation="metronome-bars"
         >
-          <p className="counter" data-bar-counter>
+          <p
+            className="counter capability-output"
+            data-bar-counter
+            data-tool-output
+            data-jtbd-output
+          >
             {fill(ui["tool.counter"], { bar: position.bar, beat: position.beat })}
           </p>
           <div className="field">
@@ -1045,7 +1056,7 @@ export default function MetronomeTool({
                     <select
                       id="subdivision"
                       className="select"
-                      data-tool-input="subdivision"
+                      data-tool-input="subdivision" data-jtbd-action="set-subdivision"
                       value={setup.subdivision}
                       onChange={(event) =>
                         setSetup((previous) => ({
@@ -1086,13 +1097,19 @@ export default function MetronomeTool({
                   />
                 </div>
               </div>
-              <p className="readout__facts" data-subdivision-readout>
+              <p
+                className="readout__facts capability-output"
+                data-subdivision-readout
+                data-tool-output
+                data-jtbd-output
+              >
                 {subdivisionText}
               </p>
               <button
                 type="button"
                 className="btn btn--small"
-                data-jtbd-action="reset-subdivision"
+               
+                data-subdivision-reset
                 onClick={() =>
                   setSetup((previous) => ({
                     ...previous,
@@ -1157,7 +1174,12 @@ export default function MetronomeTool({
                   </button>
                 </div>
               </div>
-              <p className="readout__facts" data-latency-readout>
+              <p
+                className="readout__facts capability-output"
+                data-latency-readout
+                data-tool-output
+                data-jtbd-output
+              >
                 {fill(ui["tool.latencyText"] ?? "{n} ms output delay, so the click is shifted {n} ms earlier and lands with what you hear.", {
                   n: setup.latencyMs,
                 })}
@@ -1192,7 +1214,13 @@ export default function MetronomeTool({
                   <label className="field__label" htmlFor="share-link">
                     {ui["tool.share"]}
                   </label>
-                  <code className="sharelink" id="share-link" data-share-link>
+                  <code
+                    className="sharelink capability-output"
+                    id="share-link"
+                    data-share-link
+                    data-tool-output
+                    data-jtbd-output
+                  >
                     ?{shareQuery}
                   </code>
                 </div>
