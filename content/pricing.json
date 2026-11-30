@@ -114,7 +114,7 @@
     {
       "id": "checkout",
       "title": "How paying will work",
-      "body": "When the paid plans open, payment will run through a hosted checkout page provided by our payment processor, so your card details never reach this site's servers. Until then there is nothing to buy and no card details to enter. Joining the waitlist asks only for an email address, and that address is used to tell you the day the plans open."
+      "body": "When the paid plans open, payment will run through a hosted checkout page provided by our payment processor, so your card details never reach this site's servers. Until then there is nothing to buy and no card details to enter."
     }
   ],
   "faq": [
@@ -132,7 +132,7 @@
     },
     {
       "question": "Can I cancel any time?",
-      "answer": "There is nothing to cancel today, because no plan has been sold. When the paid plans open, cancelling is one step from the billing portal that took the payment, and the refund policy page states exactly what is refunded and how quickly a refund arrives."
+      "answer": "Once the paid plans open, you can cancel at any time: the rules are set out in Refunds and cancellations below, and you will not need to write to us to stop a plan."
     },
     {
       "question": "Do I need an account?",

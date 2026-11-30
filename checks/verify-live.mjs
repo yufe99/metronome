@@ -60,9 +60,9 @@ async function measureOverflow(page, label) {
 
 async function exerciseTool(page, label) {
   await page.goto(`${URL_BASE}/`, { waitUntil: "domcontentloaded" });
-  await page.waitForSelector("#bpm-input", { timeout: 15000 });
+  await page.waitForSelector("#bpm-number", { timeout: 15000 });
 
-  const initial = Number(await page.inputValue("#bpm-input"));
+  const initial = Number(await page.inputValue("#bpm-number"));
   record("bpm.reads_default", initial > 0, `default ${initial} BPM`);
 
   // The slider is the same value as the number field: move it and read the field.
@@ -73,7 +73,7 @@ async function exerciseTool(page, label) {
     el.dispatchEvent(new Event("change", { bubbles: true }));
   });
   await page.waitForTimeout(150);
-  const afterSlider = Number(await page.inputValue("#bpm-input"));
+  const afterSlider = Number(await page.inputValue("#bpm-number"));
   record("bpm.slider_sets_number", afterSlider === 150, `slider -> ${afterSlider}`);
 
   // ±1 and ±5 steppers.
@@ -81,7 +81,7 @@ async function exerciseTool(page, label) {
   if (await stepper.count()) {
     await stepper.click();
     await page.waitForTimeout(120);
-    const after = Number(await page.inputValue("#bpm-input"));
+    const after = Number(await page.inputValue("#bpm-number"));
     record("bpm.plus_one", after === 151, `151 expected, got ${after}`);
   } else {
     record("bpm.plus_one", false, "no +1 button found");
@@ -94,7 +94,7 @@ async function exerciseTool(page, label) {
       await tap.click();
       await page.waitForTimeout(120);
     }
-    const tapped = Number(await page.inputValue("#bpm-input"));
+    const tapped = Number(await page.inputValue("#bpm-number"));
     record("tap.tempo_updates", tapped > 0 && tapped !== initial, `tapped BPM ${tapped}`);
   } else {
     record("tap.tempo_updates", false, "no Tap button found");
@@ -120,11 +120,11 @@ async function exerciseTool(page, label) {
   }
 
   // Keyboard: Space toggles, arrows change the tempo.
-  await page.locator("#bpm-input").focus();
-  const beforeKey = Number(await page.inputValue("#bpm-input"));
+  await page.locator("#bpm-number").focus();
+  const beforeKey = Number(await page.inputValue("#bpm-number"));
   await page.keyboard.press("ArrowRight");
   await page.waitForTimeout(120);
-  const afterKey = Number(await page.inputValue("#bpm-input"));
+  const afterKey = Number(await page.inputValue("#bpm-number"));
   record("keyboard.arrow_right", afterKey === beforeKey + 1, `${beforeKey} -> ${afterKey}`);
 
   await page.keyboard.press("Space");
@@ -163,8 +163,8 @@ async function phonePass(browser) {
     delete Navigator.prototype.gpu;
   });
   await page.goto(`${URL_BASE}/`, { waitUntil: "domcontentloaded" });
-  await page.waitForSelector("#bpm-input", { timeout: 15000 });
-  const box = await page.locator("#bpm-input").boundingBox();
+  await page.waitForSelector("#bpm-number", { timeout: 15000 });
+  const box = await page.locator("#bpm-number").boundingBox();
   if (box && box.y > 422) {
     overflow.push(`phone: first control starts at ${Math.round(box.y)}px, below the middle of the screen`);
   }

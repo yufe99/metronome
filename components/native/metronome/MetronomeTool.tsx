@@ -1242,8 +1242,6 @@ export default function MetronomeTool({
             </section>
         </div>
 
-      </div>
-
       <div className="plate">
         <svg
           className="plate__svg"
@@ -1294,6 +1292,8 @@ export default function MetronomeTool({
           </g>
         </svg>
         <p className="plate__caption">{ui["tool.plateCaption"]}</p>
+      </div>
+
       </div>
 
       <p className="keyhint">{ui["tool.keys"]}</p>

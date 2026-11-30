@@ -59,7 +59,7 @@ for (const route of ["/", "/tap-tempo/"]) {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   await page.goto(baseUrl + route, { waitUntil: "networkidle" });
   const info = await page.evaluate(() => {
-    const el = document.querySelector("#bpm-input");
+    const el = document.querySelector("#bpm-number");
     const r = el ? el.getBoundingClientRect() : null;
     return {
       firstActionY: r ? Math.round(r.top + window.scrollY) : null,

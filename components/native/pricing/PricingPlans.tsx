@@ -73,7 +73,7 @@ export default function PricingPlans({ tiers, labels, forLines, savePct, deadlin
         {labels.note}
       </p>
 
-      <div className="plans">
+      <div className="plans" id="plans">
         <article className="plan">
           <h3 className="plan__name">{free.name}</h3>
           <p className="plan__price">
