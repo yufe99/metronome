@@ -580,6 +580,11 @@ export default function MetronomeTool({
   };
 
   const tempoState = warning ? "error" : "success";
+  const meterState = setup.meter ? "success" : "idle";
+  const latencyState = Number.isFinite(setup.latencyMs) ? "success" : "idle";
+  const subdivisionState = "success";
+  const shareState = shareQuery ? "success" : "idle";
+  const barsState = "success";
 
   return (
     <div
@@ -746,6 +751,7 @@ export default function MetronomeTool({
         <section
           className="zone zone--meter"
           data-capability="metronome-meter"
+          data-state={meterState}
           data-operation="metronome-meter"
         >
           <h2 className="zone__title">{ui["tool.meterZone"]}</h2>
@@ -895,6 +901,7 @@ export default function MetronomeTool({
         <section
           className="zone zone--bars"
           data-capability="metronome-bars"
+          data-state={barsState}
           data-operation="metronome-bars"
         >
           <p
@@ -1045,6 +1052,7 @@ export default function MetronomeTool({
 <section
               className="capability"
               data-capability="metronome-subdivision"
+              data-state={subdivisionState}
               data-operation="metronome-subdivision"
             >
               <div className="field-row more__row">
@@ -1124,6 +1132,7 @@ export default function MetronomeTool({
 <section
               className="capability"
               data-capability="metronome-latency"
+              data-state={latencyState}
               data-operation="metronome-latency"
             >
               <div className="field-row more__row">
@@ -1207,6 +1216,7 @@ export default function MetronomeTool({
 <section
               className="capability"
               data-capability="metronome-share"
+              data-state={shareState}
               data-operation="metronome-share"
             >
               <div className="field-row more__row">
