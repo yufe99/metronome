@@ -87,7 +87,7 @@ export default function PricingPage({
     <>
       <SkipLink />
       <SiteHeader config={config} route={route.path} />
-      <main>
+      <main id="main">
         <section className="section band">
           <div className="container">
             <h1>{content.h1}</h1>
