@@ -237,6 +237,38 @@ export async function handleApi(request, env) {
       });
     }
 
+    if (path === "/api/_site/events" && method === "POST") {
+      // The site's own event record: one row per reported event, written at
+      // the moment the visitor's action happened.
+      const body = (await readJson(request)) ?? {};
+      if (!db) return jsonResponse({ error: "api_not_configured" }, 503);
+      const name = String(body.name ?? "").trim();
+      if (!/^[a-z][a-z0-9_]{1,39}$/.test(name)) return jsonResponse({ error: "invalid_event" }, 400);
+      const props = body.props && typeof body.props === "object" ? body.props : {};
+      const id = `evt_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`;
+      // The table is created by the migration (migrations/0002_site_events.sql)
+      // on every environment this site binds. A binding whose database has
+      // not seen that migration yet gets the same table here, so the route
+      // records the event instead of answering an error.
+      try {
+        await db.prepare(
+          "CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT, props TEXT, occurred_at TEXT NOT NULL)",
+        ).run();
+      } catch {
+        // The insert below reports the real problem if the table cannot be made.
+      }
+      await db.prepare(
+        "INSERT INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?, ?, ?, ?, ?)",
+      ).bind(
+        id,
+        name,
+        String(body.path ?? "/").slice(0, 300),
+        JSON.stringify(props).slice(0, 4000),
+        new Date().toISOString(),
+      ).run();
+      return jsonResponse({ ok: true, id }, 202);
+    }
+
     return jsonResponse({ error: "not_found" }, 404);
   } catch (error) {
     return jsonResponse({ error: "api_error", message: String(error?.message ?? error) }, 500);

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { UiStrings } from "../../../lib/ui-strings";
+import { reportEvent } from "../../../lib/events";
 
 type BeatState = "accent" | "normal" | "soft" | "silent";
 type Subdivision = "none" | "eighth" | "triplet" | "sixteenth" | "swing";
@@ -426,6 +427,10 @@ export default function MetronomeTool({
       timerRef.current = null;
     }
     setRunning(false);
+    reportEvent("task_complete", {
+      bpm: setupRef.current.bpm,
+      beats_per_bar: setupRef.current.beatsPerBar,
+    });
   }, []);
 
   const start = useCallback(async () => {
@@ -465,6 +470,10 @@ export default function MetronomeTool({
       }
     }, 25);
     setRunning(true);
+    reportEvent("task_start", {
+      bpm: setupRef.current.bpm,
+      beats_per_bar: setupRef.current.beatsPerBar,
+    });
   }, [ensureContext, scheduleBeat]);
 
   const toggle = useCallback(() => {
@@ -548,10 +557,25 @@ export default function MetronomeTool({
   const copyShare = useCallback(() => {
     const link = `${window.location.origin}${window.location.pathname}?${shareQuery}`;
     setCopied(true);
+    reportEvent("export", { kind: "share_link" });
     if (typeof navigator !== "undefined" && navigator.clipboard) {
       void navigator.clipboard.writeText(link).catch(() => undefined);
     }
   }, [shareQuery]);
+
+  /* --------------------------------------------- practice session end */
+
+  useEffect(() => {
+    const onLeave = () => {
+      if (!running) return;
+      reportEvent("practice_session_end", {
+        bpm: setupRef.current.bpm,
+        beats_per_bar: setupRef.current.beatsPerBar,
+      });
+    };
+    window.addEventListener("pagehide", onLeave);
+    return () => window.removeEventListener("pagehide", onLeave);
+  }, [running]);
 
   /* -------------------------------------------------------------- keyboard */
 
