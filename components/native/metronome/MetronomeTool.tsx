@@ -1005,6 +1005,18 @@ export default function MetronomeTool({
           <button
             type="button"
             className="btn btn--small"
+            data-shipsite-example="7/8 in 2+2+3"
+            onClick={() => applySignature(7, 8, "2+2+3")}
+          >
+            {ui["tool.exampleMeter"]}
+          </button>
+          <p className="field__hint example-credit" data-shipsite-example-credit>
+            {ui["tool.exampleMeterCredit"]}
+          </p>
+
+          <button
+            type="button"
+            className="btn btn--small"
             data-meter-reset
             onClick={() => applySignature(4, 4, "")}
           >

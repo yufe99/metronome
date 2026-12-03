@@ -86,6 +86,9 @@ const EN: UiStrings = {
   "tool.outOfRange": "BPM above {max} is out of range, so {max} is used.",
   "tool.underRange": "BPM below {min} is out of range, so {min} is used.",
   "tool.resetMeter": "Reset meter",
+  "tool.exampleMeter": "Try the 7/8 example",
+  "tool.exampleMeterCredit":
+    "7/8 grouped 2+2+3, written by this site's own metronome. Nothing to download, no external media.",
   "tool.resetBars": "Reset bar count",
   "tool.resetSubdivision": "Reset subdivision",
   "tool.timbre.0": "Wood block",

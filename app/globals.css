@@ -2836,6 +2836,7 @@ details.more:not([open]) > .more__body { display: none; }
   .zone--meter > .field-row--meter { order: 4; }
   .zone--meter > .lamps__hint,
   .zone--meter > .field__hint { display: none; }
+  .zone--meter > .field__hint.example-credit { display: block; }
   .zone--meter .lamp { width: 40px; height: 40px; }
 }
 

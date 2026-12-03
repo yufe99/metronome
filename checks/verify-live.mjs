@@ -140,10 +140,10 @@ async function exerciseTool(page, label) {
   // The meter and subdivision controls answer too.
   const meter = page.locator("#meter-select");
   if (await meter.count()) {
-    await meter.selectOption("7");
+    await meter.selectOption("7/8");
     await page.waitForTimeout(150);
     const value = await meter.inputValue();
-    record("meter.select", value === "7", `meter ${value}`);
+    record("meter.select", value === "7/8", `meter ${value}`);
     const numerator = page.locator("#meter-beats");
     if (await numerator.count()) {
       await numerator.fill("7");
