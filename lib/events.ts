@@ -12,6 +12,8 @@ export type SiteEventName =
   | "page_view"
   | "task_start"
   | "task_complete"
+  | "task_error"
+  | "tool_job"
   | "export"
   | "checkout"
   | "purchase"
@@ -33,9 +35,9 @@ declare global {
   }
 }
 
+const CONSENT_KEY = "shipsite-consent";
 const SID_KEY = "shipsite-sid";
 const SID_TS_KEY = "shipsite-sid-at";
-const CONSENT_KEY = "shipsite-consent";
 const SID_MAX_AGE_MS = 30 * 60 * 1000;
 
 /** The site's measurement mode, as its privacy page states it. */
@@ -44,7 +46,10 @@ function measurementMode(): string {
   return config.runtimePrivacy?.analytics || "aggregate";
 }
 
-/** The visit's id, only in the "session" mode after consent. */
+/**
+ * The visit's id, only in the "session" mode after consent. In every other
+ * mode nothing is kept in the browser at all.
+ */
 function visitId(): string {
   if (measurementMode() !== "session") return "";
   if (typeof window === "undefined") return "";
@@ -57,15 +62,20 @@ function visitId(): string {
       window.sessionStorage.setItem(SID_TS_KEY, String(now));
       return stored;
     }
-    const bytes = new Uint8Array(8);
-    crypto.getRandomValues(bytes);
-    const sid = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+    const sid = randomHex(8);
     window.sessionStorage.setItem(SID_KEY, sid);
     window.sessionStorage.setItem(SID_TS_KEY, String(now));
     return sid;
   } catch {
     return "";
   }
+}
+
+/** 16 lowercase hex characters, made for this page load only. */
+export function randomHex(bytes: number): string {
+  const buffer = new Uint8Array(bytes);
+  crypto.getRandomValues(buffer);
+  return Array.from(buffer, (byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
 function forwardToPlatforms(name: SiteEventName, props: SiteEventProps): void {

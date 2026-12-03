@@ -421,6 +421,49 @@ export default function MetronomeTool({
     }
   }, []);
 
+  /* The site's own job record: one tool_job per run of the click, reported
+     once the visitor's first action after the result (or the failure) is
+     known. The props carry the job's own numbers and never the visitor's
+     input. */
+  const pendingJobRef = useRef<{
+    outcome: "ok" | "error" | "stopped";
+    reason: string;
+    ms: number;
+    lane: string;
+    dur_s: number;
+    fmt: string;
+    kbps: number;
+    bpm: number;
+    beats_per_bar: number;
+  } | null>(null);
+  const jobStartedAtRef = useRef<number | null>(null);
+
+  const reportPendingJob = useCallback((next: string) => {
+    const job = pendingJobRef.current;
+    if (!job) return;
+    pendingJobRef.current = null;
+    reportEvent("tool_job", { ...job, next });
+  }, []);
+
+  /* The first thing the visitor does after the result (or the failure) says
+     how the job ended: a changed setting is an adjustment, a corrected
+     field after a failure is a retry, and a hidden page ends it. */
+  const jobSnapshotRef = useRef("");
+  useEffect(() => {
+    const snapshot = `${JSON.stringify(setup)}|${bpmText}`;
+    if (snapshot === jobSnapshotRef.current) return;
+    jobSnapshotRef.current = snapshot;
+    const pending = pendingJobRef.current;
+    if (!pending) return;
+    reportPendingJob(pending.outcome === "error" ? "retry" : "adjust");
+  }, [setup, bpmText, reportPendingJob]);
+
+  useEffect(() => {
+    const onHide = () => reportPendingJob("leave");
+    window.addEventListener("pagehide", onHide);
+    return () => window.removeEventListener("pagehide", onHide);
+  }, [reportPendingJob]);
+
   const stop = useCallback(() => {
     if (timerRef.current !== null) {
       window.clearInterval(timerRef.current);
@@ -431,20 +474,49 @@ export default function MetronomeTool({
       bpm: setupRef.current.bpm,
       beats_per_bar: setupRef.current.beatsPerBar,
     });
-  }, []);
+    const startedAt = jobStartedAtRef.current ?? Date.now();
+    const elapsed = Math.max(0, Date.now() - startedAt);
+    jobStartedAtRef.current = null;
+    pendingJobRef.current = {
+      outcome: "stopped",
+      reason: "visitor_stopped",
+      ms: elapsed,
+      lane: "device",
+      dur_s: 0,
+      fmt: "",
+      kbps: 0,
+      bpm: setupRef.current.bpm,
+      beats_per_bar: setupRef.current.beatsPerBar,
+    };
+    reportPendingJob("adjust");
+  }, [reportPendingJob]);
 
   const start = useCallback(async () => {
     /* An empty or unreadable tempo field says so instead of starting on the
        value it still remembers. */
     const rawValue = bpmInputRef.current?.value ?? "";
     const parsedValue = Number(rawValue.trim());
+    const pressedAt = Date.now();
     if (rawValue.trim() === "" || !Number.isFinite(parsedValue)) {
+      const reason = rawValue.trim() === "" ? "empty_tempo" : "invalid_tempo";
       setBpmError(
         fill(
           rawValue.trim() === "" ? ui["tool.bpmEmpty"] : ui["tool.bpmInvalid"],
           { min: BPM_MIN, max: BPM_MAX },
         ),
       );
+      reportEvent("task_error", { reason });
+      pendingJobRef.current = {
+        outcome: "error",
+        reason,
+        ms: 0,
+        lane: "device",
+        dur_s: 0,
+        fmt: "",
+        kbps: 0,
+        bpm: setupRef.current.bpm,
+        beats_per_bar: setupRef.current.beatsPerBar,
+      };
       bpmInputRef.current?.focus();
       return;
     }
@@ -454,6 +526,18 @@ export default function MetronomeTool({
     const ctx = await ensureContext();
     if (!ctx) {
       setSoundState("blocked");
+      reportEvent("task_error", { reason: "audio_blocked" });
+      pendingJobRef.current = {
+        outcome: "error",
+        reason: "audio_blocked",
+        ms: Math.max(0, Date.now() - pressedAt),
+        lane: "device",
+        dur_s: 0,
+        fmt: "",
+        kbps: 0,
+        bpm: setupRef.current.bpm,
+        beats_per_bar: setupRef.current.beatsPerBar,
+      };
       return;
     }
     positionRef.current = { bar: 1, beat: 1 };
@@ -474,6 +558,18 @@ export default function MetronomeTool({
       bpm: setupRef.current.bpm,
       beats_per_bar: setupRef.current.beatsPerBar,
     });
+    jobStartedAtRef.current = Date.now();
+    pendingJobRef.current = {
+      outcome: "ok",
+      reason: "started",
+      ms: Math.max(0, Date.now() - pressedAt),
+      lane: "device",
+      dur_s: 0,
+      fmt: "",
+      kbps: 0,
+      bpm: setupRef.current.bpm,
+      beats_per_bar: setupRef.current.beatsPerBar,
+    };
   }, [ensureContext, scheduleBeat]);
 
   const toggle = useCallback(() => {
@@ -557,11 +653,12 @@ export default function MetronomeTool({
   const copyShare = useCallback(() => {
     const link = `${window.location.origin}${window.location.pathname}?${shareQuery}`;
     setCopied(true);
+    reportPendingJob("download");
     reportEvent("export", { kind: "share_link" });
     if (typeof navigator !== "undefined" && navigator.clipboard) {
       void navigator.clipboard.writeText(link).catch(() => undefined);
     }
-  }, [shareQuery]);
+  }, [shareQuery, reportPendingJob]);
 
   /* --------------------------------------------- practice session end */
 
@@ -1087,6 +1184,31 @@ export default function MetronomeTool({
                 : ui["tool.toneSame"]}
             </span>
           </div>
+          <div className="field">
+            <label className="field__label" htmlFor="timbre">
+              {ui["tool.timbre"]}
+            </label>
+            <div className="selectwrap">
+              <select
+                id="timbre"
+                className="select"
+                data-tool-input="timbre"
+                value={setup.timbre}
+                onChange={(event) =>
+                  setSetup((previous) => ({
+                    ...previous,
+                    timbre: Number(event.target.value),
+                  }))
+                }
+              >
+                {TIMBRES.map((timbre, index) => (
+                  <option key={timbre.freq} value={index}>
+                    {ui[`tool.timbre.${index}`]}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
           <button
             type="button"
             className="btn btn--small"
@@ -1110,31 +1232,6 @@ export default function MetronomeTool({
             
 
             <div className="more__row">
-              <div className="field">
-                <label className="field__label" htmlFor="timbre">
-                  {ui["tool.timbre"]}
-                </label>
-                <div className="selectwrap">
-                  <select
-                    id="timbre"
-                    className="select"
-                    data-tool-input="timbre"
-                    value={setup.timbre}
-                    onChange={(event) =>
-                      setSetup((previous) => ({
-                        ...previous,
-                        timbre: Number(event.target.value),
-                      }))
-                    }
-                  >
-                    {TIMBRES.map((timbre, index) => (
-                      <option key={timbre.freq} value={index}>
-                        {ui[`tool.timbre.${index}`]}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
               <div className="field">
                 <label className="field__label" htmlFor="volume">
                   {ui["tool.volume"]}
