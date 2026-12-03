@@ -68,7 +68,13 @@ async function exerciseTool(page, label) {
   // The slider is the same value as the number field: move it and read the field.
   const slider = page.locator("#bpm-slider");
   await slider.evaluate((el) => {
-    el.value = "150";
+    // React tracks the value it last wrote, so the native setter is used to
+    // make the change visible to the component.
+    const setter = Object.getOwnPropertyDescriptor(
+      window.HTMLInputElement.prototype,
+      "value",
+    ).set;
+    setter.call(el, "150");
     el.dispatchEvent(new Event("input", { bubbles: true }));
     el.dispatchEvent(new Event("change", { bubbles: true }));
   });
@@ -77,7 +83,8 @@ async function exerciseTool(page, label) {
   record("bpm.slider_sets_number", afterSlider === 150, `slider -> ${afterSlider}`);
 
   // ±1 and ±5 steppers.
-  const stepper = page.getByRole("button", { name: /faster by 1/i }).first();
+  // The rendered stepper is labelled "One beat per minute faster".
+  const stepper = page.getByRole("button", { name: /one beat per minute faster/i }).first();
   if (await stepper.count()) {
     await stepper.click();
     await page.waitForTimeout(120);
