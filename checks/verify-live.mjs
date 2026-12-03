@@ -120,7 +120,7 @@ async function exerciseTool(page, label) {
   }
 
   // Keyboard: Space toggles, arrows change the tempo.
-  await page.locator("#bpm-number").focus();
+  await page.locator("body").click({ position: { x: 4, y: 4 } });
   const beforeKey = Number(await page.inputValue("#bpm-number"));
   await page.keyboard.press("ArrowRight");
   await page.waitForTimeout(120);
@@ -138,13 +138,13 @@ async function exerciseTool(page, label) {
   }
 
   // The meter and subdivision controls answer too.
-  const meter = page.locator("#meter-input");
+  const meter = page.locator("#meter-select");
   if (await meter.count()) {
     await meter.selectOption("7");
     await page.waitForTimeout(150);
     const value = await meter.inputValue();
     record("meter.select", value === "7", `meter ${value}`);
-    const numerator = page.locator("#numerator-input");
+    const numerator = page.locator("#meter-beats");
     if (await numerator.count()) {
       await numerator.fill("7");
       await page.waitForTimeout(150);

@@ -5,6 +5,8 @@ import type { UiStrings } from "../../../lib/ui-strings";
 
 type BeatState = "accent" | "normal" | "soft" | "silent";
 type Subdivision = "none" | "eighth" | "triplet" | "sixteenth" | "swing";
+/** Lifecycle every capability section publishes on its own element. */
+type CapabilityPhase = "idle" | "working" | "success";
 
 interface Setup {
   bpm: number;
@@ -175,6 +177,9 @@ export default function MetronomeTool({
   const [tapSpread, setTapSpread] = useState<number | null>(null);
   const [copied, setCopied] = useState(false);
   const [warning, setWarning] = useState<string | null>(null);
+  const [bpmError, setBpmError] = useState<string | null>(null);
+  const [starting, setStarting] = useState(false);
+  const bpmInputRef = useRef<HTMLInputElement | null>(null);
   const [docked, setDocked] = useState(false);
   const [soundState, setSoundState] = useState<"on" | "off" | "blocked">("off");
   const [theme, setTheme] = useState<"light" | "dark">("light");
@@ -191,6 +196,64 @@ export default function MetronomeTool({
   const positionRef = useRef({ bar: 1, beat: 1 });
   const tapTimesRef = useRef<number[]>([]);
   const clickTimesRef = useRef<number[]>([]);
+  const [capPhases, setCapPhases] = useState<Record<string, CapabilityPhase>>({});
+  const capTimersRef = useRef<Record<string, number>>({});
+
+  const markCapability = useCallback((name: string) => {
+    setCapPhases((previous) => ({ ...previous, [name]: "working" }));
+    const existing = capTimersRef.current[name];
+    if (existing !== undefined) window.clearTimeout(existing);
+    capTimersRef.current[name] = window.setTimeout(() => {
+      setCapPhases((previous) => ({ ...previous, [name]: "success" }));
+    }, 180);
+  }, []);
+
+  const settleCapability = useCallback((name: string) => {
+    setCapPhases((previous) =>
+      previous[name] === "success" ? previous : { ...previous, [name]: "success" },
+    );
+  }, []);
+
+  const capabilityPhase = useCallback(
+    (name: string): CapabilityPhase => capPhases[name] ?? "idle",
+    [capPhases],
+  );
+
+  /* Each capability section publishes its own lifecycle on its own element:
+     idle until the visitor works it, working while it runs, success the
+     moment its own marked output shows the result. */
+  useEffect(() => {
+    const root = cardRef.current;
+    if (!root) return;
+    const onEvent = (event: Event) => {
+      const target = event.target as HTMLElement | null;
+      if (!target || typeof target.closest !== "function") return;
+      const section = target.closest("[data-capability]");
+      if (!section) return;
+      const name = section.getAttribute("data-capability");
+      if (!name || name === "metronome-tempo") return;
+      markCapability(name);
+    };
+    const types = ["change", "input", "click"];
+    types.forEach((type) => root.addEventListener(type, onEvent, true));
+    const observer = new MutationObserver((records) => {
+      for (const record of records) {
+        const target = record.target as HTMLElement | null;
+        if (!target || typeof target.closest !== "function") continue;
+        const section = target.closest("[data-capability]");
+        if (!section) continue;
+        const name = section.getAttribute("data-capability");
+        if (!name || name === "metronome-tempo") continue;
+        settleCapability(name);
+      }
+    });
+    observer.observe(root, { subtree: true, childList: true, characterData: true });
+    return () => {
+      types.forEach((type) => root.removeEventListener(type, onEvent, true));
+      observer.disconnect();
+      Object.values(capTimersRef.current).forEach((timer) => window.clearTimeout(timer));
+    };
+  }, [markCapability, settleCapability]);
 
   /* ------------------------------------------------------------------ tempo */
 
@@ -198,6 +261,11 @@ export default function MetronomeTool({
     const clamped = clampBpm(value);
     setBpmText(String(clamped));
     setSetup((previous) => ({ ...previous, bpm: clamped }));
+    /* The page that hosts the tool can follow the tempo the visitor lands on,
+       so its "open the metronome at this tempo" link carries the number. */
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new CustomEvent("metronome:bpm", { detail: clamped }));
+    }
     if (!silent) {
       if (Number.isFinite(value) && value > BPM_MAX) {
         setWarning(
@@ -361,6 +429,23 @@ export default function MetronomeTool({
   }, []);
 
   const start = useCallback(async () => {
+    /* An empty or unreadable tempo field says so instead of starting on the
+       value it still remembers. */
+    const rawValue = bpmInputRef.current?.value ?? "";
+    const parsedValue = Number(rawValue.trim());
+    if (rawValue.trim() === "" || !Number.isFinite(parsedValue)) {
+      setBpmError(
+        fill(
+          rawValue.trim() === "" ? ui["tool.bpmEmpty"] : ui["tool.bpmInvalid"],
+          { min: BPM_MIN, max: BPM_MAX },
+        ),
+      );
+      bpmInputRef.current?.focus();
+      return;
+    }
+    setBpmError(null);
+    setStarting(true);
+    window.setTimeout(() => setStarting(false), 350);
     const ctx = await ensureContext();
     if (!ctx) {
       setSoundState("blocked");
@@ -404,9 +489,23 @@ export default function MetronomeTool({
           ? (sorted[middle - 1] + sorted[middle]) / 2
           : sorted[middle];
       if (median > 0) {
-        const next = clampBpm(60000 / median);
+        const raw = 60000 / median;
+        const next = clampBpm(raw);
         setBpm(next, true);
-        setWarning(null);
+        /* A tap that reads outside the range is clamped, and the page says so. */
+        if (raw > BPM_MAX) {
+          setWarning(
+            fill(ui["tool.outOfRange"] ?? "BPM above {max} is out of range, so {max} is used.", {
+              max: BPM_MAX,
+            }),
+          );
+        } else if (raw < BPM_MIN) {
+          setWarning(
+            fill(ui["tool.underRange"], { min: BPM_MIN }),
+          );
+        } else {
+          setWarning(null);
+        }
       }
       setTapSpread(Math.round(Math.max(...recent) - Math.min(...recent)));
     } else {
@@ -580,6 +679,11 @@ export default function MetronomeTool({
   };
 
   const tempoState = warning ? "error" : "success";
+  const meterState = capabilityPhase("metronome-meter");
+  const barsState = capabilityPhase("metronome-bars");
+  const subdivisionState = capabilityPhase("metronome-subdivision");
+  const latencyState = capabilityPhase("metronome-latency");
+  const shareState = capabilityPhase("metronome-share");
 
   return (
     <div
@@ -617,6 +721,7 @@ export default function MetronomeTool({
 
           <div className="sliderblock">
             <input
+              id="bpm-slider"
               className="slider"
               type="range"
               min={BPM_MIN}
@@ -635,6 +740,7 @@ export default function MetronomeTool({
               </label>
               <input
                 id="bpm-number"
+                ref={bpmInputRef}
                 className="numfield"
                 type="number"
                 inputMode="numeric"
@@ -647,10 +753,23 @@ export default function MetronomeTool({
                   const raw = event.target.value;
                   setBpmText(raw);
                   const value = Number(raw);
-                  if (raw !== "" && Number.isFinite(value)) setBpm(value);
+                  if (raw.trim() === "") {
+                    setBpmError(fill(ui["tool.bpmEmpty"], { min: BPM_MIN, max: BPM_MAX }));
+                  } else if (!Number.isFinite(value)) {
+                    setBpmError(fill(ui["tool.bpmInvalid"], { min: BPM_MIN, max: BPM_MAX }));
+                  } else {
+                    setBpmError(null);
+                    setBpm(value);
+                  }
                 }}
-                onBlur={() => setBpmText(String(setupRef.current.bpm))}
+                aria-invalid={bpmError ? true : undefined}
+                aria-describedby={bpmError ? "bpm-error" : undefined}
               />
+              {bpmError ? (
+                <p className="field__error" id="bpm-error" role="alert">
+                  {bpmError}
+                </p>
+              ) : null}
             </div>
             <div className="stepper" role="group" aria-label={ui["tool.bpm"]}>
               <button
@@ -746,6 +865,7 @@ export default function MetronomeTool({
         <section
           className="zone zone--meter"
           data-capability="metronome-meter"
+          data-state={meterState}
           data-operation="metronome-meter"
         >
           <h2 className="zone__title">{ui["tool.meterZone"]}</h2>
@@ -895,6 +1015,7 @@ export default function MetronomeTool({
         <section
           className="zone zone--bars"
           data-capability="metronome-bars"
+          data-state={barsState}
           data-operation="metronome-bars"
         >
           <p
@@ -1045,6 +1166,7 @@ export default function MetronomeTool({
 <section
               className="capability"
               data-capability="metronome-subdivision"
+              data-state={subdivisionState}
               data-operation="metronome-subdivision"
             >
               <div className="field-row more__row">
@@ -1124,6 +1246,7 @@ export default function MetronomeTool({
 <section
               className="capability"
               data-capability="metronome-latency"
+              data-state={latencyState}
               data-operation="metronome-latency"
             >
               <div className="field-row more__row">
@@ -1207,6 +1330,7 @@ export default function MetronomeTool({
 <section
               className="capability"
               data-capability="metronome-share"
+              data-state={shareState}
               data-operation="metronome-share"
             >
               <div className="field-row more__row">
