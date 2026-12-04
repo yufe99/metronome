@@ -30,6 +30,11 @@ export default function RefundPolicyPage({
             expected, write to us through the <a href="/contact/">contact page</a> and
             say which plan and which payment you mean.
           </p>
+          <p>
+            Related reading: <a href="/methodology/">how accurate this metronome is and how to check it</a>{" "}
+            explains what drift, jitter and output latency mean on the page you are
+            about to use.
+          </p>
         </>
       }
     />

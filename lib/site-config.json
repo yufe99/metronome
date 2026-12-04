@@ -240,6 +240,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/methodology/",
+      "contentKey": "methodology",
+      "role": "guide",
+      "title": "Metronome Accuracy: How to Check the Beat",
+      "description": "Learn how metronome accuracy is measured, how to check this browser metronome against a reference, and why its Web Audio timing remains steady.",
+      "index": true,
+      "navLabel": "Accuracy",
+      "lastModified": "2026-12-04",
+      "canonical": "/methodology/"
     }
   ],
   "nav": [
@@ -254,6 +265,10 @@
     {
       "label": "Tap Tempo",
       "href": "/tap-tempo/"
+    },
+    {
+      "label": "Accuracy",
+      "href": "/methodology/"
     }
   ],
   "navGroups": [],
@@ -1702,6 +1717,10 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "Accuracy",
+          "href": "/methodology/"
         }
       ]
     },

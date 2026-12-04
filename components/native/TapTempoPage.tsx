@@ -61,6 +61,17 @@ export default function TapTempoPage({
           <SectionView key={section.id ?? section.title} section={section} />
         ))}
 
+        <section className="section" id="related-reading">
+          <div className="container">
+            <p className="section__lede prose">
+              This page reads your pulse; the{" "}
+              <a href="/methodology/">metronome accuracy guide</a> covers the other side
+              of the question: how steady the click itself is, and how to check it
+              against a reference.
+            </p>
+          </div>
+        </section>
+
         <FaqView faq={page.faq} />
         </article>
       </main>

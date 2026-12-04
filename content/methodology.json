@@ -1,0 +1,127 @@
+{
+  "title": "Metronome Accuracy: How to Check the Beat",
+  "description": "Learn how metronome accuracy is measured, how to check this browser metronome against a reference, and why its Web Audio timing remains steady.",
+  "h1": "How Accurate Is This Metronome, and How Do You Check It?",
+  "heroText": "A practical guide to testing a browser metronome without assuming that one timing tolerance suits every device, speaker, or reference. Learn what drift, jitter, and output latency mean, then check the beat for yourself.",
+  "ctas": [
+    {
+      "label": "Open the metronome",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Use the tap tempo tool",
+      "href": "/tap-tempo/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-accuracy-means",
+      "title": "What metronome accuracy means",
+      "body": "Accuracy is the difference between the beats per minute you selected and the rate of the beat actually heard over time. Three different timing effects can make a metronome feel wrong:",
+      "items": [
+        {
+          "title": "Long-term drift",
+          "body": "Drift is a gradual change in the average beat rate. Each beat may be spaced consistently, but the running tempo slowly moves away from the selected setting."
+        },
+        {
+          "title": "Beat-to-beat jitter",
+          "body": "Jitter is variation in the gaps between neighboring beats. A click can alternate between slightly early and slightly late even when its average rate remains correct."
+        },
+        {
+          "title": "Device audio latency",
+          "body": "Latency is the delay between a scheduled beat and the moment it reaches your ears through the device’s audio path. A fixed delay changes when you hear the beat, but not necessarily the spacing between beats."
+        }
+      ]
+    },
+    {
+      "id": "check-against-a-reference",
+      "title": "How to check the metronome against a reference",
+      "body": "Use a reference you trust, play the metronome and reference together, and listen for a developing difference rather than judging a single beat.",
+      "items": [
+        {
+          "title": "Use a known steady recording",
+          "body": "Play a recording whose pulse is known to remain steady, then start this [browser metronome](/). Listen for any point where one pulse begins to arrive consistently before or after the other."
+        },
+        {
+          "title": "Compare with a mechanical metronome",
+          "body": "Set the mechanical metronome to the same tempo and let both run together. Because a mechanical clock can also slow as its mechanism changes, confirm any apparent drift over a sustained comparison rather than reacting to one early or late click."
+        },
+        {
+          "title": "Try a stopwatch for gross drift",
+          "body": "Count a number of beat intervals, note the elapsed time, and compare it with the time expected at the selected tempo. Manual stopping and reaction time make this less useful for measuring small beat-to-beat differences, but it can reveal a clear overall drift."
+        },
+        {
+          "title": "Use a realistic tolerance",
+          "body": "Separate clocks, speakers, recordings, and the person listening can all contribute small differences. Treat a result as convincing only when the pulse remains close to the reference for a sustained stretch; there is no universal millisecond threshold that is accurate for every setup."
+        }
+      ]
+    },
+    {
+      "id": "quick-self-test",
+      "title": "A quick listening self-test",
+      "body": "This is a useful first check before comparing devices or settings.",
+      "items": [
+        {
+          "title": "Tap a steady beat",
+          "body": "Tap a foot, finger, or pencil on a surface at an even pace. A steady internal pulse gives you something stable to compare against."
+        },
+        {
+          "title": "Let the metronome run",
+          "body": "Start the metronome and listen for 30–60 seconds. Notice whether each click stays aligned with your pulse or whether the gap gradually opens in one direction."
+        },
+        {
+          "title": "Treat this as a drift check, not a laboratory test",
+          "body": "An ear-only comparison can reveal cumulative drift, but it cannot measure output latency precisely or reliably distinguish every small source of jitter. Use a recorded reference or another reference clock for a closer check."
+        }
+      ]
+    },
+    {
+      "id": "timing-method",
+      "title": "How this metronome keeps its timing steady",
+      "body": "The site’s timing path uses Web Audio, AudioWorklet, and lookahead scheduling rather than relying on a browser timer to trigger each click exactly when it is due.",
+      "items": [
+        {
+          "title": "Web Audio provides the audio clock",
+          "body": "Sound events can be placed on the browser’s audio timeline, which is more suitable for repeating musical events than firing individual clicks from ordinary page timing."
+        },
+        {
+          "title": "AudioWorklet handles audio-side timing work",
+          "body": "An AudioWorklet gives the timing signal a dedicated audio-processing context, keeping beat generation out of the normal page-maintenance rhythm."
+        },
+        {
+          "title": "Lookahead scheduling prepares beats early",
+          "body": "The metronome schedules upcoming beats ahead of the playhead and lets the audio timeline place them at their intended times. This reduces the chance that momentary page activity will interrupt the pulse."
+        },
+        {
+          "title": "Measured values need a live test",
+          "body": "This guide explains the implementation and its limits, but it does not publish drift, jitter, or latency figures that have not been measured in the live build. Such figures should come from the running implementation on a stated device and test setup, not from a generic browser promise."
+        }
+      ]
+    },
+    {
+      "id": "long-practice-session",
+      "title": "When the pulse feels unstable during a long session",
+      "body": "A cumulative difference can make a steady-looking click feel increasingly early or late against your practiced pulse. Work through these checks one at a time:",
+      "items": [
+        {
+          "title": "Check the reference again",
+          "body": "Confirm that the recording or reference clock is still steady. If the reference has changed, a comparison can falsely suggest that the metronome has drifted."
+        },
+        {
+          "title": "Recalibrate output latency",
+          "body": "Use the metronome’s latency calibration to account for the delay introduced by your browser, device, output route, headphones, or speakers. Then compare again with the same reference."
+        },
+        {
+          "title": "Restart the beat and listen afresh",
+          "body": "Restarting resets the active timing sequence and gives you a clean comparison point. If the pulse still seems to move away, test against a steadier reference before changing the selected tempo."
+        }
+      ]
+    },
+    {
+      "id": "find-a-reference-tempo",
+      "title": "Need a steady starting tempo first?",
+      "body": "If you do not yet have a reference at the speed you want, use the [tap tempo calculator](/tap-tempo/) to find a tempo from a steady pulse. It reports both the resulting BPM and how even your taps were, so you can open the metronome at that tempo and begin the accuracy check with a clearly stated starting point."
+    }
+  ]
+}
