@@ -126,12 +126,13 @@ try {
     await page.locator("[data-jtbd-action='copy']").first().click();
     await page.waitForTimeout(400);
     const shared = await page.evaluate(() => {
-      const field = document.querySelector("[data-share-url], input[readonly][value*='bpm=']");
-      const fromField = field && field.value ? field.value : "";
-      return fromField || window.location.href;
+      const node = document.querySelector("[data-share-link]");
+      const text = node && node.textContent ? node.textContent.trim() : "";
+      return text || window.location.href;
     });
     if (!/bpm=/.test(shared)) throw new Error(`no share url with bpm: ${shared}`);
-    return `share url ${shared.slice(0, 120)}`;
+    if (!/states=/.test(shared)) throw new Error(`share url carries no beat states: ${shared}`);
+    return `share url ${shared.slice(0, 160)}`;
   });
 
   await step("metronome page loads", async () => {

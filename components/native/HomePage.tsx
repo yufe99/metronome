@@ -3,6 +3,7 @@ import type { PageContent } from "../../lib/content";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { SiteFooter, SiteHeader, SkipLink } from "../site/SiteChrome";
 import MetronomeTool from "./metronome/MetronomeTool";
+import SocialProof from "./SocialProof";
 import { InlineText, CtaRow, FaqView, SectionView, type LocalContent } from "./blocks";
 
 export default function HomePage({
@@ -27,6 +28,7 @@ export default function HomePage({
             <div>
               <h1 className="band__title">{page.h1}</h1>
               <CtaRow ctas={page.ctas} />
+              <SocialProof />
             </div>
             <p className="band__lede"><InlineText text={page.heroText} /></p>
             <img

@@ -3037,3 +3037,25 @@ details.more:not([open]) > .more__body { display: none; }
   font-size: 0.85rem;
   color: var(--ink-muted, #555);
 }
+
+/* The home first screen's own proof: sessions started today on this device and
+   the date the timing was last checked. Kept to two short lines. */
+.proof {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 46ch;
+}
+
+.proof p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.proof__accuracy {
+  font-size: 0.76rem;
+  color: rgba(255, 255, 255, 0.76);
+}
