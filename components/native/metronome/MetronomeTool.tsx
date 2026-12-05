@@ -1,5 +1,7 @@
 "use client";
 
+import { track } from "../../../lib/analytics";
+
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { UiStrings } from "../../../lib/ui-strings";
 
@@ -428,6 +430,39 @@ export default function MetronomeTool({
     setRunning(false);
   }, []);
 
+  /* ------------------------------------------------------------ analytics */
+
+  // One page load is one attempt. The first start of each kind carries no
+  // retry flag; a later one does, so the events tell a first try from a
+  // repeat without saying anything about the visitor's settings.
+  const startedRef = useRef<Record<string, boolean>>({});
+  const completedRef = useRef<Record<string, boolean>>({});
+
+  const fireStart = useCallback((entry: string) => {
+    const seen = startedRef.current[entry] === true;
+    startedRef.current[entry] = true;
+    track("task_start", seen ? { entry, retry: true } : { entry });
+  }, []);
+
+  const fireComplete = useCallback((entry: string) => {
+    if (completedRef.current[entry]) return;
+    completedRef.current[entry] = true;
+    track("task_complete", { entry });
+  }, []);
+
+  // A result exists once the click is playing at the chosen tempo, or once
+  // a tap reading has been read off the taps.
+  const hasResult = running || tapCount >= 2;
+
+  // The tool reports that a result exists, so the page can offer the
+  // waitlist without interrupting the metronome itself.
+  const resultReportedRef = useRef(false);
+  useEffect(() => {
+    if (!hasResult || resultReportedRef.current) return;
+    resultReportedRef.current = true;
+    window.dispatchEvent(new CustomEvent("metronome:result"));
+  }, [hasResult]);
+
   const start = useCallback(async () => {
     /* An empty or unreadable tempo field says so instead of starting on the
        value it still remembers. */
@@ -445,6 +480,7 @@ export default function MetronomeTool({
     }
     setBpmError(null);
     setStarting(true);
+    fireStart("metronome");
     window.setTimeout(() => setStarting(false), 350);
     const ctx = await ensureContext();
     if (!ctx) {
@@ -465,7 +501,8 @@ export default function MetronomeTool({
       }
     }, 25);
     setRunning(true);
-  }, [ensureContext, scheduleBeat]);
+    fireComplete("metronome");
+  }, [ensureContext, scheduleBeat, fireStart, fireComplete]);
 
   const toggle = useCallback(() => {
     if (running) stop();
@@ -479,6 +516,7 @@ export default function MetronomeTool({
     const times = [...tapTimesRef.current, now].slice(-6);
     tapTimesRef.current = times;
     setTapCount(times.length);
+    if (times.length === 1) fireStart("tap");
     if (times.length >= 2) {
       const intervals = times.slice(1).map((value, index) => value - times[index]);
       const recent = intervals.slice(-5);
@@ -508,10 +546,11 @@ export default function MetronomeTool({
         }
       }
       setTapSpread(Math.round(Math.max(...recent) - Math.min(...recent)));
+      fireComplete("tap");
     } else {
       setTapSpread(null);
     }
-  }, [setBpm]);
+  }, [setBpm, fireStart, fireComplete]);
 
   /* --------------------------------------------------------------- latency */
 
@@ -548,6 +587,7 @@ export default function MetronomeTool({
   const copyShare = useCallback(() => {
     const link = `${window.location.origin}${window.location.pathname}?${shareQuery}`;
     setCopied(true);
+    track("export", { entry: "share" });
     if (typeof navigator !== "undefined" && navigator.clipboard) {
       void navigator.clipboard.writeText(link).catch(() => undefined);
     }

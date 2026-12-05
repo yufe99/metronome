@@ -19,6 +19,7 @@ _(none yet)_
 - 2026-11-27 · 本站的设计方向定为 Machined plate：浅灰机加工底色 + 白色仪表卡 + carmine（B3122B）只留给动作与拍位灯 + 卡底端用代码绘制的 Maelzel 速度刻度板（指针随 BPM 滑动）作为唯一签名元素；刻意避开参考板默认的近黑面板，因为同工作区的调音台站已经用了那个外观。 — why: evidence T7/T1 与竞品截图：竞品只印速度词，不画刻度板；工作区已有站点用了近黑仪表盘。 (from run_9361f4d2-34a)
 
 ## Open issues
+- 2026-12-04 · 下一批业主请求（等本批上线后自动开始）：orq_rb8x99eayr（/about/ 页）、orq_rc0e92x1y3（/subdivisions/ 页）、orq_rnzhzmiom2（/practice-with-a-metronome/ 页）、orq_r91u8dgmmv（/time-signatures/ 页）。这四页正是 12-04 增长批次已决定的新页（strat-2026-12-04-255b0a56、623bd43d、9 — why: 本批一次构建只带了 6 项代码/文案修复；页面类请求不能塞进同一 patch_site_source，必须等增长批次把页面建好后单独结清，否则业主会一直看到“未开始”。 (from dijiang:turn_7f0b17e834d5484cb40e)
 - 2026-12-03 · Open with the owner: the contact page still shows hello@metronome.example, a reserved placeholder domain that cannot receive mail, and the site has no domain yet — it needs the owner's real address or domain before launc — why: The tester found the mailto and the "email is the only channel" claim on /contact/ in run_1a239801-1c0; only the owner can supply a working address. (from run_1a239801-1c0)
 
 ## Lessons

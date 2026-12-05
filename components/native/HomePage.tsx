@@ -3,6 +3,7 @@ import type { PageContent } from "../../lib/content";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { SiteFooter, SiteHeader, SkipLink } from "../site/SiteChrome";
 import MetronomeTool from "./metronome/MetronomeTool";
+import WaitlistPrompt from "./WaitlistPrompt";
 import { InlineText, CtaRow, FaqView, SectionView, type LocalContent } from "./blocks";
 
 export default function HomePage({
@@ -16,6 +17,11 @@ export default function HomePage({
 }) {
   const page = content as unknown as LocalContent;
   const ui = uiStringsFor((config as unknown as { language?: string }).language ?? "en");
+  const waitlist = (
+    page as unknown as {
+      waitlistPrompt?: { title: string; body: string; cta: string; href: string };
+    }
+  ).waitlistPrompt;
 
   return (
     <>
@@ -44,6 +50,17 @@ export default function HomePage({
             <MetronomeTool ui={ui} />
           </div>
         </section>
+
+        {waitlist ? (
+          <div className="container" style={{ paddingTop: "24px", paddingBottom: "8px" }}>
+            <WaitlistPrompt
+              title={waitlist.title}
+              body={waitlist.body}
+              cta={waitlist.cta}
+              href={waitlist.href}
+            />
+          </div>
+        ) : null}
 
         {(page.sections ?? []).map((section) => (
           <SectionView key={section.id ?? section.title} section={section} />

@@ -33,7 +33,7 @@
     {
       "id": "what-the-server-keeps",
       "title": "What the server keeps",
-      "body": "Only one thing reaches the server: a message you send from the contact form. The rest of the site is static files.",
+      "body": "Two kinds of thing reach the server: the message you send from the contact form, and anonymous counts of how the tool is used. The rest of the site is static files.",
       "items": [
         {
           "title": "Contact messages",
@@ -44,8 +44,8 @@
           "body": "The site is served through a hosting platform that keeps short-lived request logs so that errors can be investigated. These logs are not used to build a profile of you."
         },
         {
-          "title": "No analytics on the metronome",
-          "body": "The metronome page sends no telemetry about your tempo, your taps or your practice. Nothing about how you use the tool leaves the browser."
+          "title": "Counting, without your practice",
+          "body": "The site counts how often a visitor starts the click, finishes a tap reading or copies a share link. Those counts are anonymous, carry no tempo, meter, tap or sound value, and are kept in the site's own database so we can see where the tool is used. No cookie, no account and no identifier is set."
         }
       ]
     },

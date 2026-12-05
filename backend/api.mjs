@@ -137,6 +137,53 @@ export async function handleApi(request, env) {
       return jsonResponse({ ok: true });
     }
 
+    // The site's own analytics events (task_start, task_complete, export ...).
+    // The browser sends them; the Worker stores them in shipsite_events.
+    if (path === "/api/_site/events" && method === "POST") {
+      const body = await readJson(request);
+      if (!body) return jsonResponse({ error: "invalid_json" }, 400);
+      const name = String(body.name ?? "").trim();
+      if (!name) return jsonResponse({ error: "missing_name" }, 400);
+      // Worker-only names are never accepted from the browser.
+      const workerOnly = ["purchase", "refund", "checkout_started", "checkout_completed"];
+      if (workerOnly.includes(name)) {
+        return jsonResponse({ error: "event_not_allowed_from_browser" }, 400);
+      }
+      const props = body.props && typeof body.props === "object" ? body.props : {};
+      if (!db) return jsonResponse({ error: "api_not_configured" }, 503);
+      /* The event id the contract states: "evt_" and 16 lowercase hex. */
+      const id = /^evt_[0-9a-f]{16}$/.test(String(body.id ?? ""))
+        ? String(body.id)
+        : `evt_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`;
+      const occurredAt = new Date().toISOString();
+      const path = String(body.path ?? "");
+      const sid = body.sid ? String(body.sid) : null;
+      try {
+        await db
+          .prepare(
+            "CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT, props TEXT, occurred_at TEXT NOT NULL, sid TEXT)",
+          )
+          .run();
+      } catch {
+        /* The table already exists in another shape; the insert below decides. */
+      }
+      try {
+        await db
+          .prepare(
+            "INSERT OR REPLACE INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)",
+          )
+          .bind(id, name, path, JSON.stringify(props), occurredAt, sid)
+          .run();
+      } catch {
+        /* An older database keeps the first columns; the event still counts. */
+        await db
+          .prepare("INSERT INTO shipsite_events (name, payload, created_at) VALUES (?, ?, ?)")
+          .bind(name, JSON.stringify(props), occurredAt)
+          .run();
+      }
+      return jsonResponse({ ok: true, id }, 201);
+    }
+
     if (path === "/api/contact" && method === "POST") {
       const body = await readJson(request);
       if (!body) return jsonResponse({ error: "invalid_json" }, 400);
