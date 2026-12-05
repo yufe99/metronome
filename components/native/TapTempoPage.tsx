@@ -51,7 +51,7 @@ export default function TapTempoPage({
           </div>
         </section>
 
-        <section className="tool-section" id="tool">
+        <section className="tool-section" id="metronome-tool">
           <div className="tool-section__inner">
             <MetronomeTool ui={ui} tapFocus />
           </div>

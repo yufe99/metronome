@@ -2913,3 +2913,50 @@ details.more:not([open]) > .more__body { display: none; }
   .band { padding-top: 4px; padding-bottom: 6px; }
   .tool-section { padding-top: 6px; }
 }
+
+/* --- tool chrome: a visible box and roomier controls --- */
+.tool-section { background: var(--bg); }
+.instrument { background:#ffffff; border:1px solid #d9d9d2; box-shadow:0 1px 3px rgba(20,20,18,.07); }
+.lamp { padding:10px 12px; min-width:44px; min-height:44px; }
+.stepper__btn { padding:6px 9px; }
+.btn--small { background:#ffffff; border:1px solid #b6b6ad; color:#1d1d1a; border-radius:4px; padding:6px 14px; min-height:40px; }
+
+/* ---------- tool box, controls and one button look (2026-12) ---------- */
+.tool-section { background: var(--bg); }
+.tool-section__inner { background: var(--bg); }
+.instrument { background:#ffffff; border:1px solid #d9d9d2; box-shadow:0 1px 3px rgba(20,20,18,.07); }
+
+.lamp,
+.lamps .lamp,
+.instrument .lamp {
+  min-width: 64px;
+  min-height: 56px;
+  padding: 10px 14px;
+}
+
+.stepper__btn,
+.instrument .stepper__btn {
+  padding: 8px 12px;
+}
+
+.btn--small,
+.instrument .btn--small {
+  background: #ffffff;
+  border: 1px solid #b6b6ad;
+  color: #1d1d1a;
+  border-radius: 4px;
+  padding: 8px 14px;
+  min-height: 40px;
+}
+
+.tapbtn,
+.tapbtn--pad,
+.instrument .tapbtn--pad {
+  background: #ffffff;
+  border: 1px solid #b6b6ad;
+  border-radius: 4px;
+  color: #1d1d1a;
+  padding: 8px 14px;
+}
+
+.tapcell { border-radius: 3px; }
