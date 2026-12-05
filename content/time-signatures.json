@@ -1,0 +1,165 @@
+{
+  "title": "Time Signatures for Metronome Practice: 4/4, 3/4, 7/8",
+  "description": "Metronome practice in 4/4, 3/4 and 7/8: what each time signature counts, how the accent marks the bar, and how to set the meter in the free online metronome.",
+  "h1": "Time Signatures for Metronome Practice: 4/4, 3/4, 7/8",
+  "heroText": "A time signature tells you how many beats fill a bar and which note value each beat counts. Set the meter in the free metronome and the click marks the beat, the accent marks the bar, and the bar counter shows where you are.",
+  "ctas": [
+    { "label": "Open the metronome", "href": "/", "primary": true },
+    { "label": "Subdivisions inside the beat", "href": "/subdivisions/" },
+    { "label": "How to practise with it", "href": "/practice-with-a-metronome/" }
+  ],
+  "sections": [
+    {
+      "id": "how-to-read-one",
+      "title": "How to read a time signature",
+      "body": "The top number counts the beats in the bar. The bottom number says which note value gets one beat: 4 means a quarter note, 8 an eighth note, 2 a half note. So 4/4 is four quarter-note beats to the bar, 3/4 is three, and 7/8 is seven eighth-note beats.",
+      "items": [
+        {
+          "title": "The bar line",
+          "body": "The beats between two bar lines make one bar. The metronome's bar counter counts bars for you, and the accent falls on the first beat of each bar."
+        },
+        {
+          "title": "The beat unit",
+          "body": "The bottom number changes what the click counts, not how fast it goes. 7/8 at 60 BPM is still 60 eighth-note beats a minute; the music just feels in groups of three."
+        },
+        {
+          "title": "Why the same tempo can feel different",
+          "body": "4/4 at 120 BPM feels fast because a bar lasts two seconds. 6/8 at 120 BPM feels slow because the pulse most players hear is the dotted quarter, which lasts a full second. The number is the same; the felt beat is not."
+        }
+      ]
+    },
+    {
+      "id": "the-meters",
+      "title": "The meters worth practising",
+      "body": "The table lists the meters the metronome offers as presets, the beats each bar holds, and the grouping the tool shows for it.",
+      "table": {
+        "caption": "Meters in the free metronome",
+        "columns": ["Meter", "Beats per bar", "Beat unit", "Grouping shown"],
+        "rows": [
+          { "cells": ["4/4", "4", "Quarter note", "One group of four"] },
+          { "cells": ["3/4", "3", "Quarter note", "One group of three"] },
+          { "cells": ["2/4", "2", "Quarter note", "One group of two"] },
+          { "cells": ["5/4", "5", "Quarter note", "2+3"] },
+          { "cells": ["6/8", "6", "Eighth note", "2+2+2"] },
+          { "cells": ["7/8", "7", "Eighth note", "2+2+3"] },
+          { "cells": ["9/8", "9", "Eighth note", "3+3+3"] },
+          { "cells": ["12/8", "12", "Eighth note", "3+3+3+3"] }
+        ]
+      }
+    },
+    {
+      "id": "four-four",
+      "title": "4/4: the bar you can walk in",
+      "body": "Four quarter-note beats to the bar, counted one, two, three, four. Almost all popular music, all hymnals and most of the repertoire you meet first sit in 4/4, which makes it the meter to make automatic. The click marks four beats and the accent falls on the first, so a four-bar phrase is easy to hear as a shape: strong, weak, weak, weak. Practise at 60 BPM with the bar count spoken aloud — one, two, three, four — then drop the voice and keep the count in your head.",
+      "items": [
+        {
+          "title": "The backbeat",
+          "body": "In 4/4 the beats you count out loud are beats 2 and 4, and they are where the drummer's snare sits. Hear those two beats first; the rest follows."
+        },
+        {
+          "title": "Practice the bar start",
+          "body": "Most mistakes happen on the first beat of the bar, after a rest. Play bar 1 alone ten times before you play the phrase."
+        }
+      ]
+    },
+    {
+      "id": "three-four",
+      "title": "3/4: the waltz",
+      "body": "Three quarter-note beats to the bar, counted one, two, three. The stress is on beat one, and the pattern repeats every three beats, which is why a waltz feels lighter than 4/4 even at the same BPM. The trap is the habit of counting four: if you carry 4/4's grouping into a 3/4 bar you will land a beat early every time. Set the meter to 3/4, let the accent mark the first beat, and count three out loud for a minute before you play.",
+      "items": [
+        {
+          "title": "One, two, three, and then wait",
+          "body": "The fourth beat of the bar does not exist. Let the silence after beat three sit for the length of a beat; that is where the error creeps in."
+        },
+        {
+          "title": "A useful trick",
+          "body": "Play the pulse as if it were 6/8 with two notes per beat: one-two, three-four, five-six. It fills the bar with a steady inner movement, and the missing fourth beat stops being a surprise."
+        }
+      ]
+    },
+    {
+      "id": "seven-eight",
+      "title": "7/8: the uneven bar",
+      "body": "Seven eighth-note beats to the bar, and the whole feel of the meter is in how they are grouped. The metronome's 7/8 preset groups them 2+2+3: two, two, three. That grouping is what makes 7/8 sound like 7/8 instead of seven equal clicks, and it is why the bar feels like a phrase with a longer ending rather than a number. The accent still falls on the first beat of the bar, so you always know where you are; what you practise is counting 2+2+3 inside it.",
+      "steps": [
+        {
+          "title": "Say the groups",
+          "body": "Speak the grouping out loud as the bar goes by: one-two, three-four, five-six-seven. The spoken count is what the ear needs to hear."
+        },
+        {
+          "title": "Feel the long group",
+          "body": "The group of three at the end of the bar is longer, not louder. Practise landing the last beat of the bar with the same effort as the first, which is where 7/8 players lose the bar line."
+        },
+        {
+          "title": "Then halve the tempo",
+          "body": "At 60 BPM in 7/8, one bar lasts seven seconds. That is slow enough to place each group exactly; when the groups are solid, double the tempo."
+        }
+      ],
+      "items": [
+        {
+          "title": "Compare 7/8 with 4/4",
+          "body": "Set 4/4 at the same tempo and switch between the two. The bar lengths differ, and hearing both makes it obvious why 7/8 feels accented and unfinished."
+        },
+        {
+          "title": "Turn the subdivision off at first",
+          "body": "Seven clicks per bar is a lot to count. Practise 7/8 with no subdivision, add eighths later if the group is secure."
+        }
+      ]
+    },
+    {
+      "id": "odd-meters",
+      "title": "5/4, 6/8, 9/8 and 12/8",
+      "body": "5/4 groups as 2+3 or 3+2, so the bar can lean forward or back depending on the phrase. 6/8 groups as 2+2+2 and is usually felt in two: one two three, four five six. 9/8 is three groups of three, a slow triple feel, and 12/8 is four groups of three — the compound-time bar behind slow ballads. The metronome's presets set the grouping for you, so the click matches the way the meter is normally counted.",
+      "items": [
+        {
+          "title": "Grouping is a habit, not a rule",
+          "body": "Some pieces group 5/4 as 3+2 or 6/8 as 3+3. The preset gives you the common grouping; the piece you are learning may use the other one. Listen before you drill."
+        },
+        {
+          "title": "Compound time and the beat unit",
+          "body": "In 6/8 many players count the dotted quarter as the beat, so a click on every eighth note feels twice as fast as the music. If that happens, count the clicks in threes: one-two-three, four-five-six."
+        }
+      ]
+    },
+    {
+      "id": "setting-the-meter",
+      "title": "Setting the meter in the metronome",
+      "steps": [
+        {
+          "title": "Open the meter control",
+          "body": "The meter sits beside the tempo on the home page's instrument card. Pick the time signature from the list, and the number of beats and the grouping follow."
+        },
+        {
+          "title": "Set the tempo for the beat unit",
+          "body": "When the meter is 6/8 or 7/8, the tempo number counts eighth notes. If a piece is marked at a dotted quarter, halve the number to get the same pulse on the eighth-note click."
+        },
+        {
+          "title": "Listen for the bar",
+          "body": "The accent marks beat one and the bar counter counts the bars, so you can hear the shape of the phrase instead of losing it in the counting."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What does the bottom number in a time signature mean?",
+      "answer": "It says which note value counts as one beat: 4 means a quarter note, 8 an eighth note, 2 a half note. It does not change the speed of the click."
+    },
+    {
+      "question": "Why does 7/8 feel uneven?",
+      "answer": "Because its seven beats are grouped, not equal: the metronome's 7/8 preset groups them 2+2+3. The group of three at the end of the bar is longer, and that is what gives the meter its shape."
+    },
+    {
+      "question": "How do I count 3/4 without adding a fourth beat?",
+      "answer": "Count one, two, three, and leave the fourth beat empty. If you keep feeling a beat four, try counting two notes per beat instead: one-two, three-four, five-six."
+    },
+    {
+      "question": "Does the free metronome include the odd meters?",
+      "answer": "Yes. 2/4, 3/4, 4/4, 5/4, 6/8, 7/8, 9/8, 12/8, 3/8, 2/2, 3/2 and 6/4 are all available, free, with no account."
+    },
+    {
+      "question": "Which meter should a beginner practise in?",
+      "answer": "4/4, at a tempo where you make no mistakes. Metre reading is a skill in itself, and 4/4 is where almost all of it lives."
+    }
+  ]
+}

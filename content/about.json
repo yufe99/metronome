@@ -1,0 +1,119 @@
+{
+  "title": "About This Metronome — An Independent Practice Tool",
+  "description": "Who runs this metronome, why it is an independent practice tool, that the click runs in your browser with no account, and where its accuracy is measured.",
+  "h1": "About This Metronome — An Independent Practice Tool",
+  "heroText": "Metronome is a small, independent practice tool: a free online metronome kept by the person whose name is on the footer. The click is scheduled by your own browser, no account is asked for, and nothing about your practice is uploaded anywhere.",
+  "ctas": [
+    { "label": "Open the metronome", "href": "/", "primary": true },
+    { "label": "How the accuracy is measured", "href": "/methodology/" },
+    { "label": "Contact the owner", "href": "/contact/" }
+  ],
+  "sections": [
+    {
+      "id": "who-runs-this-site",
+      "title": "Who runs this site",
+      "body": "This metronome is run by its owner as a personal practice tool. It is not a product of a music-technology company, and it is not affiliated with any other metronome app or its maker. There is no team behind it and no sales team answering tickets: there is one owner who wanted a metronome that opens instantly and stays out of the way.",
+      "items": [
+        {
+          "title": "An independent practice tool",
+          "body": "Everything here exists to serve one job: keeping time while you practise. That is why the click is scheduled in your browser, why there is no sign-in, and why the page carries no advertising."
+        },
+        {
+          "title": "Free, and no account",
+          "body": "The metronome costs nothing and asks for nothing. Two paid plans are designed and priced on the [pricing page](/pricing/), but they are not on sale yet while payment setup is finished; until then every feature of the metronome is free for everyone."
+        },
+        {
+          "title": "No tracking of your practice",
+          "body": "The tempo, the meter and the subdivisions you choose live in the page while it is open. Nothing is uploaded, and the only thing that ever leaves the browser is what you deliberately copy out, such as a share link."
+        }
+      ]
+    },
+    {
+      "id": "what-you-get",
+      "title": "What the free metronome does",
+      "body": "The free tool is the whole product, not a sample of it. These are the things it does today:",
+      "items": [
+        {
+          "title": "Any tempo from 10 to 1000 BPM",
+          "body": "Type the number, drag the slider, or step it by one beat per minute with the −1 and +1 buttons. The Maelzel scale marks the familiar tempo words (Largo, Adagio, Andante, Moderato, Allegro, Presto) as the pointer moves."
+        },
+        {
+          "title": "Meters from 2/4 to 12/8",
+          "body": "4/4, 3/4, 6/8, 7/8, 5/4, 9/8, 12/8 and more are presets; each one sets the number of beats and the grouping that makes the bar feel right."
+        },
+        {
+          "title": "Subdivisions",
+          "body": "Eighth notes, triplets, sixteenth notes and swing split each beat without changing its tempo. The [subdivisions guide](/subdivisions/) explains what each one sounds like and where it belongs."
+        },
+        {
+          "title": "A bar counter and a timbre change",
+          "body": "The counter shows the bar you are on, and the click can change timbre every few bars so you hear the bar line, not just the beat."
+        },
+        {
+          "title": "Tap tempo",
+          "body": "Tap four times on the pad and the tempo appears. The [tap tempo page](/tap-tempo/) explains how the reading works and how to check it."
+        },
+        {
+          "title": "Per-beat accents you choose",
+          "body": "Mark any beat as accent, normal, soft or silent, so the click follows the accent pattern of the piece you are learning."
+        }
+      ]
+    },
+    {
+      "id": "how-it-runs",
+      "title": "How the click runs in your browser",
+      "body": "The page asks the browser's own audio engine to play the click. Beats are scheduled a fraction of a second ahead of the sound, which is why the click keeps an even pulse even while the page is busy drawing. Nothing is streamed from a server and no file is downloaded to make the metronome work; the whole tool is the page you are reading.",
+      "steps": [
+        {
+          "title": "No account, no sign-in",
+          "body": "There is no sign-in on this site and no account to create. Open the page and the metronome is already there."
+        },
+        {
+          "title": "Your tempo stays on your device",
+          "body": "The tempo you set is written into the address only if you copy a share link yourself. Close the tab and it is gone."
+        },
+        {
+          "title": "Works on the phone you practise with",
+          "body": "The same page serves a phone, a tablet and a desktop, and the layout puts the tempo, the start button and the tap pad on one screen on a narrow phone."
+        }
+      ]
+    },
+    {
+      "id": "accuracy",
+      "title": "Where the accuracy is measured",
+      "body": "A metronome is only worth what its timing is worth, so the numbers behind the click are written down: how the pulse is scheduled, how much delay your own device adds when it plays sound, and how to check the beat against a reference you trust. Read the [accuracy page](/methodology/) for the measurement method, and see [how time signatures change the counting](/time-signatures/) for what the accents mark in 4/4, 3/4 and 7/8."
+    },
+    {
+      "id": "reaching-the-owner",
+      "title": "How to reach the owner",
+      "body": "Questions about the metronome, a mistake in the timing, or a feature you would like to see: write through the [contact page](/contact/). The owner reads those messages and answers them. There is no support ticket system and no phone number — one person reads the mail, and that is deliberate."
+    },
+    {
+      "id": "what-this-site-is-not",
+      "title": "What this site is not",
+      "body": "It is not a music store, it does not sell lessons, and it does not ask you to download an app. It is also not affiliated with any other metronome app, so it makes no claim about anyone else's timing. If you want a guide to get more out of it, start with [how to practise with a metronome](/practice-with-a-metronome/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Who is behind this metronome?",
+      "answer": "One person, the owner whose name is in the footer. There is no company behind it, and no advertising or sponsored content on the site."
+    },
+    {
+      "question": "Do I need an account to use the metronome?",
+      "answer": "No. There is no sign-in and no account: open the page, set the tempo and press Start. Everything stays in the browser tab you are using."
+    },
+    {
+      "question": "Is it free?",
+      "answer": "The metronome is free, in full, with every feature it has today. Two paid plans are designed and priced on the pricing page but are not on sale yet, so nothing on this site can be bought today."
+    },
+    {
+      "question": "How accurate is the click?",
+      "answer": "The pulse is scheduled against the browser's audio clock, and the tool can measure your device's own output delay and correct for it. The measurement method and the numbers are on the accuracy page."
+    },
+    {
+      "question": "Does the site store what I practise?",
+      "answer": "No. The tempo, meter and subdivisions you set live in the open page, and nothing is uploaded. A share link carries your settings only because you copied it yourself."
+    }
+  ]
+}

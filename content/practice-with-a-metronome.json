@@ -1,0 +1,139 @@
+{
+  "title": "How to Practise with a Metronome: A Beginner's Guide",
+  "description": "A step-by-step beginner's guide to practising with a metronome: setting the tempo, working in short chunks, raising the speed and recording your takes.",
+  "h1": "How to Practise with a Metronome: A Beginner's Guide",
+  "heroText": "A metronome is a practice tool, not a test. Used well it makes a hard passage playable by splitting it into small pieces you can actually get right. Here is the routine that works, with the numbers to put behind it.",
+  "ctas": [
+    { "label": "Open the metronome", "href": "/", "primary": true },
+    { "label": "Find the tempo by tapping", "href": "/tap-tempo/" },
+    { "label": "Add a subdivision later", "href": "/subdivisions/" }
+  ],
+  "sections": [
+    {
+      "id": "what-the-click-is-for",
+      "title": "What the click is for",
+      "body": "The click does not tell you whether you are good. It tells you whether you are in time, and it removes the one thing you cannot hear about yourself: whether you drifted. That is why practising with a metronome feels hard at first. You are hearing errors you were making anyway, and the fix is to make fewer of them.",
+      "items": [
+        {
+          "title": "Keep the click just above your playing",
+          "body": "If the click is much louder than you are, you will practise to the click instead of to your own pulse. Set the volume so you can hear both."
+        },
+        {
+          "title": "Practise on the beat, not on the click",
+          "body": "The metronome marks the beat. Play on it. Playing slightly before it (or after) is what you are training out, not what you are training in."
+        },
+        {
+          "title": "The beat is the unit, the bar is the phrase",
+          "body": "In 4/4 the click marks four beats to the bar, and a bar is the smallest piece of music you can practise as one thing. See [how 4/4, 3/4 and 7/8 are counted](/time-signatures/)."
+        }
+      ]
+    },
+    {
+      "id": "the-routine",
+      "title": "The routine, step by step",
+      "body": "This is the routine this metronome was built around. It works at any level, because the numbers scale with you.",
+      "steps": [
+        {
+          "title": "1. Set the tempo you can play at",
+          "body": "Start 20 BPM below the speed you can play the passage cleanly, and not faster. If you can only manage 60, practise at 60 — that is the honest starting number, and it is worth more than 100 BPM of half-right playing."
+        },
+        {
+          "title": "2. Play four minutes at that tempo",
+          "body": "Four minutes is long enough for your hands to settle and short enough to keep your attention. Do not extend it because the first two minutes went well."
+        },
+        {
+          "title": "3. Raise the tempo by 5 BPM and repeat",
+          "body": "Five BPM is a real step. Ten feels faster than it is. When 5 BPM stops being clean, go back 5 and stay there for two rounds before trying again."
+        },
+        {
+          "title": "4. Work the hard bar, not the whole piece",
+          "body": "Isolate the bar or the two bars that fail. Play them in a loop for two minutes at a reduced tempo, then put them back in context. A piece improves by its worst bar, and a practice session that only plays the good bars teaches nothing."
+        },
+        {
+          "title": "5. Add a subdivision once the beat is steady",
+          "body": "When the passage is even on the beat at 80 BPM, turn on eighth notes at 60 and play one note per click. The [subdivisions guide](/subdivisions/) has the range for each one."
+        },
+        {
+          "title": "6. Record one take before you stop",
+          "body": "One recording, played straight through at the tempo you finished on, tells you more than twenty minutes of playing without a recorder. You will hear the drift you stopped hearing."
+        }
+      ]
+    },
+    {
+      "id": "numbers",
+      "title": "The numbers, in one place",
+      "body": "A practice plan you can keep on one line. Each line is a round: play it until it is clean, then move down the list.",
+      "table": {
+        "caption": "A beginner's practice plan for one passage",
+        "columns": ["Round", "Tempo", "Time", "What you do"],
+        "rows": [
+          { "cells": ["1", "60 BPM", "4 min", "Play the whole passage slowly and evenly"] },
+          { "cells": ["2", "70 BPM", "4 min", "Same passage; hold back any bar that slips"] },
+          { "cells": ["3", "80 BPM", "4 min", "Full passage, no stopping"] },
+          { "cells": ["4", "60 BPM with eighth notes", "4 min", "One note per click on the hard bar"] },
+          { "cells": ["5", "80 BPM", "4 min", "Back on the beat, full passage"] },
+          { "cells": ["6", "Your best tempo", "1 take", "Record it straight through"] }
+        ]
+      }
+    },
+    {
+      "id": "mistakes",
+      "title": "Four mistakes that make practice slower",
+      "items": [
+        {
+          "title": "Starting too fast",
+          "body": "Almost everyone starts 10 or 20 BPM above the speed they can hold. Start at the speed where you make no mistakes, even if it feels slow."
+        },
+        {
+          "title": "Playing the whole piece every time",
+          "body": "Full runs are for checking, not for learning. The learning happens in the bar that fails."
+        },
+        {
+          "title": "Ignoring the tempo you cannot play",
+          "body": "If 60 is the ceiling, drill at 50. The tempo comes back on its own once the passage is even."
+        },
+        {
+          "title": "Practising with the click off",
+          "body": "The click off is a test at the end of a session, not a way to practise. If it is off, you are practising your memory of the pulse rather than your pulse."
+        }
+      ]
+    },
+    {
+      "id": "setting-up",
+      "title": "Setting the metronome up in ten seconds",
+      "body": "The free metronome on the home page is set up for exactly this: one screen holds the tempo field, the slider, the − and + buttons, the start button and the tap pad. If you do not know the tempo of the piece, tap it on the [tap tempo page](/tap-tempo/) and carry the number over.",
+      "steps": [
+        {
+          "title": "Type or tap the tempo",
+          "body": "Enter the number in the tempo field, or tap the pad four times at the speed of the music and read the tempo it found."
+        },
+        {
+          "title": "Choose the meter",
+          "body": "Pick the time signature the piece is in. The accent marks the first beat of the bar so you can hear where you are."
+        },
+        {
+          "title": "Press Start the click",
+          "body": "The click runs until you stop it, and the bar counter shows which bar you are on."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "How long should I practise with a metronome each day?",
+      "answer": "Twenty focused minutes beat an hour of unfocused playing. Use the four-minute rounds above and stop while you are still getting it right."
+    },
+    {
+      "question": "Should I practise with the click on every piece?",
+      "answer": "Not every piece, every time. Use the click on the parts that are not working, and play through the whole piece without it at the end to hear how it sits together."
+    },
+    {
+      "question": "Is it bad to play behind the click?",
+      "answer": "A small consistent lag is common and trainable. What matters is that the lag is the same every time, not that it is zero on the first try."
+    },
+    {
+      "question": "Do I need an account or a paid plan for this?",
+      "answer": "No. The metronome, every meter, every subdivision and the tap pad are free, in the browser, with no sign-in."
+    }
+  ]
+}

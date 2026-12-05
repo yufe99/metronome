@@ -1,0 +1,166 @@
+{
+  "title": "Metronome Subdivisions: Eighths, Triplets, Sixteenths, Swing",
+  "description": "How to practise with eighth notes, triplets, sixteenth notes and swing in the free online metronome, with the tempo ranges each one suits.",
+  "h1": "Metronome Subdivisions: Eighths, Triplets, Sixteenths, Swing",
+  "heroText": "A subdivision splits each beat into smaller, even parts without changing the tempo. This guide says what each one sounds like, which tempo it belongs at, and how to set it in the free metronome on the home page.",
+  "ctas": [
+    { "label": "Open the metronome", "href": "/", "primary": true },
+    { "label": "How the meters are counted", "href": "/time-signatures/" },
+    { "label": "The beginner's practice routine", "href": "/practice-with-a-metronome/" }
+  ],
+  "sections": [
+    {
+      "id": "what-a-subdivision-is",
+      "title": "What a subdivision actually is",
+      "body": "The click always marks the beat. When a subdivision is on, it also marks the smaller pieces inside that beat. At 100 BPM a beat lasts 0.6 seconds; with eighth notes on you hear two clicks per beat, with sixteenth notes four, and the tempo has not changed at all — only the grid under it is finer.",
+      "items": [
+        {
+          "title": "The beat stays the same",
+          "body": "A subdivision adds clicks inside the beat. The number the tempo field shows, and the pulse you are counting, stay exactly as they were."
+        },
+        {
+          "title": "Fewer clicks at slow tempos",
+          "body": "Sixteenth notes at 60 BPM give you four clicks every second. That is hard, and it is also the point: slow and even is how you build the subdivision into your hands."
+        },
+        {
+          "title": "Sound, not notation",
+          "body": "The subdivision is a way of hearing the grid, so practise it with your hands or your instrument rather than reading it. Notation for the same thing is on the [subdivision guide for 4/4, 3/4 and 7/8](/time-signatures/)."
+        }
+      ]
+    },
+    {
+      "id": "setting-one",
+      "title": "Setting a subdivision in the metronome",
+      "body": "The metronome keeps the ordinary controls on one screen and the rest behind a single disclosure, so the tempo stays where your hand already is:",
+      "steps": [
+        {
+          "title": "Open More options",
+          "body": "Under the instrument card, one disclosure holds the settings that are not needed every time: subdivision, timbre, volume, the bar counter and the timbre change."
+        },
+        {
+          "title": "Choose the subdivision",
+          "body": "Pick eighths, triplets, sixteenths or swing. The click changes immediately, and the running subdivision is named in the readout so you never have to guess what you are hearing."
+        },
+        {
+          "title": "Start and count",
+          "body": "Press Start the click. The first beat of the bar carries the accent, the subdivision fills the space between the beats, and the bar counter shows where you are in the bar."
+        },
+        {
+          "title": "Change it while it runs",
+          "body": "You can move between subdivisions without stopping: the click keeps its pulse while the inner grid changes, which is exactly how you would want to drill a transition."
+        }
+      ]
+    },
+    {
+      "id": "the-four",
+      "title": "The four subdivisions, and where they belong",
+      "body": "The table is the practical part: what you hear, what it counts, and the tempo range where it is a help rather than a wall.",
+      "table": {
+        "caption": "Subdivisions in the free metronome",
+        "columns": ["Subdivision", "What you hear per beat", "Counts as", "Works well at"],
+        "rows": [
+          { "cells": ["Eighth notes", "2 clicks per beat", "1 & 2 &", "60-140 BPM"] },
+          { "cells": ["Triplets", "3 clicks per beat, evenly spaced", "1 trip-let", "50-120 BPM"] },
+          { "cells": ["Sixteenth notes", "4 clicks per beat", "1 e & a", "40-100 BPM"] },
+          { "cells": ["Swing", "2 clicks per beat, unevenly spaced", "1 & 2 & (long-short)", "80-200 BPM"] }
+        ]
+      }
+    },
+    {
+      "id": "eighths",
+      "title": "Eighth notes: the first subdivision to own",
+      "body": "Eighth notes are the grid underneath most straight music, and they are the easiest to lose when you speed up. At 60 BPM, one beat is a full second and two clicks fit inside it with room to breathe. Practise them at 60 for two minutes, then at 80, then at 100; the click should feel like one pulse with two ticks, not three separate events. If you can play a scale evenly on the eighths at 100 BPM, you can play it evenly on the beats as well.",
+      "items": [
+        {
+          "title": "Drill",
+          "body": "Play one note per click, then one note per beat against the same subdivision. The second version should feel easier, not harder."
+        },
+        {
+          "title": "Know when to stop",
+          "body": "If you cannot keep the two clicks in the beat for a full minute, drop 10 BPM rather than pushing on. The tempo you can hold is the tempo you can learn in."
+        }
+      ]
+    },
+    {
+      "id": "triplets",
+      "title": "Triplets: three where the music expects two",
+      "body": "A triplet fits three evenly spaced notes into the time of two. That is why it does not feel like a subdivision at all: it feels like a different pulse, and the click tells you so by dividing every beat into three. Use it for the swing of a slow blues in 6/8, for the rolled figures of a 12/8 ballad, and for the triplets that sit under a 4/4 tune. At 80 BPM a triplet beat is 0.75 seconds, and the middle click lands a quarter of the way past the beat — the place most players rush.",
+      "items": [
+        {
+          "title": "Where players rush",
+          "body": "The second triplet of each beat is the one that shortens. Play against the click at half the tempo you would use for the melody, so each triplet gets a full second."
+        },
+        {
+          "title": "Meter matters",
+          "body": "In 6/8 the triplet is the natural subdivision of the dotted quarter; in 4/4 it fights the beat and is meant to. Read [how 6/8 and 7/8 are counted](/time-signatures/) before you drill one."
+        }
+      ]
+    },
+    {
+      "id": "sixteenths",
+      "title": "Sixteenth notes: the hardest grid, and the last one",
+      "body": "Sixteenth notes put four clicks in every beat. At 60 BPM that is four clicks a second, and at 120 BPM it is eight — which is why sixteenths belong to slow practice, not fast. Practise them at 50 to 60 BPM with the simplest material you have: scales, long tones, a single line. Your hand has to learn the evenness first; the speed comes later.",
+      "items": [
+        {
+          "title": "One note per click",
+          "body": "Sixteenth-note passages are best learned as sixteenth notes first, one click each, before you start dividing them into pairs."
+        },
+        {
+          "title": "Then the pairs",
+          "body": "Once the single notes are even, play two notes per click and hear the middle of each beat. The [beginner's practice routine](/practice-with-a-metronome/) explains how to build this in short chunks."
+        }
+      ]
+    },
+    {
+      "id": "swing",
+      "title": "Swing: the subdivision that is deliberately uneven",
+      "body": "Swing is the odd one out: it divides the beat into two, but not evenly. The first note is long and the second is short, roughly in the ratio two to one, and that unevenness is the character of the style. Swing eighths move faster than straight eighths, so a tune that felt comfortable at 100 BPM straight will often sit better at 120 BPM swung. Play the click with the subdivision on and count the long one: that first click of every pair is the one you should feel.",
+      "items": [
+        {
+          "title": "Count the long note",
+          "body": "In swing, the first note of each pair takes about two thirds of the beat. Feeling that length is the whole skill."
+        },
+        {
+          "title": "Straight before swung",
+          "body": "If the straight subdivision falls apart at 100 BPM, the swing subdivision will not save it. Fix the even grid first, then add the unevenness."
+        }
+      ]
+    },
+    {
+      "id": "common-mistakes",
+      "title": "Three mistakes that are easy to make",
+      "items": [
+        {
+          "title": "Turning the subdivision off too early",
+          "body": "If the passage is clean on the grid but falls apart on the beat, the grid was never under your hands. Keep the subdivision on until the beat is automatic."
+        },
+        {
+          "title": "Raising the tempo with the subdivision running",
+          "body": "Every subdivision makes the tempo harder. Raise it in steps of 5 or 10 BPM and stop at the first place the subdivision blurs."
+        },
+        {
+          "title": "Practising with the click louder than the instrument",
+          "body": "The click should sit just above your playing. If you cannot hear yourself, the click is doing the work instead of you."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does a subdivision change the tempo?",
+      "answer": "No. The number in the tempo field is the beat, and it stays exactly where you set it. The subdivision only adds clicks inside each beat."
+    },
+    {
+      "question": "Which subdivision should I practise first?",
+      "answer": "Eighth notes. They are the grid under most straight music, and they are the fastest to learn at a slow tempo. Add triplets or swing once the eighths are even at 100 BPM."
+    },
+    {
+      "question": "Can I change the subdivision while the click is running?",
+      "answer": "Yes. The pulse keeps running and the inner grid changes, which is what you want when you are drilling a transition between two subdivisions."
+    },
+    {
+      "question": "Does the free metronome include the subdivisions?",
+      "answer": "Yes. Eighths, triplets, sixteenths and swing are part of the free tool, with no account and no sign-in."
+    }
+  ]
+}
