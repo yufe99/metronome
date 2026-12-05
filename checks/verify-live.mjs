@@ -4,6 +4,8 @@
 //   SHIPSITE_URL=https://host node checks/verify-live.mjs
 //
 // It always writes a VERIFY_LIVE report line, whatever happened.
+import { mkdirSync, writeFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
 import { chromium } from "playwright";
 
 const BASE = (process.env.SHIPSITE_URL || "http://localhost:4173").replace(/\/$/, "");
@@ -151,4 +153,35 @@ const failed = results.filter((result) => !result.ok);
 const summary = results.map((result) => `${result.ok ? "ok" : "FAIL"} ${result.name}${result.detail ? ` (${result.detail})` : ""}`);
 console.log("VERIFY_LIVE " + JSON.stringify({ base: BASE, total: results.length, failed: failed.length }));
 for (const line of summary) console.log("  " + line);
+
+/* The run leaves a report behind, so the result is readable without a
+   terminal: checks/reports/verify-live.json and checks/reports/verify-live.md. */
+const report = {
+  checkedAt: new Date().toISOString(),
+  base: BASE,
+  total: results.length,
+  failed: failed.length,
+  results,
+};
+const reportDir = resolve(process.cwd(), "checks", "reports");
+mkdirSync(reportDir, { recursive: true });
+writeFileSync(resolve(reportDir, "verify-live.json"), JSON.stringify(report, null, 2) + "\n");
+const markdown = [
+  `# Verify live report`,
+  ``,
+  `- checked at: ${report.checkedAt}`,
+  `- base: ${report.base}`,
+  `- steps: ${report.total}, failed: ${report.failed}`,
+  ``,
+  `| Step | Result | Detail |`,
+  `| --- | --- | --- |`,
+  ...results.map(
+    (result) =>
+      `| ${result.name} | ${result.ok ? "ok" : "FAIL"} | ${String(result.detail).replace(/\\|/g, "/")} |`,
+  ),
+  ``,
+].join("\n");
+writeFileSync(resolve(reportDir, "verify-live.md"), markdown);
+console.log(`report written to ${dirname(resolve(reportDir, "verify-live.md"))}`);
+
 process.exit(failed.length ? 1 : 0);

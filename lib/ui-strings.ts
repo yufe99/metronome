@@ -14,6 +14,9 @@ const EN: UiStrings = {
   "tool.ready": "Ready. The click starts from beat 1.",
   "tool.starting": "Starting the click…",
   "tool.startingShort": "Starting…",
+  "tool.startingEmpty": "Starting the click at {bpm} BPM…",
+  "tool.emptyState": "Tempo field empty — the click will run at the slider's tempo.",
+  "tool.bpmEmptyHint": "The tempo field is empty — the click runs at {bpm} BPM, the slider's value.",
   "tool.bpmEmpty": "Enter a tempo between {min} and {max} BPM to start the click.",
   "tool.bpmFallback": "Tempo field was empty — the click runs at {bpm} BPM, the slider's value.",
   "tool.bpmInvalid": "That is not a number. Enter a tempo between {min} and {max} BPM.",
@@ -103,7 +106,7 @@ const EN: UiStrings = {
   "pricing.ctaFree": "Open the free metronome",
   "pricing.ctaPractice": "Join the Practice waitlist",
   "pricing.ctaStudio": "Join the Studio waitlist",
-  "pricing.notForSale": "Not on sale yet. The paragraph above explains the waitlist.",
+  "pricing.notForSale": "Not on sale yet.",
 };
 
 export function uiStringsFor(language: string): UiStrings {

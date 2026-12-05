@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { UiStrings } from "../../../lib/ui-strings";
+import { recordPracticeSession } from "../SocialProof";
 
 type BeatState = "accent" | "normal" | "soft" | "silent";
 type Subdivision = "none" | "eighth" | "triplet" | "sixteenth" | "swing";
@@ -18,7 +19,6 @@ interface Setup {
   swingPercent: number;
   toneEveryBars: number;
   tone: number;
-  timbre: number;
   volume: number;
   muted: boolean;
   silentLamps: boolean;
@@ -118,7 +118,6 @@ function defaultSetup(): Setup {
     swingPercent: 50,
     toneEveryBars: 4,
     tone: 0,
-    timbre: 0,
     volume: 0.8,
     muted: false,
     silentLamps: false,
@@ -179,7 +178,6 @@ export default function MetronomeTool({
   const [warning, setWarning] = useState<string | null>(null);
   const [bpmError, setBpmError] = useState<string | null>(null);
   /* The tempo the click runs at when the field was left empty. */
-  const [fallbackBpm, setFallbackBpm] = useState<number | null>(null);
   const [starting, setStarting] = useState(false);
   const bpmInputRef = useRef<HTMLInputElement | null>(null);
   const [docked, setDocked] = useState(false);
@@ -261,7 +259,6 @@ export default function MetronomeTool({
 
   const setBpm = useCallback((value: number, silent = false) => {
     const clamped = clampBpm(value);
-    setFallbackBpm(null);
     setBpmText(String(clamped));
     setSetup((previous) => ({ ...previous, bpm: clamped }));
     /* The page that hosts the tool can follow the tempo the visitor lands on,
@@ -459,16 +456,15 @@ export default function MetronomeTool({
     }
     /* An empty field is not a refusal: the click starts on the slider's
        tempo, says so, and the busy button shows while it starts. */
-    if (trimmed === "") {
-      const fallback = setupRef.current.bpm;
-      setFallbackBpm(fallback);
-      setBpmText(String(fallback));
-    }
     setBpmError(null);
+    /* The busy state goes on now and stays on long enough to read. The click
+       itself is scheduled on the audio clock, so nothing is delayed. */
     setStarting(true);
-    window.setTimeout(() => setStarting(false), 350);
+    const startedAt = performance.now();
+    recordPracticeSession();
     const ctx = await ensureContext();
     if (!ctx) {
+      setStarting(false);
       setSoundState("blocked");
       return;
     }
@@ -486,6 +482,10 @@ export default function MetronomeTool({
       }
     }, 25);
     setRunning(true);
+    /* The sound starts on its own schedule; the busy button and the status
+       line stay visible for a moment so the press is answered. */
+    const elapsed = performance.now() - startedAt;
+    window.setTimeout(() => setStarting(false), Math.max(0, 450 - elapsed));
   }, [ensureContext, scheduleBeat]);
 
   const toggle = useCallback(() => {
@@ -561,7 +561,7 @@ export default function MetronomeTool({
     params.set("subdivision", setup.subdivision);
     if (setup.subdivision === "swing") params.set("swing", String(setup.swingPercent));
     params.set("tone", String(setup.tone));
-    params.set("timbre", String(setup.timbre));
+    params.set("timbre", String(setup.tone));
     params.set("bars", String(setup.toneEveryBars));
     /* The per-beat accent pattern travels with the link, so a shared setup
        reopens with the same accents rather than a plain 4/4 default. */
@@ -629,7 +629,9 @@ export default function MetronomeTool({
     const tone = Number(params.get("tone"));
     if (Number.isFinite(tone)) next.tone = ((tone % TIMBRES.length) + TIMBRES.length) % TIMBRES.length;
     const timbre = Number(params.get("timbre"));
-    if (Number.isFinite(timbre)) next.timbre = ((timbre % TIMBRES.length) + TIMBRES.length) % TIMBRES.length;
+    if (!params.has("tone") && Number.isFinite(timbre)) {
+      next.tone = ((timbre % TIMBRES.length) + TIMBRES.length) % TIMBRES.length;
+    }
     const bars = Number(params.get("bars"));
     if (Number.isFinite(bars) && bars > 0) next.toneEveryBars = Math.min(16, Math.round(bars));
     const sharedStates = (params.get("states") ?? "")
@@ -678,9 +680,18 @@ export default function MetronomeTool({
   const msPerBeat = useMemo(() => Math.round((60 / setup.bpm) * 1000), [setup.bpm]);
   const hz = useMemo(() => (setup.bpm / 60).toFixed(2), [setup.bpm]);
   const marking = useMemo(() => tempoMarking(setup.bpm), [setup.bpm]);
-  const stateText = running
-    ? fill(ui["tool.running"], { bar: position.bar, beat: position.beat })
-    : ui["tool.ready"];
+  /* The status line answers the press: it says the click is starting, it
+     names the tempo that will play when the field is empty, and it never
+     leaves a stale number from an earlier tempo on screen. */
+  const stateText = starting
+    ? bpmText.trim() === ""
+      ? fill(ui["tool.startingEmpty"], { bpm: setup.bpm })
+      : ui["tool.starting"]
+    : running
+      ? fill(ui["tool.running"], { bar: position.bar, beat: position.beat })
+      : bpmText.trim() === ""
+        ? ui["tool.emptyState"]
+        : ui["tool.ready"];
   const subdivisionText = useMemo(() => {
     const clicks = subdivisionClicks(setup.subdivision);
     switch (setup.subdivision) {
@@ -776,6 +787,7 @@ export default function MetronomeTool({
               step={1}
               value={setup.bpm}
               aria-label={ui["tool.sliderLabel"]}
+              data-empty={tempoEmpty ? "true" : undefined}
               onChange={(event) => setBpm(Number(event.target.value))}
             />
           </div>
@@ -796,12 +808,15 @@ export default function MetronomeTool({
                 step={1}
                 value={bpmText}
                 data-tool-input="bpm"
+                data-state={bpmError ? "invalid" : tempoEmpty ? "empty" : "ok"}
                 onChange={(event) => {
                   const raw = event.target.value;
                   setBpmText(raw);
                   const value = Number(raw);
                   if (raw.trim() === "") {
-                    setBpmError(fill(ui["tool.bpmEmpty"], { min: BPM_MIN, max: BPM_MAX }));
+                    /* An empty field is a state of its own, not an error: the
+                       click runs at the slider's tempo and the field says so. */
+                    setBpmError(null);
                   } else if (!Number.isFinite(value)) {
                     setBpmError(fill(ui["tool.bpmInvalid"], { min: BPM_MIN, max: BPM_MAX }));
                   } else {
@@ -815,6 +830,10 @@ export default function MetronomeTool({
               {bpmError ? (
                 <p className="field__error" id="bpm-error" role="alert">
                   {bpmError}
+                </p>
+              ) : tempoEmpty ? (
+                <p className="field__hint" id="bpm-empty" data-bpm-empty>
+                  {fill(ui["tool.bpmEmptyHint"], { bpm: setup.bpm })}
                 </p>
               ) : null}
             </div>
@@ -876,13 +895,8 @@ export default function MetronomeTool({
                     : ui["tool.start"]}
               </button>
               <p className="transport__state" role="status">
-                {starting ? ui["tool.starting"] : stateText}
+                {stateText}
               </p>
-              {fallbackBpm !== null && !starting ? (
-                <p className="transport__note" data-bpm-fallback>
-                  {fill(ui["tool.bpmFallback"], { bpm: fallbackBpm })}
-                </p>
-              ) : null}
             </div>
           </div>
 
@@ -1157,11 +1171,11 @@ export default function MetronomeTool({
                     id="timbre"
                     className="select"
                     data-tool-input="timbre"
-                    value={setup.timbre}
+                    value={setup.tone}
                     onChange={(event) =>
                       setSetup((previous) => ({
                         ...previous,
-                        timbre: Number(event.target.value),
+                        tone: Number(event.target.value),
                       }))
                     }
                   >

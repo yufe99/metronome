@@ -3059,3 +3059,158 @@ details.more:not([open]) > .more__body { display: none; }
   font-size: 0.76rem;
   color: rgba(255, 255, 255, 0.76);
 }
+
+/* ---------- empty tempo state: no stale number left on screen ---------- */
+.numfield[data-state="empty"] {
+  border-style: dashed;
+  background: var(--sunken);
+}
+
+.slider[data-empty="true"]::-webkit-slider-thumb {
+  opacity: 0;
+}
+
+.slider[data-empty="true"]::-moz-range-thumb {
+  opacity: 0;
+}
+
+/* The busy state keeps the primary button readable: white ink on the deep
+   accent, so the working button never fades into the page. */
+.btn[aria-busy="true"] {
+  background: var(--accent-deep);
+  border-color: var(--accent-deep);
+  color: #fff;
+  opacity: 1;
+  cursor: progress;
+}
+
+/* ---------- phone: the tempo, its beat position and the meter on one screen ---------- */
+
+@media (max-width: 640px) {
+  .instrument {
+    padding: 12px 14px;
+  }
+
+  .zone--tempo,
+  .zone--meter {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .zone--tempo > .zone__title { order: 0; }
+  .zone--tempo > .field-row--bpm { order: 1; }
+  .zone--tempo > .sliderblock { order: 2; }
+  .zone--tempo > .transport-slot { order: 3; }
+  .zone--tempo > .tapstrip { order: 4; }
+  .zone--tempo > .readout { order: 5; }
+  .zone--tempo > .notice { order: 6; }
+
+  .zone--meter > .zone__title { order: 0 !important; }
+  .zone--meter > .signature { order: 1 !important; }
+  .zone--meter > .lamps { order: 2 !important; }
+  .zone--meter > .lamps__hint { order: 3 !important; }
+  .zone--meter > .field-row--meter { order: 4 !important; }
+  .zone--meter > .field { order: 5 !important; }
+  .zone--meter > .readout { order: 6 !important; }
+  .zone--meter > .counter,
+  .zone--meter > .chips { order: 7 !important; }
+
+  .instrument { padding: 10px 12px; }
+  .instrument__grid { gap: 8px; }
+  .zone__title { margin-bottom: 4px; }
+  .readout { gap: 8px; }
+  .readout__num { font-size: 26px; }
+  .readout__facts { font-size: 11px; margin-top: 2px; gap: 10px; }
+  .tapbtn--pad { padding: 4px 10px; }
+  .tapstrip { margin-top: 4px; padding-top: 2px; }
+}
+
+/* ---------- phone: the tempo, the beat position and the meter on one screen ---------- */
+
+@media (max-width: 640px) {
+  .proof { margin-top: 8px; }
+  .proof p { font-size: 12.5px; line-height: 1.35; margin: 0 0 2px; }
+
+  .zone--tempo > .readout { padding: 4px 0; gap: 2px 8px; }
+  .zone--tempo .readout__num { font-size: 30px; }
+  .zone--tempo .readout__unit { font-size: 15px; }
+  .zone--tempo .readout__facts { font-size: 11.5px; margin-top: 2px; gap: 2px 10px; }
+  .zone--tempo > .sliderblock { margin-top: 4px; }
+  .zone--tempo > .field-row--bpm { margin-top: 4px; }
+  .zone--tempo > .transport-slot { margin-top: 4px; }
+  .zone--tempo > .tapstrip { margin-top: 4px; padding-top: 4px; }
+  .zone--tempo .tapbtn--pad { min-height: 46px; padding: 4px 8px; }
+  .zone--tempo > .tapstrip .field__hint { margin-top: 2px; font-size: 11.5px; }
+  .zone--meter { padding-top: 14px; }
+  .zone--meter > .zone__title { margin-bottom: 4px; }
+  .zone--meter > .signature { order: 5; margin-top: 4px; }
+  .zone--meter > .lamps { margin-top: 2px; }
+  .zone--meter > .lamps__hint { margin-top: 2px; }
+  .zone--meter > .field-row--meter { margin-top: 4px; }
+}
+
+/* ---------- phone: one screen holds the tempo, the beat position and the meter ---------- */
+
+@media (max-width: 640px) {
+  .proof { margin-top: 6px; }
+  .proof p { font-size: 12.5px; line-height: 1.3; margin: 0 0 2px; }
+  .band__lede { font-size: 14px; line-height: 1.4; }
+
+  .zone--tempo > .readout { padding: 2px 0; gap: 0 8px; }
+  .zone--tempo .readout__num { font-size: 26px; line-height: 1; }
+  .zone--tempo .readout__unit { font-size: 14px; }
+  .zone--tempo .readout__facts { font-size: 11px; margin-top: 0; gap: 0 8px; }
+  .zone--tempo > .sliderblock { margin-top: 2px; }
+  .zone--tempo .slider { height: 40px; }
+  .zone--tempo > .field-row--bpm { margin-top: 2px; }
+  .zone--tempo .numfield { height: 40px; }
+  .zone--tempo > .transport-slot { margin-top: 2px; }
+  .zone--tempo > .tapstrip { margin-top: 2px; padding-top: 2px; }
+  .zone--tempo .tapbtn--pad { min-height: 44px; padding: 2px 8px; }
+  .zone--tempo > .tapstrip .field__hint { margin-top: 2px; font-size: 11px; }
+
+  .zone--meter { padding-top: 8px; }
+  .zone--meter > .zone__title { margin-bottom: 4px; }
+  .zone--meter > .lamps { margin-top: 2px; }
+  .zone--meter > .lamps__hint { margin-top: 2px; }
+  .zone--meter > .field-row--meter { margin-top: 2px; }
+  .zone--meter .numfield { height: 40px; }
+  .zone--meter .stepper__btn { min-width: 44px; }
+}
+
+/* ---------- phone: the meter controls sit on the same screen as the tempo ---------- */
+
+@media (max-width: 640px) {
+  .zone--tempo .readout__facts { display: none; }
+  .zone--tempo .readout { padding: 0; }
+  .zone--tempo .readout__num { font-size: 24px; }
+  .zone--tempo > .tapstrip .field__hint { display: none; }
+  .zone--tempo .tapstats { font-size: 11px; }
+  .zone--tempo .slider { height: 36px; }
+  .zone--meter { gap: 6px; }
+  .zone--meter > .zone__title { margin: 0; }
+  .zone--meter > .field-row--meter { margin-top: 0; }
+  .zone--meter .lamp { min-height: 32px; }
+  .zone--meter > .lamps__hint { margin: 0; }
+}
+
+@media (max-width: 640px) {
+  .band__lede { font-size: 13.5px; line-height: 1.4; }
+  .proof { margin-top: 8px; padding: 8px 10px; }
+  .proof p { margin: 0; font-size: 12.5px; line-height: 1.35; }
+  .proof p + p { margin-top: 2px; }
+}
+
+@media (max-width: 640px) {
+  .zone--tempo > .sliderblock { margin-top: 0; }
+  .zone--tempo > .field-row--bpm { margin-top: 0; }
+  .zone--tempo > .transport-slot { margin-top: 2px; }
+  .zone--meter { padding-top: 4px; }
+  .zone--meter > .lamps { margin-top: 0; }
+}
+
+/* An emptied tempo field is a state of its own: the slider that will play is
+   marked as unset rather than reading as a chosen value. */
+.bpm-slider[data-empty="true"] { opacity: 0.55; }
+.bpm-slider[data-empty="true"]::-webkit-slider-thumb { background: var(--ink-soft, #6b7280); }

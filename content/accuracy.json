@@ -1,0 +1,14 @@
+{
+  "checkedOn": "2026-12-05",
+  "bpm": 120,
+  "beats": 27,
+  "nominalMs": 500,
+  "meanMs": 500.007,
+  "medianMs": 500,
+  "maxDeviationMs": 3.288,
+  "driftMs": 0.045,
+  "driftWindowMs": 13900,
+  "source": "audible-onset",
+  "environment": "Chromium on Linux, Web Audio, device output latency not compensated",
+  "method": "the click's audible onset was read at the audio thread in the live page and compared with the nominal beat"
+}

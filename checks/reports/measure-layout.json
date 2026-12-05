@@ -1,0 +1,77 @@
+{
+  "finishedAt": "2026-12-05T22:42:05.289Z",
+  "total": 10,
+  "failed": 1,
+  "results": [
+    {
+      "name": "phone controls present /",
+      "ok": true,
+      "value": 8,
+      "unit": "controls",
+      "detail": "all phone controls found"
+    },
+    {
+      "name": "phone first action /",
+      "ok": true,
+      "value": 402,
+      "unit": "px",
+      "detail": "top of the real tempo field, bounds 0..422 (upper half of an 844px screen)"
+    },
+    {
+      "name": "phone first screen /",
+      "ok": false,
+      "value": "beats per bar setting@890",
+      "unit": "px",
+      "detail": "every control below the 844px fold"
+    },
+    {
+      "name": "phone overflow /",
+      "ok": true,
+      "value": 0,
+      "unit": "px",
+      "detail": "document scrollWidth - viewport width"
+    },
+    {
+      "name": "phone controls present /tap-tempo/",
+      "ok": true,
+      "value": 8,
+      "unit": "controls",
+      "detail": "all phone controls found"
+    },
+    {
+      "name": "phone first action /tap-tempo/",
+      "ok": true,
+      "value": 283,
+      "unit": "px",
+      "detail": "top of the real tempo field, bounds 0..422 (upper half of an 844px screen)"
+    },
+    {
+      "name": "phone first screen /tap-tempo/",
+      "ok": true,
+      "value": 844,
+      "unit": "px",
+      "detail": "every control below the 844px fold"
+    },
+    {
+      "name": "phone overflow /tap-tempo/",
+      "ok": true,
+      "value": 0,
+      "unit": "px",
+      "detail": "document scrollWidth - viewport width"
+    },
+    {
+      "name": "desktop content edge spread",
+      "ok": true,
+      "value": 0,
+      "unit": "px",
+      "detail": "{\"headerInner\":130,\"bandGrid\":130,\"toolSection\":130,\"instrument\":130,\"lowerContainer\":130}"
+    },
+    {
+      "name": "desktop tempo controls measured",
+      "ok": true,
+      "value": "found",
+      "unit": "",
+      "detail": "{\"input\":{\"left\":258,\"width\":78,\"top\":564},\"slider\":{\"left\":150,\"width\":183,\"top\":447}}"
+    }
+  ]
+}

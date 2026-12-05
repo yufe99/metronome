@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import accuracy from "../../content/accuracy.json";
 
 const STORAGE_KEY = "metronome.practice-days.v1";
 
@@ -45,8 +46,10 @@ export function recordPracticeSession(): number {
 }
 
 const SESSIONS_TEXT = "Practice sessions started today on this device: {n}";
-const ACCURACY_TEXT =
-  "Timing checked on 26 November 2026. Those figures describe that day's measurement; Calibration measures the same delay on your own device.";
+/* The figures come from the site's own measurement file, so the date and the
+   numbers on the page are the ones the last run of checks/measure-accuracy.mjs
+   wrote — never a hand-typed claim. */
+const ACCURACY_TEXT = `Timing checked on ${accuracy.checkedOn}: across ${accuracy.beats} beats at ${accuracy.bpm} BPM the click landed within ${accuracy.maxDeviationMs.toFixed(1)} ms of its scheduled beat (mean ${accuracy.meanMs.toFixed(1)} ms per beat).`;
 
 function fill(template: string, values: Record<string, string | number>): string {
   return template.replace(/\{(\w+)\}/g, (match, key: string) =>
@@ -56,39 +59,27 @@ function fill(template: string, values: Record<string, string | number>): string
 
 /**
  * The site's own proof, shown on the home first screen: how many practice
- * sessions this device has started today, and the date the timing was checked.
+ * sessions this device has started today, and the dated timing measurement.
  * Nothing leaves the browser — the count is read from local storage.
  */
 export default function SocialProof() {
-  const [sessions, setSessions] = useState<number | null>(null);
+  const [sessions, setSessions] = useState<number>(() => readRecord().sessions);
 
   useEffect(() => {
     const refresh = () => setSessions(readRecord().sessions);
     refresh();
 
-    const status = document.querySelector(".transport__state");
-    let running = false;
-    const observer = new MutationObserver(() => {
-      const text = status?.textContent ?? "";
-      const isRunning = /running|playing|clicking/i.test(text) && !/starting|ready/i.test(text);
-      if (isRunning && !running) recordPracticeSession();
-      running = isRunning;
-    });
-    if (status) {
-      observer.observe(status, { childList: true, subtree: true, characterData: true });
-    }
     const onSession = () => refresh();
     window.addEventListener("metronome:practice-session", onSession);
     return () => {
-      observer.disconnect();
       window.removeEventListener("metronome:practice-session", onSession);
     };
   }, []);
 
   return (
     <div className="proof" data-social-proof>
-      <p className="proof__count" data-practice-sessions>
-        {fill(SESSIONS_TEXT, { n: sessions === null ? "—" : sessions })}
+      <p className="proof__count" data-practice-sessions suppressHydrationWarning>
+        {fill(SESSIONS_TEXT, { n: sessions })}
       </p>
       <p className="proof__accuracy" data-accuracy-checked>
         {ACCURACY_TEXT}

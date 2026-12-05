@@ -124,7 +124,7 @@
     },
     {
       "question": "When do the paid plans open?",
-      "answer": "Not yet. The Plans section above explains the state of the launch."
+      "answer": "Not yet — see the Plans section above."
     },
     {
       "question": "What does the free plan include?",
@@ -140,7 +140,7 @@
     },
     {
       "question": "Can I cancel any time?",
-      "answer": "Yes, once the paid plans open. The Refunds and cancellations section above explains how a plan is stopped."
+      "answer": "Yes, once the paid plans open — see Refunds and cancellations above."
     },
     {
       "question": "Can I use it on a phone and a laptop?",
@@ -265,7 +265,7 @@
             "name": "When do the paid plans open?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Not yet. The Plans section above explains the state of the launch."
+              "text": "Not yet — see the Plans section above."
             }
           },
           {
@@ -297,7 +297,7 @@
             "name": "Can I cancel any time?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, once the paid plans open. The Refunds and cancellations section above explains how a plan is stopped."
+              "text": "Yes, once the paid plans open — see Refunds and cancellations above."
             }
           },
           {
