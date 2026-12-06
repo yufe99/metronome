@@ -42,7 +42,7 @@
       "copyContractRef": "copy:dc732ef6f5c4dbd3be09c8aa258fb6219d784ff890156e84ba07347719360f86",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-11-28"
+      "lastModified": "2026-12-06"
     },
     {
       "path": "/tap-tempo/",
@@ -70,7 +70,7 @@
       "copyContractRef": "copy:27a5940337639b1eaa30fae18d7abda936676f087b791b07c3c9184ae0c2f404",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-11-28"
+      "lastModified": "2026-12-06"
     },
     {
       "path": "/pricing/",

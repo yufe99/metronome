@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { UiStrings } from "../../../lib/ui-strings";
 import { recordPracticeSession } from "../SocialProof";
+import { track } from "../../../lib/analytics";
 
 type BeatState = "accent" | "normal" | "soft" | "silent";
 type Subdivision = "none" | "eighth" | "triplet" | "sixteenth" | "swing";
@@ -195,6 +196,8 @@ export default function MetronomeTool({
   const nextBeatTimeRef = useRef(0);
   const positionRef = useRef({ bar: 1, beat: 1 });
   const tapTimesRef = useRef<number[]>([]);
+  /* One task per run: the first produced beat completes it. */
+  const completedRef = useRef(false);
   const clickTimesRef = useRef<number[]>([]);
   const [capPhases, setCapPhases] = useState<Record<string, CapabilityPhase>>({});
   const capTimersRef = useRef<Record<string, number>>({});
@@ -421,6 +424,17 @@ export default function MetronomeTool({
       }
     });
 
+    /* The first beat is the result the visitor came for, so the task is
+       complete the moment a sound is produced. */
+    if (!completedRef.current) {
+      completedRef.current = true;
+      track("task_complete", {
+        bpm: current.bpm,
+        meter: `${current.beatsPerBar}/${current.denominator}`,
+        bar: positionRef.current.bar,
+      });
+    }
+
     const delay = Math.max(0, (time - shiftMs / 1000 - ctx.currentTime) * 1000);
     const shown = { ...positionRef.current };
     window.setTimeout(() => {
@@ -457,6 +471,17 @@ export default function MetronomeTool({
     /* An empty field is not a refusal: the click starts on the slider's
        tempo, says so, and the busy button shows while it starts. */
     setBpmError(null);
+    /* The measurement the site's own records count: the visit pressed Start.
+       It is sent before the click sounds, so a task that never starts is
+       still visible as a start. */
+    track("task_start", {
+      bpm: setupRef.current.bpm,
+      meter: `${setupRef.current.beatsPerBar}/${setupRef.current.denominator}`,
+      subdivision: setupRef.current.subdivision,
+      entry: typeof window !== "undefined" && window.location.pathname.includes("tap-tempo")
+        ? "tap-tempo"
+        : "home",
+    });
     /* The busy state goes on now and stays on long enough to read. The click
        itself is scheduled on the audio clock, so nothing is delayed. */
     setStarting(true);
@@ -464,12 +489,17 @@ export default function MetronomeTool({
     recordPracticeSession();
     const ctx = await ensureContext();
     if (!ctx) {
+      /* The audio engine would not start: the browser refused the audio
+         context. This is a failure the site's records must show. */
+      track("task_error", { reason: "audio_engine_failed" });
       setStarting(false);
       setSoundState("blocked");
       return;
     }
     positionRef.current = { bar: 1, beat: 1 };
     setPosition({ bar: 1, beat: 1 });
+    /* A new run is a new attempt: the first beat of this run is its result. */
+    completedRef.current = false;
     nextBeatTimeRef.current = ctx.currentTime + 0.1;
     if (timerRef.current !== null) window.clearInterval(timerRef.current);
     timerRef.current = window.setInterval(() => {
@@ -572,6 +602,7 @@ export default function MetronomeTool({
   const copyShare = useCallback(() => {
     const link = `${window.location.origin}${window.location.pathname}?${shareQuery}`;
     setCopied(true);
+    track("export", { format: "share_link" });
     if (typeof navigator !== "undefined" && navigator.clipboard) {
       void navigator.clipboard.writeText(link).catch(() => undefined);
     }

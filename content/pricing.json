@@ -28,7 +28,7 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "The metronome itself is free and needs no account. Two paid plans are designed and priced, but they are not on sale yet: while we finish payment setup every feature of the metronome costs nothing, and the button on each card joins the waitlist that lets us tell you the day they open.",
+      "body": "The metronome itself is free and needs no account. Two paid plans are designed and priced, but they are not on sale yet: while we finish payment setup every feature of the metronome costs nothing.",
       "items": [
         {
           "title": "Practice — for players who practise the same setups weekly",
@@ -109,7 +109,7 @@
     {
       "id": "refunds-and-cancellations",
       "title": "Refunds and cancellations",
-      "body": "Each paid plan is cancelled from the billing portal that took the payment, in one step, and it stays active until the period you have already paid for ends. The refund policy page sets out exactly what is refunded and how quickly."
+      "body": "Each paid plan is cancelled from the billing portal that took the payment, in one step. The refund policy page sets out what is refunded, how quickly, and what happens to the rest of a period you have already paid for."
     },
     {
       "id": "checkout",

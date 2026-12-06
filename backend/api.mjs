@@ -9,6 +9,7 @@
 // and the plan entitlements a checkout grants.
 
 import plans from "../lib/metronome/plans.json";
+import { handleSiteEvent } from "./events.mjs";
 
 function jsonResponse(body, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -97,6 +98,12 @@ export async function handleApi(request, env) {
   const db = resolveDb(env);
 
   try {
+    // The site's own measurement route. The browser posts every task event
+    // here; the Worker writes it to the shipsite_events table.
+    if (path === "/api/_site/events" && method === "POST") {
+      return handleSiteEvent(request, env);
+    }
+
     if (path === "/api/pay/plan" && method === "GET") {
       return jsonResponse({ currency: "USD", plans: tierList() });
     }

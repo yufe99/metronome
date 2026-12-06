@@ -994,7 +994,7 @@ img {
 .steps {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 24px;
+  gap: 20px;
   counter-reset: step;
   padding: 0;
   margin: 0;
@@ -1510,7 +1510,7 @@ code {
 }
 
 .steps {
-  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
 }
 
 .card p,
@@ -3214,3 +3214,28 @@ details.more:not([open]) > .more__body { display: none; }
    marked as unset rather than reading as a chosen value. */
 .bpm-slider[data-empty="true"] { opacity: 0.55; }
 .bpm-slider[data-empty="true"]::-webkit-slider-thumb { background: var(--ink-soft, #6b7280); }
+
+/* ---------- edges, labels and touch targets that read clearly ---------- */
+
+/* The beat lamps are 34-38px circles; a 46px digit overran them and left the
+   number almost touching the edge, so the digit is sized to the lamp. */
+.lamp__num { font-size: 16px; line-height: 1; }
+
+/* The nudge buttons had no side padding, so "+1" and "-1" sat a few pixels
+   from the border of the button. */
+@media (min-width: 861px) {
+  .stepper__btn { min-width: 46px; padding: 0 10px; }
+}
+
+/* A quiet action still has to look like a button. */
+.btn--small { border: 1px solid var(--line-strong); background: var(--surface); }
+
+/* On a phone the tool card sat on the page's own white, so its corners
+   disappeared; it now carries its own edge and a light shadow. */
+@media (max-width: 860px) {
+  .instrument {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 1px 4px rgba(16, 18, 22, 0.07);
+  }
+}

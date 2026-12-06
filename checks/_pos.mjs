@@ -19,7 +19,7 @@ await new Promise(r=>server.listen(4188,r));
 const b = await chromium.launch();
 const page = await b.newPage({ viewport:{width:1440,height:900} });
 await page.goto("http://localhost:4188/", { waitUntil:"networkidle" });
-const sels = [".band", ".tool-section", ".instrument", ".zone--tempo", ".readout", ".sliderblock", ".transport", "#bpm-input", ".lamps", ".zone--meter", ".more"];
+const sels = [".band", ".tool-section", ".instrument", ".zone--tempo", ".readout", ".sliderblock", ".transport", "#bpm-number", ".lamps", ".zone--meter", ".more"];
 for (const s of sels) {
   const r = await page.evaluate((sel)=>{ const e=document.querySelector(sel); if(!e) return null; const b=e.getBoundingClientRect(); return {t:Math.round(b.top),b:Math.round(b.bottom)}; }, s);
   console.log(s, JSON.stringify(r));

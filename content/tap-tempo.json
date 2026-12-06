@@ -77,7 +77,7 @@
     {
       "id": "accuracy",
       "title": "What the reading means",
-      "body": "Tap tempo is a measurement of you, not of the recording. To check the metronome's own timing against a reference, read the [accuracy guide](/methodology/).",
+      "body": "Tap tempo is a measurement of you, not of the recording. To check the metronome's own timing against a reference, read the [accuracy guide](/methodology/). The metronome itself stays free in your browser with no account, and the [pricing](/pricing/) page lists what the planned practice tools would add.",
       "items": [
         {
           "title": "It measures your pulse",
@@ -98,6 +98,79 @@
         {
           "title": "Practice and Studio are not on sale yet",
           "body": "The free metronome already includes the tap tempo, the calibration, the subdivisions and the share link. The [planned plans](/pricing/) add a tempo ramp, muted bars, a polyrhythm layer and a practice timer."
+        }
+      ]
+    },
+    {
+      "id": "median-and-spread",
+      "title": "The median and the spread: how the reading is built",
+      "body": "A tap tempo number is not an average of everything you tapped. It is the median of your last intervals, and the spread beside it says how even those intervals were. Together they tell you whether the reading is worth trusting before you practise at it. The [Maelzel metronome](https://en.wikipedia.org/wiki/Metronome) most practice rooms use is the same idea in hardware: one fixed pulse you can trust and repeat.",
+      "items": [
+        {
+          "title": "Why the median and not the average",
+          "body": "Take five taps at 120 BPM and let one land late after a missed beat. An average folds that late tap into every other number, so the reading drops. The median sorts the intervals and takes the middle one, so a single odd tap is outvoted instead of counted twice."
+        },
+        {
+          "title": "What the spread measures",
+          "body": "The spread is the gap in milliseconds between your fastest and slowest of the recent intervals. Under about 20 ms your tapping is steady enough to practise against; above 50 ms the reading is following your hand rather than the music."
+        },
+        {
+          "title": "Read the spread next to the beat length",
+          "body": "The same millisecond spread means more at a slow tempo than at a fast one. At 60 BPM a beat is 1000 ms, so 30 ms is a thirtieth of a beat; at 180 BPM a beat is 333 ms and 30 ms is close to a tenth. The page shows the length of one beat in milliseconds so you can judge the gap that way."
+        },
+        {
+          "title": "Why the reading settles after four or five taps",
+          "body": "Each tap adds one interval. Three taps give two intervals, which is not enough to have a middle one; four taps give three and five give four, which is where the median stops moving and the number becomes steady."
+        }
+      ]
+    },
+    {
+      "id": "tap-then-calibrate",
+      "title": "Tap first, calibrate second",
+      "body": "The order matters. Find the tempo with your taps, then measure the delay of your device against a click you can actually hear, and only then start practising. Calibrating against a click that has not played yet measures nothing useful.",
+      "items": [
+        {
+          "title": "Step 1: find the tempo",
+          "body": "Tap along with the music for four or five beats and let the reading settle. That number is the tempo of the music, measured through you."
+        },
+        {
+          "title": "Step 2: let the click run",
+          "body": "Open the metronome set to that tempo and let it play for a few seconds. You need to hear the click before you can time yourself against it."
+        },
+        {
+          "title": "Step 3: tap against the sound you hear",
+          "body": "With the click playing, tap the calibration pad right after each sound you hear. The calibration measures the gap between your tap and the click and uses it to shift the schedule, so the click lands with the beat instead of behind it."
+        },
+        {
+          "title": "Step 4: check what it measured",
+          "body": "The calibration readout reports the delay in milliseconds it found on your device. A reading near zero means the device is already tight and the shift does nothing; a reading in the tens of milliseconds is normal for a laptop with speakers."
+        }
+      ]
+    },
+    {
+      "id": "check-accuracy",
+      "title": "How to check your tap tempo accuracy",
+      "body": "You can test the reading without leaving the page. Tap against a tempo you already know, compare the number with the truth, and see where any error comes from.",
+      "items": [
+        {
+          "title": "Test against a known tempo",
+          "body": "Start the metronome at 120 BPM, tap every beat you hear, and watch the reading. It should settle close to 120, and the difference between the two numbers is your tap error in beats per minute."
+        },
+        {
+          "title": "Test the same passage twice",
+          "body": "Tap one passage twice, a minute apart. Two readings within a beat or two of each other mean the number is repeatable, which is what matters when you practise at it."
+        },
+        {
+          "title": "Judge the error in beats as well as in BPM",
+          "body": "A number can be off by 3 BPM and still feel right: at 120 BPM one beat is 500 ms, and 3 BPM is about 12 ms of that. The page shows the length of one beat in milliseconds so you can see how small the error really is."
+        },
+        {
+          "title": "Fix the tapping before you doubt the tool",
+          "body": "If the spread is wide, the taps were uneven, and no reading can be accurate. Even out the taps and read again before you suspect the tool of being wrong."
+        },
+        {
+          "title": "The click has its own accuracy",
+          "body": "The tap reading measures you; the timing of the click is a separate question, answered on the [accuracy guide](/methodology/)."
         }
       ]
     }
