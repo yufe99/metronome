@@ -106,7 +106,6 @@ const EN: UiStrings = {
   "pricing.ctaFree": "Open the free metronome",
   "pricing.ctaPractice": "Join the Practice waitlist",
   "pricing.ctaStudio": "Join the Studio waitlist",
-  "pricing.notForSale": "Not on sale yet.",
 };
 
 export function uiStringsFor(language: string): UiStrings {

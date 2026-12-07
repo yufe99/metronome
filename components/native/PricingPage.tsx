@@ -64,24 +64,16 @@ export default function PricingPage({
     free: strings["pricing.ctaFree"] ?? "Open the free metronome",
     practice: strings["pricing.ctaPractice"] ?? "Join the Practice waitlist",
     studio: strings["pricing.ctaStudio"] ?? "Join the Studio waitlist",
-    note:
-      strings["pricing.notForSale"] ??
-      "The paid plans are not on sale yet. These are the prices you will pay when they open, and the waitlist button tells us to let you know the day they do.",
   };
 
-  // Sales are paused: no plan can be bought, so the hero offers the free
-  // metronome as its one action and the two paid tiers as waitlist links.
-  const ctas: LocalCta[] = (content.ctas ?? []).map((cta) => {
-    if (cta.product === "practice" || cta.product === "studio") {
-      const plan = cta.product;
-      return {
-        label: plan === "studio" ? labels.studio : labels.practice,
-        href: `/contact/?plan=${plan}`,
-        primary: false,
-      };
-    }
-    return { label: labels.free, href: "/", primary: true };
-  });
+  // Sales are paused: no plan can be bought. The hero therefore sends the
+  // visitor to the place they can act now (the free metronome on the home
+  // page) or to the plan card that explains the paid tier.
+  const ctas: LocalCta[] = (content.ctas ?? []).map((cta) => ({
+    label: cta.label,
+    href: cta.href,
+    primary: cta.primary,
+  }));
 
   return (
     <>
@@ -92,7 +84,7 @@ export default function PricingPage({
           <div className="container">
             <h1>{content.h1}</h1>
             <p className="lead"><InlineText text={content.heroText} /></p>
-            <CtaRow ctas={ctas} />
+            <CtaRow ctas={ctas} quietClass="btn" />
           </div>
         </section>
 
@@ -119,8 +111,8 @@ export default function PricingPage({
             return (
               <section className="section section--surface" id="faq" key="faq">
                 <div className="container">
-                  {section.title ? <h2>{section.title}</h2> : null}
-                  {section.body ? <p className="lead"><InlineText text={section.body} /></p> : null}
+                  {section.title ? <h2 className="section__title">{section.title}</h2> : null}
+                  {section.body ? <p className="section__lede prose"><InlineText text={section.body} /></p> : null}
                   <div className="faq">
                     {(content.faq ?? []).map((item) => (
                       <div className="faq__item" key={item.question}>

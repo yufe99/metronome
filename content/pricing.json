@@ -2,23 +2,23 @@
   "title": "Metronome Pricing — Free, Practice and Studio Plans",
   "description": "Metronome pricing: the metronome in your browser is free. Compare the Practice and Studio plans, their limits, billing and refunds.",
   "h1": "Metronome pricing: free, Practice and Studio",
-  "heroText": "Two paid plans sit on top of a free metronome you can use right now. One is for players who want their setups back on every visit; the other is for players who record takes. If the tempo of a piece is still unknown, [find it by tapping](/tap-tempo/) first.",
+  "heroText": "Two paid plans sit on top of a free online metronome you can use right now. One is for players who want their setups back on every visit; the other is for players who record takes. If the tempo of a piece is still unknown, [find it by tapping](/tap-tempo/) first.",
   "ctas": [
     {
       "label": "Open the free metronome",
-      "href": "/",
-      "primary": false
+      "href": "/#metronome-instrument",
+      "primary": true
     },
     {
-      "label": "Start the Practice plan",
-      "href": "#plans",
-      "primary": true,
+      "label": "See the Practice plan",
+      "href": "#plan-practice",
+      "primary": false,
       "action": "link",
       "product": "practice"
     },
     {
-      "label": "Start the Studio plan",
-      "href": "#plans",
+      "label": "See the Studio plan",
+      "href": "#plan-studio",
       "primary": false,
       "action": "link",
       "product": "studio"
@@ -28,7 +28,7 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "The metronome itself is free and needs no account. Two paid plans are designed and priced, but they are not on sale yet: while we finish payment setup every feature of the metronome costs nothing, and the button on each card joins the waitlist that lets us tell you the day they open.",
+      "body": "The metronome itself is free and needs no account. Two paid plans are designed and priced, but they are not on sale yet: while we finish payment setup every feature of the metronome costs nothing, and the waitlist button on each card lets us tell you the day they open. Every metronome price below is the price you will pay when they do.",
       "items": [
         {
           "title": "Practice — for players who practise the same setups weekly",
@@ -43,7 +43,7 @@
     {
       "id": "billing",
       "title": "Monthly or Yearly",
-      "body": "Both paid plans can be billed monthly or yearly, and the toggle above the cards switches between the two views.",
+      "body": "Both paid plans can be billed monthly or yearly, and the toggle with the plan cards switches between the two views.",
       "items": [
         {
           "title": "Monthly",
@@ -58,7 +58,7 @@
     {
       "id": "comparison",
       "title": "Compare the plans",
-      "body": "What each planned plan allows, line by one. The prices are on the cards above.",
+      "body": "What each planned plan allows, line by line. The prices are on the cards above.",
       "table": {
         "caption": "Practice and Studio limits",
         "columns": [
@@ -109,22 +109,22 @@
     {
       "id": "refunds-and-cancellations",
       "title": "Refunds and cancellations",
-      "body": "Each paid plan is cancelled from the billing portal that took the payment, in one step, and it stays active until the period you have already paid for ends. The refund policy page sets out exactly what is refunded and how quickly."
+      "body": "Each paid plan is cancelled from the billing portal that took the payment, in one step, and it stays active until the period you have already paid for ends. The [refund policy page](/refund-policy/) sets out exactly what is refunded and how quickly."
     },
     {
       "id": "checkout",
       "title": "How paying will work",
-      "body": "When the paid plans open, payment will run through a hosted checkout page provided by our payment processor, so your card details never reach this site's servers."
+      "body": "Payment will run through a hosted checkout page provided by our payment processor, so your card details never reach this site's servers."
     }
   ],
   "faq": [
     {
-      "question": "Is the metronome really free?",
+      "question": "Is metronome free?",
       "answer": "Yes. Every control on the free page works without an account, and there is no ad and no sign-up wall. The paid plans add saved practices, recordings and library space on top of it."
     },
     {
       "question": "When do the paid plans open?",
-      "answer": "Not yet — see the Plans section above."
+      "answer": "See the Plans section above."
     },
     {
       "question": "What does the free plan include?",
@@ -140,7 +140,7 @@
     },
     {
       "question": "Can I cancel any time?",
-      "answer": "Yes, once the paid plans open — see Refunds and cancellations above."
+      "answer": "See Refunds and cancellations below."
     },
     {
       "question": "Can I use it on a phone and a laptop?",
@@ -254,7 +254,7 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Is the metronome really free?",
+            "name": "Is metronome free?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Yes. Every control on the free page works without an account, and there is no ad and no sign-up wall. The paid plans add saved practices, recordings and library space on top of it."
@@ -265,7 +265,7 @@
             "name": "When do the paid plans open?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Not yet — see the Plans section above."
+              "text": "See the Plans section above."
             }
           },
           {
@@ -297,7 +297,7 @@
             "name": "Can I cancel any time?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, once the paid plans open — see Refunds and cancellations above."
+              "text": "See Refunds and cancellations below."
             }
           },
           {

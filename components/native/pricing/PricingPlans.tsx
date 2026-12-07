@@ -8,7 +8,6 @@ export interface PricingLabels {
   free: string;
   practice: string;
   studio: string;
-  note: string;
 }
 
 export interface PricingForLines {
@@ -52,29 +51,8 @@ export default function PricingPlans({ tiers, labels, forLines, savePct, deadlin
 
   return (
     <>
-      <div className="billing-toggle" role="group" aria-label="Billing period">
-        <button
-          type="button"
-          aria-pressed={billing === "month"}
-          onClick={() => setBilling("month")}
-        >
-          Monthly
-        </button>
-        <button
-          type="button"
-          aria-pressed={billing === "year"}
-          onClick={() => setBilling("year")}
-        >
-          Yearly — save {savePct}%
-        </button>
-      </div>
-
-      <p className="plan__intro" data-pricing-note>
-        {labels.note}
-      </p>
-
-      <div className="plans" id="plans">
-        <article className="plan">
+      <div className="plans">
+        <article className="plan" id="plan-free">
           <h3 className="plan__name">{free.name}</h3>
           <p className="plan__price">
             <span className="plan__amount">{money(free.price_usd)}</span>
@@ -84,12 +62,12 @@ export default function PricingPlans({ tiers, labels, forLines, savePct, deadlin
               <li key={line}>{line}</li>
             ))}
           </ul>
-          <a className="btn" href="/">
+          <a className="btn" href="/#metronome-instrument">
             {labels.free}
           </a>
         </article>
 
-        <article className="plan plan--featured">
+        <article className="plan plan--featured" id="plan-practice">
           <p className="plan__badge">Most popular</p>
           <h3 className="plan__name">{practice.name}</h3>
           {forLines.practice ? <p className="plan__for">{forLines.practice}</p> : null}
@@ -130,7 +108,6 @@ export default function PricingPlans({ tiers, labels, forLines, savePct, deadlin
             className="btn btn--primary"
             style={hidden("month")}
             href="/contact/?plan=practice"
-           
             data-plan="practice"
           >
             {labels.practice}
@@ -139,14 +116,13 @@ export default function PricingPlans({ tiers, labels, forLines, savePct, deadlin
             className="btn btn--primary"
             style={hidden("year")}
             href="/contact/?plan=practice-annual"
-           
             data-plan="practice-annual"
           >
             {labels.practice}
           </a>
         </article>
 
-        <article className="plan">
+        <article className="plan" id="plan-studio">
           <p className="plan__badge">Top tier</p>
           <h3 className="plan__name">{studio.name}</h3>
           {forLines.studio ? <p className="plan__for">{forLines.studio}</p> : null}
@@ -174,7 +150,6 @@ export default function PricingPlans({ tiers, labels, forLines, savePct, deadlin
             className="btn"
             style={hidden("month")}
             href="/contact/?plan=studio"
-           
             data-plan="studio"
           >
             {labels.studio}
@@ -183,12 +158,28 @@ export default function PricingPlans({ tiers, labels, forLines, savePct, deadlin
             className="btn"
             style={hidden("year")}
             href="/contact/?plan=studio-annual"
-           
             data-plan="studio-annual"
           >
             {labels.studio}
           </a>
         </article>
+      </div>
+
+      <div className="billing-toggle" role="group" aria-label="Monthly or Yearly">
+        <button
+          type="button"
+          aria-pressed={billing === "month"}
+          onClick={() => setBilling("month")}
+        >
+          Monthly
+        </button>
+        <button
+          type="button"
+          aria-pressed={billing === "year"}
+          onClick={() => setBilling("year")}
+        >
+          Yearly — save {savePct}%
+        </button>
       </div>
     </>
   );

@@ -3214,3 +3214,11 @@ details.more:not([open]) > .more__body { display: none; }
    marked as unset rather than reading as a chosen value. */
 .bpm-slider[data-empty="true"] { opacity: 0.55; }
 .bpm-slider[data-empty="true"]::-webkit-slider-thumb { background: var(--ink-soft, #6b7280); }
+
+/* The pricing cards and their billing toggle are anchor targets: keep the
+   card heading clear of the header when a plan link jumps here. */
+.plan,
+.plans,
+#plans {
+  scroll-margin-top: 96px;
+}
