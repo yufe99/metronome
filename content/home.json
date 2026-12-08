@@ -50,7 +50,7 @@
     {
       "id": "how-to-practice",
       "title": "How to practise with it",
-      "body": "Six steps that turn a speed into a habit.",
+      "body": "Six steps that turn a speed into a habit. Practising with a click is a loop: set the number, listen, play, and only then make it harder. Each step below takes about a minute, and the order matters — a faster tempo set on a shaky pulse teaches the wrong thing.",
       "steps": [
         {
           "title": "Read the tempo marking",
@@ -181,7 +181,7 @@
     {
       "id": "accuracy-and-limits",
       "title": "Accuracy and limits",
-      "body": "What the numbers mean, and where they stop.",
+      "body": "The tool is free, runs in your browser, and needs no account or install. Its timing is measured on the live build rather than promised: the table below records the delay measured on the checking device and the spread of the beat gaps, and the calibration shifts the click schedule by your own device's delay so the sound lands with the beat. No single millisecond figure is claimed for every device, because output delay differs between them.",
       "items": [
         {
           "title": "Calibration measures your device",

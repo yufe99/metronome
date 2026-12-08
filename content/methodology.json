@@ -45,7 +45,7 @@
         },
         {
           "title": "Compare with a mechanical metronome",
-          "body": "Set the mechanical metronome to the same tempo and let both run together. Because a mechanical clock can also slow as its mechanism changes, confirm any apparent drift over a sustained comparison rather than reacting to one early or late click."
+          "body": "Set the [mechanical metronome](https://en.wikipedia.org/wiki/Metronome) to the same tempo and let both run together. Because a mechanical clock can also slow as its mechanism changes, confirm any apparent drift over a sustained comparison rather than reacting to one early or late click."
         },
         {
           "title": "Try a stopwatch for gross drift",
@@ -60,7 +60,7 @@
     {
       "id": "quick-self-test",
       "title": "A quick listening self-test",
-      "body": "This is a useful first check before comparing devices or settings.",
+      "body": "Three things, in order, before you compare devices. Start the click at 120 BPM in 4/4 — a tempo fast enough to expose drift and slow enough to count. Listen for a full minute against your own pulse, tapping a foot if that helps. Then change one thing (the volume, the headphones, the meter) and listen again; a difference that follows the change is a setup difference, not a drift.",
       "items": [
         {
           "title": "Tap a steady beat",
@@ -121,7 +121,7 @@
     {
       "id": "find-a-reference-tempo",
       "title": "Need a steady starting tempo first?",
-      "body": "If you do not yet have a reference at the speed you want, use the [tap tempo calculator](/tap-tempo/) to find a tempo from a steady pulse. It reports both the resulting BPM and how even your taps were, so you can open the metronome at that tempo and begin the accuracy check with a clearly stated starting point."
+      "body": "If you do not yet have a reference at the speed you want, use the [tap tempo calculator](/tap-tempo/) to find a tempo from a steady pulse. It reports both the resulting BPM and how even your taps were, so you can open the metronome at that tempo and begin the accuracy check with a clearly stated starting point. The practice tools this site plans to sell are listed on the [pricing page](/pricing/), but nothing there is needed for an accuracy check."
     }
   ]
 }

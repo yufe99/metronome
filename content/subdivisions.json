@@ -4,9 +4,19 @@
   "h1": "Metronome Subdivisions: Eighths, Triplets, Sixteenths, Swing",
   "heroText": "A subdivision splits each beat into smaller, even parts without changing the tempo. This guide says what each one sounds like, which tempo it belongs at, and how to set it in the free metronome on the home page.",
   "ctas": [
-    { "label": "Open the metronome", "href": "/", "primary": true },
-    { "label": "How the meters are counted", "href": "/time-signatures/" },
-    { "label": "The beginner's practice routine", "href": "/practice-with-a-metronome/" }
+    {
+      "label": "Open the metronome",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "How the meters are counted",
+      "href": "/time-signatures/"
+    },
+    {
+      "label": "The beginner's practice routine",
+      "href": "/practice-with-a-metronome/"
+    }
   ],
   "sections": [
     {
@@ -57,12 +67,45 @@
       "body": "The table is the practical part: what you hear, what it counts, and the tempo range where it is a help rather than a wall.",
       "table": {
         "caption": "Subdivisions in the free metronome",
-        "columns": ["Subdivision", "What you hear per beat", "Counts as", "Works well at"],
+        "columns": [
+          "Subdivision",
+          "What you hear per beat",
+          "Counts as",
+          "Works well at"
+        ],
         "rows": [
-          { "cells": ["Eighth notes", "2 clicks per beat", "1 & 2 &", "60-140 BPM"] },
-          { "cells": ["Triplets", "3 clicks per beat, evenly spaced", "1 trip-let", "50-120 BPM"] },
-          { "cells": ["Sixteenth notes", "4 clicks per beat", "1 e & a", "40-100 BPM"] },
-          { "cells": ["Swing", "2 clicks per beat, unevenly spaced", "1 & 2 & (long-short)", "80-200 BPM"] }
+          {
+            "cells": [
+              "Eighth notes",
+              "2 clicks per beat",
+              "1 & 2 &",
+              "60-140 BPM"
+            ]
+          },
+          {
+            "cells": [
+              "Triplets",
+              "3 clicks per beat, evenly spaced",
+              "1 trip-let",
+              "50-120 BPM"
+            ]
+          },
+          {
+            "cells": [
+              "Sixteenth notes",
+              "4 clicks per beat",
+              "1 e & a",
+              "40-100 BPM"
+            ]
+          },
+          {
+            "cells": [
+              "Swing",
+              "2 clicks per beat, unevenly spaced",
+              "1 & 2 & (long-short)",
+              "80-200 BPM"
+            ]
+          }
         ]
       }
     },
@@ -73,7 +116,7 @@
       "items": [
         {
           "title": "Drill",
-          "body": "Play one note per click, then one note per beat against the same subdivision. The second version should feel easier, not harder."
+          "body": "Play one note per click for a full minute at 60 BPM, then one note per beat against the same subdivision. The second version should feel easier, not harder — if it does not, the grid is not under your hands yet, and the drill is not finished."
         },
         {
           "title": "Know when to stop",
@@ -84,7 +127,7 @@
     {
       "id": "triplets",
       "title": "Triplets: three where the music expects two",
-      "body": "A triplet fits three evenly spaced notes into the time of two. That is why it does not feel like a subdivision at all: it feels like a different pulse, and the click tells you so by dividing every beat into three. Use it for the swing of a slow blues in 6/8, for the rolled figures of a 12/8 ballad, and for the triplets that sit under a 4/4 tune. At 80 BPM a triplet beat is 0.75 seconds, and the middle click lands a quarter of the way past the beat — the place most players rush.",
+      "body": "A triplet fits three evenly spaced notes into the time of two. That is why it does not feel like a subdivision at all: it feels like a different pulse, and the click tells you so by dividing every beat into three. Use it for the swing of a slow blues in 6/8, for the rolled figures of a 12/8 ballad, and for the triplets that sit under a 4/4 tune. At 80 BPM a triplet beat is 0.75 seconds, and the middle click lands a quarter of the way past the beat — the place most players rush. In notation a triplet is a [tuplet](https://en.wikipedia.org/wiki/Tuplet) — three notes in the time of two — and the click simply makes that ratio audible.",
       "items": [
         {
           "title": "Where players rush",
@@ -118,7 +161,7 @@
       "items": [
         {
           "title": "Count the long note",
-          "body": "In swing, the first note of each pair takes about two thirds of the beat. Feeling that length is the whole skill."
+          "body": "In swing the first note of each pair takes about two thirds of the beat and the second one third, so the first click is the anchor and the second is the bounce. Feel the length of the first one; the short one takes care of itself."
         },
         {
           "title": "Straight before swung",

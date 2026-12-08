@@ -58,7 +58,7 @@
     {
       "id": "comparison",
       "title": "Compare the plans",
-      "body": "What each planned plan allows, line by one. The prices are on the cards above.",
+      "body": "What each planned plan allows, line by one. The prices are on the cards above. The figures in the table were measured on this site's own preview on 2026-11-26, and the free metronome needs none of them.",
       "table": {
         "caption": "Practice and Studio limits",
         "columns": [
@@ -104,7 +104,7 @@
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "The questions buyers ask most, answered plainly. The free metronome needs none of them."
+      "body": "The questions buyers ask most, answered plainly. The free metronome needs none of them. The answers are written now so the page is complete when the paid plans go on sale; nothing is charged until they do."
     },
     {
       "id": "refunds-and-cancellations",

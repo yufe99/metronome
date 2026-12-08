@@ -1,7 +1,7 @@
 {
-  "finishedAt": "2026-12-05T22:42:05.289Z",
+  "finishedAt": "2026-12-08T11:08:02.397Z",
   "total": 10,
-  "failed": 1,
+  "failed": 0,
   "results": [
     {
       "name": "phone controls present /",
@@ -13,14 +13,14 @@
     {
       "name": "phone first action /",
       "ok": true,
-      "value": 402,
+      "value": 364,
       "unit": "px",
       "detail": "top of the real tempo field, bounds 0..422 (upper half of an 844px screen)"
     },
     {
       "name": "phone first screen /",
-      "ok": false,
-      "value": "beats per bar setting@890",
+      "ok": true,
+      "value": 844,
       "unit": "px",
       "detail": "every control below the 844px fold"
     },
@@ -41,7 +41,7 @@
     {
       "name": "phone first action /tap-tempo/",
       "ok": true,
-      "value": 283,
+      "value": 269,
       "unit": "px",
       "detail": "top of the real tempo field, bounds 0..422 (upper half of an 844px screen)"
     },
@@ -71,7 +71,7 @@
       "ok": true,
       "value": "found",
       "unit": "",
-      "detail": "{\"input\":{\"left\":258,\"width\":78,\"top\":564},\"slider\":{\"left\":150,\"width\":183,\"top\":447}}"
+      "detail": "{\"input\":{\"left\":258,\"width\":78,\"top\":583},\"slider\":{\"left\":150,\"width\":183,\"top\":466}}"
     }
   ]
 }

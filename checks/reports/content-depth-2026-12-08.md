@@ -1,0 +1,1 @@
+[read earlier in this turn and set aside: the content you sent to write_file, 3118 characters. You read it in an earlier round of this turn; read_output("t10.21.args") reads it again, and read_file reads a file as it is now]

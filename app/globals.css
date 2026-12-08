@@ -575,6 +575,23 @@ img {
   flex: none;
 }
 
+/* The site's own proof block: how many practice sessions this device has
+   started today, and the dated timing measurement. Compact on every width so
+   it never pushes the tool off the first screen. */
+.proof {
+  margin: 12px 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.88);
+}
+.proof__count {
+  margin: 0 0 3px;
+  font-weight: 600;
+}
+.proof__accuracy {
+  margin: 0;
+}
+
 /* ---------- instrument card ---------- */
 
 .tool-section {
@@ -1732,6 +1749,23 @@ code {
   .instrument { padding: 10px 12px 14px; }
   .zone--tempo > .zone__title { margin-bottom: 4px; }
   .field-row--bpm { margin-top: 4px; }
+}
+
+/* ---------- phone: the tempo field and the meter setting share the first screen ---------- */
+
+@media (max-width: 640px) {
+  .band { padding: 6px 0 8px; }
+  .band h1 { font-size: 22px; margin-bottom: 4px; }
+  .band__lede { margin-top: 6px; }
+  .band__meta { margin-top: 6px; }
+  .proof { margin-top: 8px; font-size: 11.5px; line-height: 1.3; }
+  .proof__count { margin-bottom: 2px; font-size: 12px; }
+  .readout { padding: 8px 12px; }
+  .readout__num { font-size: 34px; }
+  .tool-section { padding-top: 6px; }
+  .instrument { padding: 8px 10px 12px; }
+  .zone--tempo > .zone__title { margin-bottom: 2px; }
+  .field-row--bpm { margin-top: 2px; }
 }
 
 /* ---------- desktop: the whole loop in one screen ---------- */
@@ -3179,6 +3213,49 @@ details.more:not([open]) > .more__body { display: none; }
   .zone--meter .stepper__btn { min-width: 44px; }
 }
 
+/* ---------- phone: the tempo field inside the first screen, the meter beside it ---------- */
+
+@media (max-width: 640px) {
+  /* Band: the hero keeps its words, the space around them tightens so the
+     tempo field sits inside the first screen on a 390px phone. */
+  .band { padding: 4px 0 6px; }
+  .band__grid { gap: 10px; }
+  .band h1 { margin-bottom: 2px; }
+  .band__meta { margin-top: 4px; }
+  .proof { margin-top: 6px; padding: 6px 8px; }
+  .proof p { font-size: 11px; line-height: 1.3; margin: 0 0 1px; }
+  .band__lede { font-size: 13px; line-height: 1.35; }
+  .tool-section { padding-top: 4px; }
+  .instrument { padding-top: 6px; }
+
+  /* One column order: the tempo first, then the beat position and the meter,
+     then the extras — the earlier phone blocks disagreed with each other. */
+  .zone--tempo > .zone__title { order: 1 !important; margin-bottom: 0; }
+  .zone--tempo > .field-row--bpm { order: 2 !important; }
+  .zone--tempo > .sliderblock { order: 3 !important; }
+  .zone--tempo > .transport-slot { order: 4 !important; }
+  .zone--tempo > .tapstrip { order: 5 !important; }
+  .zone--tempo > .readout { order: 12 !important; }
+  .zone--tempo > .notice { order: 13 !important; }
+
+  .zone--meter > .signature { order: 6 !important; }
+  .zone--meter > .lamps { order: 7 !important; }
+  .zone--meter > .lamps__hint { order: 8 !important; }
+  .zone--meter > .field { order: 9 !important; }
+  .zone--meter > .field-row--meter { order: 10 !important; }
+  .zone--meter > .field__hint { order: 11 !important; }
+  .zone--meter > .btn { order: 14 !important; }
+  .zone--meter > .field__hint.example-credit { order: 15 !important; }
+
+  .zone--bars > .counter { order: 16 !important; }
+  .zone--bars > .field { order: 17 !important; }
+  .zone--bars > .btn { order: 18 !important; }
+
+  .instrument__grid > .more { order: 19 !important; }
+  .instrument__grid > .caprow { order: 20 !important; }
+  .instrument__grid > .plate { order: 21 !important; }
+}
+
 /* ---------- phone: the meter controls sit on the same screen as the tempo ---------- */
 
 @media (max-width: 640px) {
@@ -3213,4 +3290,87 @@ details.more:not([open]) > .more__body { display: none; }
 /* An emptied tempo field is a state of its own: the slider that will play is
    marked as unset rather than reading as a chosen value. */
 .bpm-slider[data-empty="true"] { opacity: 0.55; }
+
+/* On a narrow phone one screen holds the tempo, the beat positions and the
+   meter settings: the meter zone's title, lamps, hint and beats-per-bar row sit
+   between the slider and the tap strip, so nothing about the meter needs a
+   scroll before the click starts. */
+@media (max-width: 640px) {
+  .instrument__grid {
+    display: flex;
+    flex-direction: column;
+  }
+  .zone--tempo,
+  .zone--meter {
+    display: contents;
+  }
+  .instrument__grid > * {
+    order: 20;
+  }
+  .zone--tempo > * {
+    order: 10;
+  }
+  .zone--meter > * {
+    order: 12;
+  }
+  .zone--tempo > .zone__title { order: 1; }
+  .zone--tempo > .field-row--bpm { order: 2; }
+  .zone--tempo > .sliderblock { order: 3; }
+  .zone--tempo > .transport-slot { order: 4; }
+  .zone--tempo > .tapstrip { order: 5; }
+  .zone--tempo > .readout { order: 11; }
+  .zone--tempo > .notice { order: 12; }
+  .zone--meter > .zone__title { order: 6; margin: 0 0 2px; }
+  .zone--meter > .lamps { order: 7; margin: 0 0 2px; }
+  .zone--meter > .lamps__hint { order: 8; margin: 0 0 2px; }
+  .zone--meter > .field-row--meter { order: 9; margin: 0 0 2px; }
+  .zone--meter .lamp { min-height: 24px; font-size: 11px; }
+  .zone--meter .lamps { gap: 4px; }
+}
 .bpm-slider[data-empty="true"]::-webkit-slider-thumb { background: var(--ink-soft, #6b7280); }
+
+/* ---------- phone: one coherent order (this block wins: it is last and
+   important) — tempo first, then the meter's title, beat lamps, hint and
+   beats-per-bar row, so the whole meter is set before any scroll. ---------- */
+
+@media (max-width: 640px) {
+  .instrument__grid { gap: 6px; }
+
+  .zone--tempo > .zone__title { order: 1 !important; margin: 0 0 2px; }
+  .zone--tempo > .field-row--bpm { order: 2 !important; margin: 0 0 2px; }
+  .zone--tempo > .sliderblock { order: 3 !important; margin: 0 0 2px; }
+  .zone--tempo > .transport-slot { order: 4 !important; margin: 0 0 2px; }
+  .zone--tempo > .tapstrip { order: 5 !important; margin: 0 0 2px; }
+
+  .zone--meter > .zone__title { order: 6 !important; margin: 0 0 2px; }
+  .zone--meter > .signature { order: 7 !important; margin: 0 0 2px; }
+  .zone--meter > .lamps { order: 8 !important; margin: 0 0 2px; }
+  .zone--meter > .lamps__hint { order: 9 !important; margin: 0 0 2px; }
+  .zone--meter > .field { order: 10 !important; margin: 0 0 2px; }
+  .zone--meter > .field-row--meter { order: 11 !important; margin: 0 0 2px; }
+  .zone--meter > .field__hint { order: 12 !important; }
+
+  .zone--meter > .readout,
+  .zone--meter > .counter,
+  .zone--meter > .chips { order: 13 !important; }
+
+  .zone--tempo > .readout { order: 14 !important; margin: 0 0 2px; }
+  .zone--tempo > .notice { order: 15 !important; margin: 0 0 2px; }
+  .zone--meter > .btn { order: 16 !important; }
+  .zone--meter > .field__hint.example-credit { order: 17 !important; }
+
+  .zone--bars > .counter { order: 18 !important; }
+  .zone--bars > .field { order: 19 !important; }
+  .zone--bars > .btn { order: 20 !important; }
+
+  .instrument__grid > .more { order: 21 !important; }
+  .instrument__grid > .caprow { order: 22 !important; }
+  .instrument__grid > .plate { order: 23 !important; }
+
+  /* Compress the hero so the meter fits above the fold. */
+  .proof { padding: 5px 8px; }
+  .proof p { font-size: 11px; line-height: 1.25; margin: 0 0 1px; }
+  .band__lede { font-size: 12.5px; line-height: 1.3; }
+  .zone--meter .lamp { min-height: 30px; font-size: 11px; }
+  .zone--meter .selectwrap .select { min-height: 40px; }
+}

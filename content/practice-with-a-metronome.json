@@ -4,9 +4,19 @@
   "h1": "How to Practise with a Metronome: A Beginner's Guide",
   "heroText": "A metronome is a practice tool, not a test. Used well it makes a hard passage playable by splitting it into small pieces you can actually get right. Here is the routine that works, with the numbers to put behind it.",
   "ctas": [
-    { "label": "Open the metronome", "href": "/", "primary": true },
-    { "label": "Find the tempo by tapping", "href": "/tap-tempo/" },
-    { "label": "Add a subdivision later", "href": "/subdivisions/" }
+    {
+      "label": "Open the metronome",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Find the tempo by tapping",
+      "href": "/tap-tempo/"
+    },
+    {
+      "label": "Add a subdivision later",
+      "href": "/subdivisions/"
+    }
   ],
   "sections": [
     {
@@ -31,7 +41,7 @@
     {
       "id": "the-routine",
       "title": "The routine, step by step",
-      "body": "This is the routine this metronome was built around. It works at any level, because the numbers scale with you.",
+      "body": "Six steps, about twenty-five minutes for one passage, and the order matters: slow first, isolated next, subdivision last. Each step is a check on the one before it — if step 3 fails, step 2 was too fast. The numbers scale with you: a beginner starts at 60, an advanced player at 140, and the routine is the same.",
       "steps": [
         {
           "title": "1. Set the tempo you can play at",
@@ -65,14 +75,61 @@
       "body": "A practice plan you can keep on one line. Each line is a round: play it until it is clean, then move down the list.",
       "table": {
         "caption": "A beginner's practice plan for one passage",
-        "columns": ["Round", "Tempo", "Time", "What you do"],
+        "columns": [
+          "Round",
+          "Tempo",
+          "Time",
+          "What you do"
+        ],
         "rows": [
-          { "cells": ["1", "60 BPM", "4 min", "Play the whole passage slowly and evenly"] },
-          { "cells": ["2", "70 BPM", "4 min", "Same passage; hold back any bar that slips"] },
-          { "cells": ["3", "80 BPM", "4 min", "Full passage, no stopping"] },
-          { "cells": ["4", "60 BPM with eighth notes", "4 min", "One note per click on the hard bar"] },
-          { "cells": ["5", "80 BPM", "4 min", "Back on the beat, full passage"] },
-          { "cells": ["6", "Your best tempo", "1 take", "Record it straight through"] }
+          {
+            "cells": [
+              "1",
+              "60 BPM",
+              "4 min",
+              "Play the whole passage slowly and evenly"
+            ]
+          },
+          {
+            "cells": [
+              "2",
+              "70 BPM",
+              "4 min",
+              "Same passage; hold back any bar that slips"
+            ]
+          },
+          {
+            "cells": [
+              "3",
+              "80 BPM",
+              "4 min",
+              "Full passage, no stopping"
+            ]
+          },
+          {
+            "cells": [
+              "4",
+              "60 BPM with eighth notes",
+              "4 min",
+              "One note per click on the hard bar"
+            ]
+          },
+          {
+            "cells": [
+              "5",
+              "80 BPM",
+              "4 min",
+              "Back on the beat, full passage"
+            ]
+          },
+          {
+            "cells": [
+              "6",
+              "Your best tempo",
+              "1 take",
+              "Record it straight through"
+            ]
+          }
         ]
       }
     },

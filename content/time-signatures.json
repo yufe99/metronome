@@ -4,15 +4,25 @@
   "h1": "Time Signatures for Metronome Practice: 4/4, 3/4, 7/8",
   "heroText": "A time signature tells you how many beats fill a bar and which note value each beat counts. Set the meter in the free metronome and the click marks the beat, the accent marks the bar, and the bar counter shows where you are.",
   "ctas": [
-    { "label": "Open the metronome", "href": "/", "primary": true },
-    { "label": "Subdivisions inside the beat", "href": "/subdivisions/" },
-    { "label": "How to practise with it", "href": "/practice-with-a-metronome/" }
+    {
+      "label": "Open the metronome",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Subdivisions inside the beat",
+      "href": "/subdivisions/"
+    },
+    {
+      "label": "How to practise with it",
+      "href": "/practice-with-a-metronome/"
+    }
   ],
   "sections": [
     {
       "id": "how-to-read-one",
       "title": "How to read a time signature",
-      "body": "The top number counts the beats in the bar. The bottom number says which note value gets one beat: 4 means a quarter note, 8 an eighth note, 2 a half note. So 4/4 is four quarter-note beats to the bar, 3/4 is three, and 7/8 is seven eighth-note beats.",
+      "body": "The top number counts the beats in the bar. The bottom number says which note value gets one beat: 4 means a quarter note, 8 an eighth note, 2 a half note. So 4/4 is four quarter-note beats to the bar, 3/4 is three, and 7/8 is seven eighth-note beats. A [time signature](https://en.wikipedia.org/wiki/Time_signature) is the notation for exactly this, and the reading above is all the metronome needs from it.",
       "items": [
         {
           "title": "The bar line",
@@ -34,16 +44,77 @@
       "body": "The table lists the meters the metronome offers as presets, the beats each bar holds, and the grouping the tool shows for it.",
       "table": {
         "caption": "Meters in the free metronome",
-        "columns": ["Meter", "Beats per bar", "Beat unit", "Grouping shown"],
+        "columns": [
+          "Meter",
+          "Beats per bar",
+          "Beat unit",
+          "Grouping shown"
+        ],
         "rows": [
-          { "cells": ["4/4", "4", "Quarter note", "One group of four"] },
-          { "cells": ["3/4", "3", "Quarter note", "One group of three"] },
-          { "cells": ["2/4", "2", "Quarter note", "One group of two"] },
-          { "cells": ["5/4", "5", "Quarter note", "2+3"] },
-          { "cells": ["6/8", "6", "Eighth note", "2+2+2"] },
-          { "cells": ["7/8", "7", "Eighth note", "2+2+3"] },
-          { "cells": ["9/8", "9", "Eighth note", "3+3+3"] },
-          { "cells": ["12/8", "12", "Eighth note", "3+3+3+3"] }
+          {
+            "cells": [
+              "4/4",
+              "4",
+              "Quarter note",
+              "One group of four"
+            ]
+          },
+          {
+            "cells": [
+              "3/4",
+              "3",
+              "Quarter note",
+              "One group of three"
+            ]
+          },
+          {
+            "cells": [
+              "2/4",
+              "2",
+              "Quarter note",
+              "One group of two"
+            ]
+          },
+          {
+            "cells": [
+              "5/4",
+              "5",
+              "Quarter note",
+              "2+3"
+            ]
+          },
+          {
+            "cells": [
+              "6/8",
+              "6",
+              "Eighth note",
+              "2+2+2"
+            ]
+          },
+          {
+            "cells": [
+              "7/8",
+              "7",
+              "Eighth note",
+              "2+2+3"
+            ]
+          },
+          {
+            "cells": [
+              "9/8",
+              "9",
+              "Eighth note",
+              "3+3+3"
+            ]
+          },
+          {
+            "cells": [
+              "12/8",
+              "12",
+              "Eighth note",
+              "3+3+3+3"
+            ]
+          }
         ]
       }
     },
@@ -102,7 +173,7 @@
         },
         {
           "title": "Turn the subdivision off at first",
-          "body": "Seven clicks per bar is a lot to count. Practise 7/8 with no subdivision, add eighths later if the group is secure."
+          "body": "Seven clicks a bar is a lot to count while you are also learning the groups. Practise 7/8 with no subdivision until the 2+2+3 grouping is automatic, then add eighth notes and hear the groups fill in. If the bar falls apart with the grid on, the grid was never under your hands — drop the tempo and try again."
         }
       ]
     },
@@ -137,7 +208,8 @@
           "title": "Listen for the bar",
           "body": "The accent marks beat one and the bar counter counts the bars, so you can hear the shape of the phrase instead of losing it in the counting."
         }
-      ]
+      ],
+      "body": "The meter sits beside the tempo on the home page's instrument card, and everything on this page is in the free tool today; the [pricing page](/pricing/) lists what the planned practice tools will add."
     }
   ],
   "faq": [

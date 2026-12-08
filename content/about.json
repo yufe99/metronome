@@ -4,9 +4,19 @@
   "h1": "About This Metronome — An Independent Practice Tool",
   "heroText": "Metronome is a small, independent practice tool: a free online metronome kept by the person whose name is on the footer. The click is scheduled by your own browser, no account is asked for, and nothing about your practice is uploaded anywhere.",
   "ctas": [
-    { "label": "Open the metronome", "href": "/", "primary": true },
-    { "label": "How the accuracy is measured", "href": "/methodology/" },
-    { "label": "Contact the owner", "href": "/contact/" }
+    {
+      "label": "Open the metronome",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "How the accuracy is measured",
+      "href": "/methodology/"
+    },
+    {
+      "label": "Contact the owner",
+      "href": "/contact/"
+    }
   ],
   "sections": [
     {
@@ -31,7 +41,7 @@
     {
       "id": "what-you-get",
       "title": "What the free metronome does",
-      "body": "The free tool is the whole product, not a sample of it. These are the things it does today:",
+      "body": "The free tool is the whole product, not a sample of it. There is no account, no install and nothing uploaded: everything below runs in the page you are reading, and every item is in the tool today, not on a waiting list.",
       "items": [
         {
           "title": "Any tempo from 10 to 1000 BPM",
