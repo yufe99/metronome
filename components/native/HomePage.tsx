@@ -3,6 +3,7 @@ import type { PageContent } from "../../lib/content";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { SiteFooter, SiteHeader, SkipLink } from "../site/SiteChrome";
 import MetronomeTool from "./metronome/MetronomeTool";
+import SocialProof from "./SocialProof";
 import { InlineText, CtaRow, FaqView, SectionView, type LocalContent } from "./blocks";
 
 export default function HomePage({
@@ -26,9 +27,10 @@ export default function HomePage({
           <div className="container band__grid">
             <div>
               <h1 className="band__title">{page.h1}</h1>
-              <p className="band__lede"><InlineText text={page.heroText} /></p>
               <CtaRow ctas={page.ctas} />
+              <SocialProof />
             </div>
+            <p className="band__lede"><InlineText text={page.heroText} /></p>
             <img
               className="band__photo"
               src="/images/metronome-hero.png"
@@ -39,7 +41,7 @@ export default function HomePage({
           </div>
         </section>
 
-        <section className="tool-section" id="tool">
+        <section className="tool-section" id="metronome-tool">
           <div className="tool-section__inner">
             <MetronomeTool ui={ui} />
           </div>

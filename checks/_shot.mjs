@@ -2,32 +2,23 @@ import { chromium } from "playwright";
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
-
 const root = path.resolve("dist");
-const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".txt": "text/plain", ".xml": "application/xml", ".webmanifest": "application/manifest+json", ".png": "image/png", ".jpg": "image/jpeg" };
+const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".txt": "text/plain", ".xml": "application/xml", ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".png": "image/png", ".ico": "image/x-icon", ".webmanifest": "application/manifest+json" };
 const server = http.createServer((req, res) => {
-  const p = decodeURIComponent(req.url.split("?")[0]);
-  let file = path.join(root, p);
-  if (!fs.existsSync(file) || fs.statSync(file).isDirectory()) file = path.join(root, p, "index.html");
-  if (!fs.existsSync(file)) file = path.join(root, "404.html");
-  res.writeHead(200, { "content-type": types[path.extname(file)] || "application/octet-stream" });
-  res.end(fs.readFileSync(file));
+  let p = decodeURIComponent(req.url.split("?")[0]);
+  let f = path.join(root, p);
+  if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) f = path.join(root, p, "index.html");
+  if (!fs.existsSync(f)) { res.writeHead(404); res.end("nf"); return; }
+  res.writeHead(200, { "content-type": types[path.extname(f)] || "application/octet-stream" });
+  fs.createReadStream(f).pipe(res);
 });
-await new Promise((r) => server.listen(4199, r));
+await new Promise((r) => server.listen(4177, r));
 const browser = await chromium.launch();
-const shots = [
-  ["home", "/", 1440, 900, "desktop-home"],
-  ["home-phone", "/", 390, 844, "phone-home"],
-  ["tap", "/tap-tempo/", 1440, 900, "desktop-tap"],
-  ["pricing", "/pricing/", 1440, 900, "desktop-pricing"],
-];
-for (const [name, route, width, height, file] of shots) {
-  const page = await browser.newPage({ viewport: { width, height } });
-  await page.goto("http://localhost:4199" + route, { waitUntil: "networkidle" });
-  await page.waitForTimeout(400);
-  await page.screenshot({ path: `shots/${file}.jpg`, type: "jpeg", quality: 72 });
+for (const [w, h] of [[390, 844], [1440, 900]]) {
+  const page = await browser.newPage({ viewport: { width: w, height: h } });
+  await page.goto("http://localhost:4177/", { waitUntil: "networkidle" });
+  await page.screenshot({ path: `shots/shot-${w}.jpg`, type: "jpeg", quality: 70 });
   await page.close();
-  console.log(file);
 }
 await browser.close();
 server.close();

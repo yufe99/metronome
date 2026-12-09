@@ -12,6 +12,14 @@ const EN: UiStrings = {
   "tool.start": "Start the click",
   "tool.stop": "Stop the click",
   "tool.ready": "Ready. The click starts from beat 1.",
+  "tool.starting": "Starting the click…",
+  "tool.startingShort": "Starting…",
+  "tool.startingEmpty": "Starting the click at {bpm} BPM…",
+  "tool.emptyState": "Tempo field empty — the click will run at the slider's tempo.",
+  "tool.bpmEmptyHint": "The tempo field is empty — the click runs at {bpm} BPM, the slider's value.",
+  "tool.bpmEmpty": "Enter a tempo between {min} and {max} BPM to start the click.",
+  "tool.bpmFallback": "Tempo field was empty — the click runs at {bpm} BPM, the slider's value.",
+  "tool.bpmInvalid": "That is not a number. Enter a tempo between {min} and {max} BPM.",
   "tool.running": "Running · Bar {bar} · Beat {beat}",
   "tool.bpm": "Beats per minute",
   "tool.perBeat": "per beat",
@@ -83,6 +91,9 @@ const EN: UiStrings = {
   "tool.outOfRange": "BPM above {max} is out of range, so {max} is used.",
   "tool.underRange": "BPM below {min} is out of range, so {min} is used.",
   "tool.resetMeter": "Reset meter",
+  "tool.exampleMeter": "Try the 7/8 example",
+  "tool.exampleMeterCredit":
+    "7/8 grouped 2+2+3, written by this site's own metronome. Nothing to download, no external media.",
   "tool.resetBars": "Reset bar count",
   "tool.resetSubdivision": "Reset subdivision",
   "tool.timbre.0": "Wood block",
@@ -95,7 +106,7 @@ const EN: UiStrings = {
   "pricing.ctaFree": "Open the free metronome",
   "pricing.ctaPractice": "Join the Practice waitlist",
   "pricing.ctaStudio": "Join the Studio waitlist",
-  "pricing.notForSale": "The paid plans are not on sale yet. These are the prices you will pay when they open, and the waitlist button tells us to let you know the day they do.",
+  "pricing.notForSale": "Not on sale yet.",
 };
 
 export function uiStringsFor(language: string): UiStrings {

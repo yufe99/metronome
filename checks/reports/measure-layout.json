@@ -1,0 +1,77 @@
+{
+  "finishedAt": "2026-12-08T11:08:02.397Z",
+  "total": 10,
+  "failed": 0,
+  "results": [
+    {
+      "name": "phone controls present /",
+      "ok": true,
+      "value": 8,
+      "unit": "controls",
+      "detail": "all phone controls found"
+    },
+    {
+      "name": "phone first action /",
+      "ok": true,
+      "value": 364,
+      "unit": "px",
+      "detail": "top of the real tempo field, bounds 0..422 (upper half of an 844px screen)"
+    },
+    {
+      "name": "phone first screen /",
+      "ok": true,
+      "value": 844,
+      "unit": "px",
+      "detail": "every control below the 844px fold"
+    },
+    {
+      "name": "phone overflow /",
+      "ok": true,
+      "value": 0,
+      "unit": "px",
+      "detail": "document scrollWidth - viewport width"
+    },
+    {
+      "name": "phone controls present /tap-tempo/",
+      "ok": true,
+      "value": 8,
+      "unit": "controls",
+      "detail": "all phone controls found"
+    },
+    {
+      "name": "phone first action /tap-tempo/",
+      "ok": true,
+      "value": 269,
+      "unit": "px",
+      "detail": "top of the real tempo field, bounds 0..422 (upper half of an 844px screen)"
+    },
+    {
+      "name": "phone first screen /tap-tempo/",
+      "ok": true,
+      "value": 844,
+      "unit": "px",
+      "detail": "every control below the 844px fold"
+    },
+    {
+      "name": "phone overflow /tap-tempo/",
+      "ok": true,
+      "value": 0,
+      "unit": "px",
+      "detail": "document scrollWidth - viewport width"
+    },
+    {
+      "name": "desktop content edge spread",
+      "ok": true,
+      "value": 0,
+      "unit": "px",
+      "detail": "{\"headerInner\":130,\"bandGrid\":130,\"toolSection\":130,\"instrument\":130,\"lowerContainer\":130}"
+    },
+    {
+      "name": "desktop tempo controls measured",
+      "ok": true,
+      "value": "found",
+      "unit": "",
+      "detail": "{\"input\":{\"left\":258,\"width\":78,\"top\":583},\"slider\":{\"left\":150,\"width\":183,\"top\":466}}"
+    }
+  ]
+}

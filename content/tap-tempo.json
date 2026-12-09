@@ -50,7 +50,7 @@
     {
       "id": "how-to-use",
       "title": "How to use it",
-      "body": "Five steps from an unknown speed to a tempo you can practise at.",
+      "body": "Five steps from an unknown speed to a tempo you can trust, in about a minute with the music playing. You need the passage, a place to tap, and the patience to let the reading settle — the tool does the arithmetic, and the spread figure tells you when to believe it.",
       "steps": [
         {
           "title": "Play the passage once through",
@@ -77,7 +77,7 @@
     {
       "id": "accuracy",
       "title": "What the reading means",
-      "body": "Tap tempo is a measurement of you, not of the recording.",
+      "body": "Tap tempo is a measurement of you, not of the recording. To check the metronome's own timing against a reference, read the [accuracy guide](/methodology/).",
       "items": [
         {
           "title": "It measures your pulse",

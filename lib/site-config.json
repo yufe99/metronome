@@ -240,6 +240,61 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/methodology/",
+      "contentKey": "methodology",
+      "role": "guide",
+      "title": "Metronome Accuracy: How to Check the Beat",
+      "description": "Learn how metronome accuracy is measured, how to check this browser metronome against a reference, and why its Web Audio timing remains steady.",
+      "index": true,
+      "navLabel": "Accuracy",
+      "lastModified": "2026-12-04",
+      "canonical": "/methodology/"
+    },
+    {
+      "path": "/time-signatures/",
+      "contentKey": "time-signatures",
+      "role": "guide",
+      "title": "Time Signatures for Metronome Practice: 4/4, 3/4, 7/8",
+      "description": "Metronome practice in 4/4, 3/4 and 7/8: what each time signature counts, how the accent marks the bar, and how to set the meter in the free online metronome.",
+      "index": true,
+      "navLabel": "Time signatures",
+      "lastModified": "2026-12-05",
+      "canonical": "/time-signatures/"
+    },
+    {
+      "path": "/subdivisions/",
+      "contentKey": "subdivisions",
+      "role": "guide",
+      "title": "Metronome Subdivisions: Eighths, Triplets, Sixteenths, Swing",
+      "description": "How to practise with eighth notes, triplets, sixteenth notes and swing in the free online metronome, with the tempo ranges each one suits.",
+      "index": true,
+      "navLabel": "Subdivisions",
+      "lastModified": "2026-12-05",
+      "canonical": "/subdivisions/"
+    },
+    {
+      "path": "/practice-with-a-metronome/",
+      "contentKey": "practice-with-a-metronome",
+      "role": "guide",
+      "title": "How to Practise with a Metronome: A Beginner's Guide",
+      "description": "A step-by-step beginner's guide to practising with a metronome: setting the tempo, working in short chunks, raising the speed and recording your takes.",
+      "index": true,
+      "navLabel": "Practice guide",
+      "lastModified": "2026-12-05",
+      "canonical": "/practice-with-a-metronome/"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "role": "guide",
+      "title": "About This Metronome — An Independent Practice Tool",
+      "description": "Who runs this metronome, why it is an independent practice tool, that the click runs in your browser with no account, and where its accuracy is measured.",
+      "index": true,
+      "navLabel": "About",
+      "lastModified": "2026-12-05",
+      "canonical": "/about/"
     }
   ],
   "nav": [
@@ -254,9 +309,35 @@
     {
       "label": "Tap Tempo",
       "href": "/tap-tempo/"
+    },
+    {
+      "label": "Accuracy",
+      "href": "/methodology/"
     }
   ],
-  "navGroups": [],
+  "navGroups": [
+    {
+      "label": "Guides",
+      "items": [
+        {
+          "label": "Time signatures",
+          "href": "/time-signatures/"
+        },
+        {
+          "label": "Subdivisions",
+          "href": "/subdivisions/"
+        },
+        {
+          "label": "Practice guide",
+          "href": "/practice-with-a-metronome/"
+        },
+        {
+          "label": "About",
+          "href": "/about/"
+        }
+      ]
+    }
+  ],
   "navMore": [],
   "design": {
     "background": "#f3f4f1",
@@ -1392,14 +1473,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in",
-      "payment_platform"
-    ]
-  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1710,6 +1783,10 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "Accuracy",
+          "href": "/methodology/"
         }
       ]
     },
@@ -1742,7 +1819,43 @@
           "href": "/cookies/"
         }
       ]
+    },
+    {
+      "title": "Guides",
+      "links": [
+        {
+          "label": "Time signatures",
+          "href": "/time-signatures/"
+        },
+        {
+          "label": "Subdivisions",
+          "href": "/subdivisions/"
+        },
+        {
+          "label": "Practice guide",
+          "href": "/practice-with-a-metronome/"
+        },
+        {
+          "label": "About",
+          "href": "/about/"
+        }
+      ]
     }
   ],
-  "footerNote": "Metronome is an independent practice tool run by its owner, and is not affiliated with any metronome app or its maker. Tempo marking ranges are rough estimates; the click plays the tempo you set, in your own browser."
+  "footerNote": "Metronome is an independent practice tool run by its owner, and is not affiliated with any metronome app or its maker. Tempo marking ranges are rough estimates; the click plays the tempo you set, in your own browser.",
+  "freeFirstLaunch": {
+    "reason": "owner_chose",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "payment_platform"
+    ]
+  },
+  "analyticsTags": {
+    "cloudflare": "e813c4f62e584157b06c85d2816b533a",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "metronomeonline.biz"
+    }
+  }
 }

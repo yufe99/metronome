@@ -1,0 +1,63 @@
+{
+  "checkedAt": "2026-12-08T11:08:01.277Z",
+  "base": "http://localhost:4173",
+  "total": 11,
+  "failed": 0,
+  "results": [
+    {
+      "name": "home loads",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "tempo number field",
+      "ok": true,
+      "detail": "#bpm-number accepted 96"
+    },
+    {
+      "name": "tempo slider",
+      "ok": true,
+      "detail": "#bpm-slider at 96"
+    },
+    {
+      "name": "tempo nudge buttons",
+      "ok": true,
+      "detail": "stepper buttons present"
+    },
+    {
+      "name": "start and stop",
+      "ok": true,
+      "detail": "button Start the click -> Stop the click; state \"Running · Bar 1 · Beat 2\""
+    },
+    {
+      "name": "tap pad sets a tempo",
+      "ok": true,
+      "detail": "tapped tempo 400"
+    },
+    {
+      "name": "meter select",
+      "ok": true,
+      "detail": "selected 7/8"
+    },
+    {
+      "name": "beats per bar field",
+      "ok": true,
+      "detail": "#meter-beats at 7"
+    },
+    {
+      "name": "bar counter and timbre",
+      "ok": true,
+      "detail": "counter \"Bar 2 · Beat 4\", tone every 4"
+    },
+    {
+      "name": "share control",
+      "ok": true,
+      "detail": "share url ?bpm=400&meter=7%2F8&grouping=2%2B2%2B3&subdivision=none&tone=0&timbre=0&bars=4&states=accent%2Cnormal%2Caccent%2Cnormal%2Caccent%2Cnormal%2Cnormal"
+    },
+    {
+      "name": "metronome page loads",
+      "ok": true,
+      "detail": "status 200"
+    }
+  ]
+}

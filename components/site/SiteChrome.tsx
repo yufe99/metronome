@@ -21,6 +21,7 @@ export function SiteHeader({
   const pathname = usePathname();
   const activePath = currentPath ?? pathname ?? route ?? "/";
   const links = config.nav ?? [];
+  const groups = config.navGroups ?? [];
 
   const isCurrent = (href: string) => {
     const clean = href.replace(/\/+$/, "");
@@ -56,6 +57,23 @@ export function SiteHeader({
               {link.label}
             </a>
           ))}
+          {groups.map((group) => (
+            <details className="nav-group" key={group.label}>
+              <summary className="nav__link">{group.label}</summary>
+              <div className="nav-group__menu">
+                {group.items.map((item) => (
+                  <a
+                    key={item.href}
+                    className="nav-group__link"
+                    href={item.href}
+                    aria-current={isCurrent(item.href) ? "page" : undefined}
+                  >
+                    {item.label}
+                  </a>
+                ))}
+              </div>
+            </details>
+          ))}
         </nav>
         <a className="header-action" href="/tap-tempo/">
           Tap tempo
@@ -72,6 +90,21 @@ export function SiteHeader({
               >
                 {link.label}
               </a>
+            ))}
+            {groups.map((group) => (
+              <div className="mobile-nav__group" key={group.label}>
+                <span className="mobile-nav__group-label">{group.label}</span>
+                {group.items.map((item) => (
+                  <a
+                    key={item.href}
+                    className="mobile-nav__link"
+                    href={item.href}
+                    aria-current={isCurrent(item.href) ? "page" : undefined}
+                  >
+                    {item.label}
+                  </a>
+                ))}
+              </div>
             ))}
           </div>
         </details>
