@@ -179,6 +179,29 @@
       }
     },
     {
+      "id": "further-reading",
+      "title": "Further reading and practice resources",
+      "body": "These pages go deeper than a click can. They are not ours, but they are where the next step of practice lives.",
+      "items": [
+        {
+          "title": "Tempo markings",
+          "body": "The [Wikipedia entry on tempo](https://en.wikipedia.org/wiki/Tempo) explains how composers use words like Allegro and Presto, and why the same word can mean different speeds in different works."
+        },
+        {
+          "title": "Time signatures",
+          "body": "The [Wikipedia entry on time signatures](https://en.wikipedia.org/wiki/Time_signature) shows how the two numbers in 4/4 or 7/8 tell you how many beats fit in a bar and which note gets the beat."
+        },
+        {
+          "title": "The metronome",
+          "body": "The [Wikipedia entry on the metronome](https://en.wikipedia.org/wiki/Metronome) covers the history of the device and how musicians use it to build a steady pulse."
+        },
+        {
+          "title": "Web Audio API",
+          "body": "The [W3C Web Audio API specification](https://www.w3.org/TR/webaudio/) is the standard this tool uses to schedule clicks in your browser with sample-accurate timing."
+        }
+      ]
+    },
+    {
       "id": "accuracy-and-limits",
       "title": "Accuracy and limits",
       "body": "The tool is free, runs in your browser, and needs no account or install. Its timing is measured on the live build rather than promised: the table below records the delay measured on the checking device and the spread of the beat gaps, and the calibration shifts the click schedule by your own device's delay so the sound lands with the beat. No single millisecond figure is claimed for every device, because output delay differs between them.",

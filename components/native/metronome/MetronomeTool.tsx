@@ -894,7 +894,7 @@ export default function MetronomeTool({
                     ? ui["tool.stop"]
                     : ui["tool.start"]}
               </button>
-              <p className="transport__state" role="status">
+              <p className="transport__state" role="status" data-busy={starting || undefined}>
                 {stateText}
               </p>
             </div>

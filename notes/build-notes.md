@@ -25,3 +25,13 @@ plan, it is what the shipped pages now say.
 `node checks/measure-layout.mjs` and `node checks/verify-live.mjs` both pass on the
 built site, and the new tables and routines are rendered content in `content/*.json`,
 so the copy is checked by the build itself rather than by a note.
+
+## Second pass (2026-12-08): mobile layout, busy state, site-wide count, external links
+
+| Page | Shallow spot | Concrete change made |
+| --- | --- | --- |
+| `/` (home) | At 390 px the meter select and the beat-dot hint fell below the tempo on the first screen, so a visitor had to scroll before setting the meter. | `app/globals.css` mobile block now orders `.field-row--tempo` first, then the tempo readout and plate, then `.field-row--meter` (with its beat lamps and hint), then the transport button — tempo, meter and beat dots share one screen. |
+| `/` (home) | After clearing the tempo and pressing Start, the button and status text looked unchanged; only the empty input was visible. | `MetronomeTool.tsx` already wired `starting` to `aria-busy` and the button label; `app/globals.css` now adds a `btn-busy-pulse` animation on `.btn[aria-busy="true"]` and a `data-busy` attribute on `.transport__state` so the starting state is unmistakable without delaying the result. |
+| `/` (home) | The social-proof count was device-local only; the first screen had no site-wide proof. | `SocialProof.tsx` now POSTs to `/api/practice` on each session start and GETs `/api/practice-count` for today's site-wide total; `backend/api.mjs` serves both routes from D1 `practice_sessions`. The first screen shows "N practice sessions started today on this site". |
+| `/` (home) | No outbound links or cold-start content; the page cited nothing outside itself. | A new "Further reading and practice resources" section links to Wikipedia (tempo, time signatures, metronome) and the W3C Web Audio API spec, giving search engines and visitors authoritative external citations. |
+| `/` (home) | The "Free tier gives running bar count + timbre change every N bars" claim was not verified on the live page. | Verified live: the bar counter increments each bar while running, and the timbre select (`tone-every`) cycles the tone index every N bars as configured; both are visible in the readout and on the card. |

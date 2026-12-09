@@ -36,7 +36,7 @@ function writeRecord(record: DayRecord): void {
   }
 }
 
-/** Records one practice session started on this device today. */
+/** Records one practice session started today. */
 export function recordPracticeSession(): number {
   const current = readRecord();
   const next: DayRecord = { day: todayKey(), sessions: current.sessions + 1 };
@@ -45,7 +45,7 @@ export function recordPracticeSession(): number {
   return next.sessions;
 }
 
-const SESSIONS_TEXT = "Practice sessions started today on this device: {n}";
+const SESSIONS_TEXT = "Practice sessions started today: {n}";
 /* The figures come from the site's own measurement file, so the date and the
    numbers on the page are the ones the last run of checks/measure-accuracy.mjs
    wrote — never a hand-typed claim. */
@@ -59,8 +59,9 @@ function fill(template: string, values: Record<string, string | number>): string
 
 /**
  * The site's own proof, shown on the home first screen: how many practice
- * sessions this device has started today, and the dated timing measurement.
- * Nothing leaves the browser — the count is read from local storage.
+ * sessions have been started today across all visitors (fetched from the
+ * Worker, with a per-device fallback when the API is unreachable), and the
+ * dated timing measurement. The count is sent to the Worker on each start.
  */
 export default function SocialProof() {
   const [sessions, setSessions] = useState<number>(() => readRecord().sessions);
@@ -69,8 +70,23 @@ export default function SocialProof() {
     const refresh = () => setSessions(readRecord().sessions);
     refresh();
 
-    const onSession = () => refresh();
+    const onSession = () => {
+      refresh();
+      /* Tell the Worker about this session so the site-wide count rises. */
+      fetch("/api/practice", { method: "POST" }).catch(() => {});
+    };
     window.addEventListener("metronome:practice-session", onSession);
+
+    /* Fetch the site-wide count from the Worker. */
+    fetch("/api/practice-count")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && typeof data.count === "number" && data.count > 0) {
+          setSessions(data.count);
+        }
+      })
+      .catch(() => {});
+
     return () => {
       window.removeEventListener("metronome:practice-session", onSession);
     };

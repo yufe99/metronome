@@ -153,6 +153,12 @@ export async function handleApi(request, env) {
       return jsonResponse({ ok: true });
     }
 
+    if (path === "/api/practice-count" && method === "GET") {
+      if (!db) return jsonResponse({ count: 0 });
+      const row = await db.prepare("SELECT COUNT(*) AS n FROM practice_sessions WHERE date(created_at) = date('now')").first();
+      return jsonResponse({ count: Number(row?.n ?? 0) });
+    }
+
     if (path === "/api/practice" && method === "GET") {
       if (!db) return jsonResponse({ error: "api_not_configured" }, 503);
       const rows = await db.prepare("SELECT id, bpm, beats_per_bar, subdivision, seconds, note, created_at FROM practice_sessions ORDER BY created_at DESC LIMIT 200").all();
