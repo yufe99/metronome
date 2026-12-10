@@ -674,12 +674,13 @@ img {
 }
 
 .stepper__btn {
-  width: 48px;
+  min-width: 48px;
+  width: auto;
   height: 48px;
   flex: none;
   font-size: 22px;
   line-height: 1;
-  padding: 0;
+  padding: 0 12px;
 }
 
 .sliderblock {
@@ -753,6 +754,7 @@ img {
   border-color: var(--accent);
   color: var(--accent);
   background: var(--surface);
+  padding: 0 10px;
 }
 
 .lamp--soft {
@@ -813,6 +815,9 @@ img {
   min-height: 48px;
   padding: 0 20px;
   font-weight: 600;
+  background: var(--surface);
+  border: 1px solid var(--field-edge);
+  border-radius: var(--radius-control);
 }
 
 .tapstats {
@@ -2894,7 +2899,7 @@ details.more:not([open]) > .more__body { display: none; }
   .zone--meter > [data-tool-output] { order: 2; margin: 4px 0 0; font-size: 13px; }
   .zone--meter > .field-row--meter { order: 3; margin-top: 6px; }
   .zone--meter > .lamps { order: 4; margin-top: 6px; }
-  .zone--meter > .btn--small { order: 8; border: 1px solid currentColor; background: transparent; min-height: 44px; }
+  .zone--meter > .btn--small { order: 8; border: 1px solid var(--field-edge); background: var(--surface); min-height: 44px; }
 }
 
 /* ---------- phone: tempo, tap, meter and lamps share the first screen ----- */

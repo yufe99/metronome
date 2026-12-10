@@ -142,7 +142,7 @@
     },
     {
       "question": "Does the site store what I practise?",
-      "answer": "No. The tempo, meter and subdivisions you set live in the open page, and nothing is uploaded. A share link carries your settings only because you copied it yourself."
+      "answer": "No. Your tempo, meter and subdivisions live only in the browser tab you opened. Close the tab and they are gone — there is no account to return to and no server copy."
     }
   ]
 }
