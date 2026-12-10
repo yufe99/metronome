@@ -102,6 +102,25 @@
       "id": "what-this-site-is-not",
       "title": "What this site is not",
       "body": "It is not a music store, it does not sell lessons, and it does not ask you to download an app. It is also not affiliated with any other metronome app, so it makes no claim about anyone else's timing. If you want a guide to get more out of it, start with [how to practise with a metronome](/practice-with-a-metronome/)."
+    },
+    {
+      "id": "further-reading",
+      "title": "Where the click comes from",
+      "body": "The tool is built on open standards and on the public record of the device it replaces. These are the sources behind the words on this page.",
+      "items": [
+        {
+          "title": "The Web Audio API",
+          "body": "The [W3C Web Audio API specification](https://www.w3.org/TR/webaudio/) is the standard the click is scheduled against, with sample-accurate timing in the browser."
+        },
+        {
+          "title": "The metronome",
+          "body": "The [Wikipedia entry on the metronome](https://en.wikipedia.org/wiki/Metronome) follows the device from Maelzel's workshop to the practice room."
+        },
+        {
+          "title": "Tempo markings",
+          "body": "The [Wikipedia entry on tempo](https://en.wikipedia.org/wiki/Tempo) sets out what words like Allegro and Presto have meant to composers, and what they leave open."
+        }
+      ]
     }
   ],
   "faq": [

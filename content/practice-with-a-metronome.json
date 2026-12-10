@@ -173,6 +173,29 @@
           "body": "The click runs until you stop it, and the bar counter shows which bar you are on."
         }
       ]
+    },
+    {
+      "id": "further-reading",
+      "title": "Further reading and practice resources",
+      "body": "These pages go deeper than a click can. They are not ours, but they are where the next step of practice lives.",
+      "items": [
+        {
+          "title": "Tempo markings",
+          "body": "The [Wikipedia entry on tempo](https://en.wikipedia.org/wiki/Tempo) explains how composers use words like Allegro and Presto, and why the same word can mean different speeds in different works."
+        },
+        {
+          "title": "Time signatures",
+          "body": "The [Wikipedia entry on time signatures](https://en.wikipedia.org/wiki/Time_signature) shows how the two numbers in 4/4 or 7/8 tell you how many beats fit in a bar and which note gets the beat."
+        },
+        {
+          "title": "The metronome",
+          "body": "The [Wikipedia entry on the metronome](https://en.wikipedia.org/wiki/Metronome) covers the history of the device and how musicians use it to build a steady pulse."
+        },
+        {
+          "title": "Tuplets and subdivisions",
+          "body": "The [Wikipedia entry on tuplets](https://en.wikipedia.org/wiki/Tuplet) explains how a triplet or a quintuplet fits notes into a beat that a plain division does not cover."
+        }
+      ]
     }
   ],
   "faq": [
