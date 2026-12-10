@@ -29,6 +29,9 @@ function resolveDb(env) {
   return env.DB ?? env.DATABASE ?? env.DB_MAIN ?? env.D1 ?? null;
 }
 
+// One visitor's recent event stamps, for the events route's rate limit.
+const eventHits = new Map();
+
 // The plan list is read from the same JSON the pricing page reads, so the
 // prices a buyer sees and the entitlements /api/pay/plan reports are one
 // source. The shape of each entry is read defensively because the file holds
@@ -246,6 +249,48 @@ export async function handleApi(request, env) {
           "Content-Length": String(wav.byteLength),
         },
       });
+    }
+
+    if (path === "/api/_site/events" && method === "POST") {
+      // The site's event record (prd.md section 5): one row per event the
+      // site's one helper sends at the moment it happens. The plan's own
+      // purchase/refund/checkout events are recorded by the payment webhook,
+      // never by this route.
+      const body = (await readJson(request)) ?? {};
+      if (!db) return jsonResponse({ error: "api_not_configured" }, 503);
+      const name = String(body.name ?? "");
+      if (!/^[a-z][a-z0-9_]{1,39}$/.test(name)) return jsonResponse({ error: "invalid_name" }, 400);
+      if (name === "purchase" || name === "refund" || name === "checkout_started" || name === "checkout_completed") {
+        return jsonResponse({ error: "reserved_name" }, 400);
+      }
+      const props = body.props;
+      if (props === null || typeof props !== "object" || Array.isArray(props)) {
+        return jsonResponse({ error: "invalid_props" }, 400);
+      }
+      const propsText = JSON.stringify(props);
+      if (propsText.length > 2000) return jsonResponse({ error: "props_too_long" }, 400);
+      const visitor = request.headers.get("x-shipsite-qa-visit") || request.headers.get("cf-connecting-ip") || "anon";
+      const now = Date.now();
+      const hits = (eventHits.get(visitor) ?? []).filter((stamp) => now - stamp < 60_000);
+      if (hits.length >= 120) return jsonResponse({ error: "rate_limited" }, 429);
+      hits.push(now);
+      eventHits.set(visitor, hits);
+      const bytes = new Uint8Array(8);
+      crypto.getRandomValues(bytes);
+      const id = "evt_" + Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+      const occurredAt = new Date().toISOString();
+      await db.prepare("DELETE FROM shipsite_events WHERE occurred_at < ?").bind(
+        new Date(now - 90 * 24 * 60 * 60 * 1000).toISOString(),
+      ).run();
+      await db.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)").bind(
+        id,
+        name,
+        String(body.path ?? new URL(request.url).pathname),
+        propsText,
+        occurredAt,
+        String(body.sid ?? ""),
+      ).run();
+      return jsonResponse({ ok: true }, 201);
     }
 
     return jsonResponse({ error: "not_found" }, 404);

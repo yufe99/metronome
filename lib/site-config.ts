@@ -199,6 +199,16 @@ export type SiteConfig = {
   footerNote?: string | null;
   /** The site's own domain mailbox (hello@domain), set at build once it is live; null before launch. */
   contactEmail?: string | null;
+  /** The owner's analytics tags, read by the layout component on the
+   *  production build only. Shipsite keeps these current from the owner's
+   *  settings, so a later id change needs no code change. */
+  analyticsTags?: {
+    ga4?: string;
+    clarity?: string;
+    gtm?: string;
+    cloudflare?: string;
+    plausible?: { src?: string; domain?: string } | null;
+  };
 };
 
 export const siteConfig = rawSiteConfig as unknown as SiteConfig;

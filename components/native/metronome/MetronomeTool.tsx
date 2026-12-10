@@ -3,6 +3,21 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { UiStrings } from "../../../lib/ui-strings";
 import { recordPracticeSession } from "../SocialProof";
+import { track } from "../../../lib/shipsite-events";
+
+/** 直接进入/从内容页进入: an internal referrer means the visitor arrived from
+ *  one of the site's own pages; an empty or foreign one means direct entry. */
+function visitEntry(): "direct" | "content" {
+  const referrer = typeof document !== "undefined" ? document.referrer : "";
+  if (!referrer) return "direct";
+  try {
+    return new URL(referrer, window.location.href).origin === window.location.origin
+      ? "content"
+      : "direct";
+  } catch {
+    return "direct";
+  }
+}
 
 type BeatState = "accent" | "normal" | "soft" | "silent";
 type Subdivision = "none" | "eighth" | "triplet" | "sixteenth" | "swing";
@@ -198,6 +213,12 @@ export default function MetronomeTool({
   const clickTimesRef = useRef<number[]>([]);
   const [capPhases, setCapPhases] = useState<Record<string, CapabilityPhase>>({});
   const capTimersRef = useRef<Record<string, number>>({});
+  /* The measurement section's events, wired at the moment each one happens
+     (never on page load): the first bar, the first audible click, and the
+     session's running seconds. */
+  const barOneDoneRef = useRef(false);
+  const firstClickDoneRef = useRef(false);
+  const runningSinceRef = useRef<number | null>(null);
 
   const markCapability = useCallback((name: string) => {
     setCapPhases((previous) => ({ ...previous, [name]: "working" }));
@@ -421,6 +442,13 @@ export default function MetronomeTool({
       }
     });
 
+    /* first_click: the first audible click of the session, latency_ms is
+       the ms from the press to the sound (the shift the schedule applies). */
+    if (level > 0 && !firstClickDoneRef.current) {
+      firstClickDoneRef.current = true;
+      track("first_click", { latency_ms: Math.round(shiftMs) });
+    }
+
     const delay = Math.max(0, (time - shiftMs / 1000 - ctx.currentTime) * 1000);
     const shown = { ...positionRef.current };
     window.setTimeout(() => {
@@ -429,10 +457,33 @@ export default function MetronomeTool({
 
     const nextBeat = shown.beat + 1;
     if (nextBeat > current.beatsPerBar) {
+      /* task_complete: the first bar has been played through once, the click
+         is running steadily and the beat lamp shows the position. */
+      if (shown.bar === 1 && !barOneDoneRef.current) {
+        barOneDoneRef.current = true;
+        track("task_complete", {
+          bpm: current.bpm,
+          meter: formatSignature(current.beatsPerBar, current.denominator),
+          bar: 1,
+        });
+      }
       positionRef.current = { bar: shown.bar + 1, beat: 1 };
     } else {
       positionRef.current = { bar: shown.bar, beat: nextBeat };
     }
+  }, []);
+
+  /* practice_session_end: the session's running seconds, recorded the moment
+     the visitor stops, leaves the page or switches to background. */
+  const endSession = useCallback(() => {
+    const since = runningSinceRef.current;
+    runningSinceRef.current = null;
+    if (since === null) return;
+    track("practice_session_end", {
+      practice_seconds: Math.max(0, Math.round((performance.now() - since) / 1000)),
+      bpm: setupRef.current.bpm,
+      meter: formatSignature(setupRef.current.beatsPerBar, setupRef.current.denominator),
+    });
   }, []);
 
   const stop = useCallback(() => {
@@ -440,8 +491,24 @@ export default function MetronomeTool({
       window.clearInterval(timerRef.current);
       timerRef.current = null;
     }
+    endSession();
     setRunning(false);
-  }, []);
+  }, [endSession]);
+
+  useEffect(() => {
+    const onHidden = () => {
+      if (document.visibilityState === "hidden" && timerRef.current !== null) {
+        endSession();
+        stop();
+      }
+    };
+    document.addEventListener("visibilitychange", onHidden);
+    window.addEventListener("pagehide", onHidden);
+    return () => {
+      document.removeEventListener("visibilitychange", onHidden);
+      window.removeEventListener("pagehide", onHidden);
+    };
+  }, [endSession, stop]);
 
   const start = useCallback(async () => {
     /* An empty or unreadable tempo field says so instead of starting on the
@@ -470,6 +537,17 @@ export default function MetronomeTool({
     }
     positionRef.current = { bar: 1, beat: 1 };
     setPosition({ bar: 1, beat: 1 });
+    barOneDoneRef.current = false;
+    firstClickDoneRef.current = false;
+    runningSinceRef.current = performance.now();
+    /* task_start: the press, recorded before the first click sound, with the
+       settings it starts on and how the visitor arrived. */
+    track("task_start", {
+      bpm: setupRef.current.bpm,
+      meter: formatSignature(setupRef.current.beatsPerBar, setupRef.current.denominator),
+      subdivision: setupRef.current.subdivision,
+      entry: visitEntry(),
+    });
     nextBeatTimeRef.current = ctx.currentTime + 0.1;
     if (timerRef.current !== null) window.clearInterval(timerRef.current);
     timerRef.current = window.setInterval(() => {
@@ -572,6 +650,13 @@ export default function MetronomeTool({
   const copyShare = useCallback(() => {
     const link = `${window.location.origin}${window.location.pathname}?${shareQuery}`;
     setCopied(true);
+    /* export: the visitor copies the practice share link — the site's
+       "take the result away" action. */
+    track("export", {
+      bpm: setupRef.current.bpm,
+      meter: formatSignature(setupRef.current.beatsPerBar, setupRef.current.denominator),
+      subdivision: setupRef.current.subdivision,
+    });
     if (typeof navigator !== "undefined" && navigator.clipboard) {
       void navigator.clipboard.writeText(link).catch(() => undefined);
     }
