@@ -144,10 +144,15 @@ export async function handleApi(request, env) {
       const message = String(body.message ?? "").trim();
       if (!email || !message) return jsonResponse({ error: "missing_fields" }, 400);
       if (!db) return jsonResponse({ error: "api_not_configured" }, 503);
-      await db.prepare("INSERT INTO contact_messages (id, email, message, created_at) VALUES (?, ?, ?, ?)").bind(
-        crypto.randomUUID(),
-        email,
-        message,
+      const bytes = new Uint8Array(8);
+      crypto.getRandomValues(bytes);
+      const msgId = "msg_" + Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
+      const pagePath = new URL(request.url).pathname;
+      const payload = JSON.stringify({ email, message });
+      await db.prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)").bind(
+        msgId,
+        pagePath,
+        payload,
         new Date().toISOString(),
       ).run();
       return jsonResponse({ ok: true });
