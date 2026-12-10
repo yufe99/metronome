@@ -41,7 +41,7 @@
         },
         {
           "title": "Server logs",
-          "body": "The site is served through a hosting platform that keeps short-lived request logs so that errors can be investigated. These logs are not used to build a profile of you."
+          "body": "The site is served through a hosting platform that keeps short-lived request logs so that errors can be investigated. These logs are not used to build a profile of you. How long a host keeps logs is a question most [privacy policies](https://en.wikipedia.org/wiki/Privacy_policy) answer in one paragraph."
         },
         {
           "title": "No analytics on the metronome",
