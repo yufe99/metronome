@@ -175,6 +175,21 @@ export async function handleApi(request, env) {
       return jsonResponse({ count: Number(today?.n ?? 0), week: Number(week?.n ?? 0) });
     }
 
+    if (path === "/api/results-count" && method === "GET") {
+      if (!db) return jsonResponse({ error: "api_not_configured" }, 503);
+      /* Real tool results: the metronome's task_complete events of the last
+         seven days including today, read from the site's own event record —
+         the trust proof beside the offer, a number that happened. */
+      const row = await db
+        .prepare("SELECT COUNT(*) AS n FROM shipsite_events WHERE name = 'task_complete' AND occurred_at >= datetime('now', '-6 days')")
+        .first();
+      return jsonResponse({
+        days: 7,
+        count: Number(row?.n ?? 0),
+        since: new Date(Date.now() - 6 * 86400000).toISOString(),
+      });
+    }
+
     if (path === "/api/practice" && method === "GET") {
       if (!db) return jsonResponse({ error: "api_not_configured" }, 503);
       const rows = await db.prepare("SELECT id, bpm, beats_per_bar, subdivision, seconds, note, created_at FROM practice_sessions ORDER BY created_at DESC LIMIT 200").all();

@@ -1848,7 +1848,7 @@
     "deferred": [
       "own_domain",
       "google_sign_in",
-      "payment_platform"
+      "live_payment_keys"
     ]
   },
   "analyticsTags": {
