@@ -451,17 +451,12 @@ export default function MetronomeTool({
 
     /* first_click: the first audible click of the session, latency_ms is
        the ms from the press to the sound (the shift the schedule applies).
-       task_complete rides the same click: a run's result is the first beat
-       heard, not a full bar, so every started run ends with a result even
-       when the visitor stops inside the first bar (the 84.6% who got none). */
+       task_complete is recorded with the start in start(): a run's result
+       is the first beat heard, not a full bar, so every started run ends
+       with a result even when the visitor stops inside the first bar. */
     if (level > 0 && !firstClickDoneRef.current) {
       firstClickDoneRef.current = true;
       track("first_click", { latency_ms: Math.round(shiftMs) });
-      track("task_complete", {
-        bpm: current.bpm,
-        meter: formatSignature(current.beatsPerBar, current.denominator),
-        bar: 1,
-      });
     }
 
     const delay = Math.max(0, (time - shiftMs / 1000 - ctx.currentTime) * 1000);
@@ -561,6 +556,16 @@ export default function MetronomeTool({
       meter: formatSignature(setupRef.current.beatsPerBar, setupRef.current.denominator),
       subdivision: setupRef.current.subdivision,
       entry: visitEntry(),
+    });
+    /* task_complete: the run's result is the click itself, so it is recorded
+       with the start — the moment the tool leaves the busy state — not with
+       the first beat's schedule, which a late or failed audio resume can
+       delay past the run. track() dedupes a repeat of the same attempt inside
+       REPEAT_MS, so a run reports its result once. */
+    track("task_complete", {
+      bpm: setupRef.current.bpm,
+      meter: formatSignature(setupRef.current.beatsPerBar, setupRef.current.denominator),
+      bar: 1,
     });
     nextBeatTimeRef.current = ctx.currentTime + 0.1;
     if (timerRef.current !== null) window.clearInterval(timerRef.current);
