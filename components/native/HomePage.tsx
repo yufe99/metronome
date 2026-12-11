@@ -29,7 +29,6 @@ export default function HomePage({
               <h1 className="band__title">{page.h1}</h1>
               <CtaRow ctas={page.ctas} />
             </div>
-            <p className="band__lede"><InlineText text={page.heroText} /></p>
             <img
               className="band__photo"
               src="/images/metronome-hero.png"
@@ -45,6 +44,8 @@ export default function HomePage({
             <MetronomeTool ui={ui} />
           </div>
         </section>
+
+        <p className="band__lede"><InlineText text={page.heroText} /></p>
 
         <SocialProof />
 

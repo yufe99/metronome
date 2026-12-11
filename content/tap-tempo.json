@@ -2,10 +2,10 @@
   "title": "Tap Tempo Calculator — Find the BPM by Tapping — Metronome",
   "description": "Tap four or five times and the median of your last intervals gives the BPM, with the tap count and spread shown. Opens the metronome set to that tempo, free.",
   "h1": "Tap Tempo Calculator: find the BPM by tapping",
-  "heroText": "Tap four or five times in time with the music and the page gives you the BPM, the length of one beat in milliseconds, and how even your taps were. Then open the metronome set to that number.",
+  "heroText": "Tap four or five times in time with the music and the metronome gives you the BPM, the length of one beat in milliseconds, and how even your taps were. Then open the metronome set to that number.",
   "ctas": [
     {
-      "label": "Open the metronome at this tempo",
+      "label": "Open the metronome",
       "href": "/",
       "primary": true
     },
@@ -144,7 +144,7 @@
     }
   ],
   "closing": {
-    "line": "The tap pad is still on the page, ready for your next reading.",
+    "line": "The tap pad is on the metronome, ready for your next reading.",
     "action": "Start the click"
   },
   "schema": {

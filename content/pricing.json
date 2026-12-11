@@ -109,7 +109,7 @@
     {
       "id": "refunds-and-cancellations",
       "title": "Refunds and cancellations",
-      "body": "Each paid plan is cancelled from the billing portal that took the payment, in one step, and it stays active until the period you have already paid for ends. The refund policy page sets out exactly what is refunded and how quickly."
+      "body": "Each paid plan is cancelled from the billing portal that took the payment, in one step. The refund policy page sets out exactly what is refunded and how quickly."
     },
     {
       "id": "checkout",
