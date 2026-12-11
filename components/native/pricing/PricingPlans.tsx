@@ -151,7 +151,7 @@ export default function PricingPlans({ tiers, labels, forLines, savePct, deadlin
           </a>
         </article>
 
-        <article className="plan">
+        <article className="plan" data-shipsite-paywall>
           <p className="plan__badge">Top tier</p>
           <h3 className="plan__name">{studio.name}</h3>
           {forLines.studio ? <p className="plan__for">{forLines.studio}</p> : null}
