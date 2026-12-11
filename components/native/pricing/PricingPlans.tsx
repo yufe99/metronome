@@ -193,6 +193,8 @@ export default function PricingPlans({ tiers, labels, forLines, savePct, deadlin
         </article>
       </div>
 
+      <p className="plan__refund">{labels.refund}</p>
+
       <ResultsLine text={labels.resultsLine} />
     </>
   );

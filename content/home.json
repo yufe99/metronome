@@ -50,33 +50,7 @@
     {
       "id": "how-to-practice",
       "title": "How to practise with it",
-      "body": "Six steps that turn a speed into a habit. Practising with a click is a loop: set the number, listen, play, and only then make it harder. Each step below takes about a minute. [The full guide to practising with a metronome](/practice-with-a-metronome/) takes it further.",
-      "steps": [
-        {
-          "title": "Read the tempo marking",
-          "body": "The top of the score gives a word and usually a number. Set that number. The click then plays the written tempo, not your feeling of it."
-        },
-        {
-          "title": "Set the meter the piece is written in",
-          "body": "A passage can feel wrong because its meter is wrong, not its speed. Give each beat the accent shown in the score."
-        },
-        {
-          "title": "Add a subdivision when the notes hide the beat",
-          "body": "If your notes fall between clicks, add eighth notes or sixteenth notes. If the score gives no number at all, [find the tempo by tapping](/tap-tempo/)."
-        },
-        {
-          "title": "Play the hard bar twice",
-          "body": "Play the hard bar once with the click, then with the metronome silent while you keep the count yourself. That pass shows whether your pulse feels secure."
-        },
-        {
-          "title": "Raise the speed in small steps",
-          "body": "When the passage feels clean, raise the speed a little and play it again. Ten beats per minute at a time is what builds reliable muscle memory."
-        },
-        {
-          "title": "Use the training tools when the basics are easy",
-          "body": "Practice and Studio are being designed to add a tempo ramp, muted bars, a polyrhythm layer and a practice timer; [see what each plan adds](/pricing/)."
-        }
-      ]
+      "body": "Practising with a click is a loop: set the number, listen, play, and only then make it harder. [The full guide to practising with a metronome](/practice-with-a-metronome/) takes it from the first click to a hard passage, one step at a time."
     },
     {
       "id": "tempo-markings",
@@ -204,7 +178,7 @@
     {
       "id": "accuracy-and-limits",
       "title": "Accuracy and limits",
-      "body": "The tool is free, runs in your browser, and needs no account or install. Its timing is measured on the live build rather than promised: the table below records the delay measured on the checking device and the spread of the beat gaps. No single millisecond figure is claimed for every device, because output delay differs between them. [How the click is scheduled](/methodology/) covers the other side of the question.",
+      "body": "Its timing is measured on the live build rather than promised: the table below records the delay measured on the checking device and the spread of the beat gaps. No single millisecond figure is claimed for every device, because output delay differs between them. [How the click is scheduled](/methodology/) covers the other side of the question.",
       "items": [
         {
           "title": "Calibration measures your device",
