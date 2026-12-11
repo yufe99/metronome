@@ -9,6 +9,7 @@
 // and the plan entitlements a checkout grants.
 
 import plans from "../lib/metronome/plans.json";
+import { SCHEMA_STATEMENTS } from "./schema.mjs";
 
 function jsonResponse(body, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -26,7 +27,44 @@ function htmlResponse(title, message, status = 200) {
 }
 
 function resolveDb(env) {
-  return env.DB ?? env.DATABASE ?? env.DB_MAIN ?? env.D1 ?? null;
+  const database = env.DB ?? env.DATABASE ?? env.DB_MAIN ?? env.D1 ?? null;
+  return database ? withSchema(database) : null;
+}
+
+// A database that has not had the site's migrations applied yet answers a
+// statement with "no such table". The Worker then applies its schema once
+// and retries that statement, so a new binding or a local run serves the
+// route with the real data instead of a 500. A migrated database never
+// reaches the retry.
+function withSchema(database) {
+  let schemaRun = null;
+  const retry = async (call) => {
+    try {
+      return await call();
+    } catch (error) {
+      if (!/no such table/i.test(String(error?.message ?? error))) throw error;
+      schemaRun ??= applySchema(database).catch((failure) => {
+        schemaRun = null;
+        throw failure;
+      });
+      await schemaRun;
+      return await call();
+    }
+  };
+  const wrap = (statement) => ({
+    bind: (...values) => wrap(statement.bind(...values)),
+    all: () => retry(() => statement.all()),
+    first: (column) => retry(() => statement.first(column)),
+    raw: () => retry(() => statement.raw()),
+    run: () => retry(() => statement.run()),
+  });
+  return { prepare: (sql) => wrap(database.prepare(sql)) };
+}
+
+async function applySchema(database) {
+  for (const statement of SCHEMA_STATEMENTS) {
+    await database.prepare(statement).run();
+  }
 }
 
 // One visitor's recent event stamps, for the events route's rate limit.
