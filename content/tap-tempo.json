@@ -2,7 +2,7 @@
   "title": "Tap Tempo Calculator — Find the BPM by Tapping — Metronome",
   "description": "Tap four or five times and the median of your last intervals gives the BPM, with the tap count and spread shown. Opens the metronome set to that tempo, free.",
   "h1": "Tap Tempo Calculator: find the BPM by tapping",
-  "heroText": "This tap tempo tool reads the speed of your taps: tap four or five times in time with the music and the page gives you the BPM, the length of one beat in milliseconds, and how even your taps were. Then open the metronome already set to that number.",
+  "heroText": "Tap four or five times in time with the music and the page gives you the BPM, the length of one beat in milliseconds, and how even your taps were. Then open the metronome set to that number.",
   "ctas": [
     {
       "label": "Open the metronome at this tempo",
@@ -39,7 +39,7 @@
         },
         {
           "title": "Keyboard tapping",
-          "body": "Press T to tap while your hands stay on the instrument. The page lists every shortcut it uses: Space to start and stop, the arrow keys to change the tempo, T to tap and M to mute."
+          "body": "Press T to tap while your hands stay on the instrument. Every shortcut the page uses is listed inside the tool."
         },
         {
           "title": "A link for another device",
@@ -143,6 +143,10 @@
       "answer": "Yes. The tap pad is a large target and the T key is a shortcut when you are on a keyboard. Tapping the pad is the more accurate method, because the time between your finger and the sound is the same each time."
     }
   ],
+  "closing": {
+    "line": "The tap pad is still on the page, ready for your next reading.",
+    "action": "Start the click"
+  },
   "schema": {
     "@context": "https://schema.org",
     "@graph": [

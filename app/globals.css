@@ -963,6 +963,21 @@ img {
   font-size: 18px;
   color: var(--ink-soft);
   line-height: 1.55;
+  text-wrap: balance;
+  max-width: 880px;
+}
+
+.closing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.closing__line {
+  margin: 0;
+  max-width: 62ch;
 }
 
 .prose {
@@ -1938,6 +1953,7 @@ input[type="range"].slider {
 /* ---------- compact tool card ---------- */
 .instrument__grid { gap: 16px 20px; }
 .zone { gap: 10px; }
+.zone--tempo { text-align: left; }
 .zone__title { font-size: 13px; }
 .readout { flex-direction: row; align-items: baseline; gap: 14px; flex-wrap: wrap; }
 .lamp__num { font-size: 46px; line-height: 1; }
@@ -2338,7 +2354,7 @@ details.more:not([open]) > .more__body { display: none; }
   .transport-slot { margin-top: 12px; }
   .transport { flex-direction: column; align-items: stretch; gap: 8px; }
   .transport .btn--wide { width: 100%; min-height: 46px; }
-  .transport__state { font-size: 13px; text-align: center; }
+  .transport__state { font-size: 13px; }
   .tapstrip {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);

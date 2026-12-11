@@ -45,6 +45,7 @@ export interface LocalContent {
   ctas?: LocalCta[];
   sections?: LocalSection[];
   faq?: { question: string; answer: string }[];
+  closing?: { line: string; action: string };
   lastCheckedAt?: string;
 }
 
