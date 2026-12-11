@@ -28,7 +28,6 @@ export default function HomePage({
             <div>
               <h1 className="band__title">{page.h1}</h1>
               <CtaRow ctas={page.ctas} />
-              <SocialProof />
             </div>
             <p className="band__lede"><InlineText text={page.heroText} /></p>
             <img
@@ -47,11 +46,22 @@ export default function HomePage({
           </div>
         </section>
 
+        <SocialProof />
+
         {(page.sections ?? []).map((section) => (
           <SectionView key={section.id ?? section.title} section={section} />
         ))}
 
         <FaqView faq={page.faq} />
+
+        {page.closing ? (
+          <section className="closing">
+            <div className="container">
+              <p className="closing__line"><InlineText text={page.closing.line} /></p>
+              <a className="btn btn--primary" href="#metronome-instrument">{page.closing.action}</a>
+            </div>
+          </section>
+        ) : null}
       </main>
       <SiteFooter config={config} />
     </>

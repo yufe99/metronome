@@ -73,6 +73,15 @@ export default function TapTempoPage({
         </section>
 
         <FaqView faq={page.faq} />
+
+        {page.closing ? (
+          <section className="closing">
+            <div className="container">
+              <p className="closing__line"><InlineText text={page.closing.line} /></p>
+              <a className="btn btn--primary" href="#metronome-instrument">{page.closing.action}</a>
+            </div>
+          </section>
+        ) : null}
         </article>
       </main>
       <SiteFooter config={config} />

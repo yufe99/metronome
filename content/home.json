@@ -2,7 +2,7 @@
   "title": "Metronome — Free Online Metronome, Tap Tempo, Subdivisions",
   "description": "A free online metronome that runs in your browser. Set any tempo, tap it in, choose the meter, add subdivisions and calibrate audio latency. No sign-up, no ads.",
   "h1": "A free online metronome for practice, in the browser",
-  "heroText": "Press Start to hear this free online metronome click at your chosen tempo. It runs from 10 to 1000 beats per minute in any meter. Everything stays in your browser, with no install, account or ads.",
+  "heroText": "Press Start to hear this free online metronome at your chosen tempo — 10 to 1000 BPM, in your browser.",
   "ctas": [
     {
       "label": "Start the metronome",
@@ -23,7 +23,7 @@
       "items": [
         {
           "title": "Tempo",
-          "body": "Set beats per minute from 10 to 1000 with the slider, the number field, the plus and minus buttons, or by typing a number. The readout names the tempo marking and gives the length of one beat in milliseconds and its frequency in hertz. The buttons move by 1 or 5, and the keyboard does the same."
+          "body": "Set beats per minute from 10 to 1000 with the slider, the number field or the plus and minus buttons. The readout names the tempo marking and gives the length of one beat in milliseconds."
         },
         {
           "title": "Tap tempo",
@@ -39,18 +39,18 @@
         },
         {
           "title": "Sound and position",
-          "body": "Six click sounds are synthesised in the browser: wood block, cowbell, rim click, key click, marimba and a digital beep. You set the volume, mute the sound for a silent lamp-only practice, and change the click sound every few bars. The beat lamps show the current beat with the accent in its own colour."
+          "body": "Six click sounds are synthesised in the browser, with a volume control, a mute for silent lamp-only practice, and a switch to change the click sound every few bars. The beat lamps show the current beat with the accent in its own colour."
         },
         {
-          "title": "Calibration, count and sharing",
-          "body": "Calibration measures the audio delay of your device and shifts the click schedule by that amount. The bar and beat counter stays readable while the click runs, and a share link carries the tempo, meter, accents, subdivision and sound to another device."
+          "title": "Count and sharing",
+          "body": "The bar and beat counter stays readable while the click runs, and a share link carries the tempo, meter, accents, subdivision and sound to another device. Calibration is explained below, in Accuracy and limits."
         }
       ]
     },
     {
       "id": "how-to-practice",
       "title": "How to practise with it",
-      "body": "Six steps that turn a speed into a habit. Practising with a click is a loop: set the number, listen, play, and only then make it harder. Each step below takes about a minute, and the order matters — a faster tempo set on a shaky pulse teaches the wrong thing.",
+      "body": "Six steps that turn a speed into a habit. Practising with a click is a loop: set the number, listen, play, and only then make it harder. Each step below takes about a minute. [The full guide to practising with a metronome](/practice-with-a-metronome/) takes it further.",
       "steps": [
         {
           "title": "Read the tempo marking",
@@ -66,7 +66,7 @@
         },
         {
           "title": "Play the hard bar twice",
-          "body": "Play the hard bar once with the click. Then play it with the metronome silent and keep the count yourself. That pass shows whether your pulse feels secure."
+          "body": "Play the hard bar once with the click, then with the metronome silent while you keep the count yourself. That pass shows whether your pulse feels secure."
         },
         {
           "title": "Raise the speed in small steps",
@@ -74,7 +74,7 @@
         },
         {
           "title": "Use the training tools when the basics are easy",
-          "body": "Practice and Studio are being designed to add a tempo ramp, muted bars, a polyrhythm layer and a practice timer. They are not on sale yet; [see what each plan adds](/pricing/)."
+          "body": "Practice and Studio are being designed to add a tempo ramp, muted bars, a polyrhythm layer and a practice timer; [see what each plan adds](/pricing/)."
         }
       ]
     },
@@ -204,7 +204,7 @@
     {
       "id": "accuracy-and-limits",
       "title": "Accuracy and limits",
-      "body": "The tool is free, runs in your browser, and needs no account or install. Its timing is measured on the live build rather than promised: the table below records the delay measured on the checking device and the spread of the beat gaps, and the calibration shifts the click schedule by your own device's delay so the sound lands with the beat. No single millisecond figure is claimed for every device, because output delay differs between them.",
+      "body": "The tool is free, runs in your browser, and needs no account or install. Its timing is measured on the live build rather than promised: the table below records the delay measured on the checking device and the spread of the beat gaps. No single millisecond figure is claimed for every device, because output delay differs between them. [How the click is scheduled](/methodology/) covers the other side of the question.",
       "items": [
         {
           "title": "Calibration measures your device",
@@ -247,6 +247,10 @@
       "answer": "It is the note value that counts as one beat. In 4/4 that is a quarter note, so the click lands on every quarter note. In 6/8 the click lands on every eighth note, and the grouping field is what tells you where the 3+3 sits."
     }
   ],
+  "closing": {
+    "line": "The click is waiting at the top of the page, set to the tempo you chose.",
+    "action": "Start the click"
+  },
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
