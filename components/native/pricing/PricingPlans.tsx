@@ -176,10 +176,6 @@ export default function PricingPlans({ tiers, labels, forLines, savePct, deadlin
             ))}
           </ul>
 
-          <p className="plan__refund" data-plan-refund>
-            {labels.refund}
-          </p>
-
           <a
             className="btn"
             style={hidden("month")}
