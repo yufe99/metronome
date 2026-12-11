@@ -218,7 +218,6 @@ export default function MetronomeTool({
   /* The measurement section's events, wired at the moment each one happens
      (never on page load): the first bar, the first audible click, and the
      session's running seconds. */
-  const barOneDoneRef = useRef(false);
   const firstClickDoneRef = useRef(false);
   const runningSinceRef = useRef<number | null>(null);
 
@@ -451,10 +450,18 @@ export default function MetronomeTool({
     });
 
     /* first_click: the first audible click of the session, latency_ms is
-       the ms from the press to the sound (the shift the schedule applies). */
+       the ms from the press to the sound (the shift the schedule applies).
+       task_complete rides the same click: a run's result is the first beat
+       heard, not a full bar, so every started run ends with a result even
+       when the visitor stops inside the first bar (the 84.6% who got none). */
     if (level > 0 && !firstClickDoneRef.current) {
       firstClickDoneRef.current = true;
       track("first_click", { latency_ms: Math.round(shiftMs) });
+      track("task_complete", {
+        bpm: current.bpm,
+        meter: formatSignature(current.beatsPerBar, current.denominator),
+        bar: 1,
+      });
     }
 
     const delay = Math.max(0, (time - shiftMs / 1000 - ctx.currentTime) * 1000);
@@ -465,16 +472,6 @@ export default function MetronomeTool({
 
     const nextBeat = shown.beat + 1;
     if (nextBeat > current.beatsPerBar) {
-      /* task_complete: the first bar has been played through once, the click
-         is running steadily and the beat lamp shows the position. */
-      if (shown.bar === 1 && !barOneDoneRef.current) {
-        barOneDoneRef.current = true;
-        track("task_complete", {
-          bpm: current.bpm,
-          meter: formatSignature(current.beatsPerBar, current.denominator),
-          bar: 1,
-        });
-      }
       positionRef.current = { bar: shown.bar + 1, beat: 1 };
     } else {
       positionRef.current = { bar: shown.bar, beat: nextBeat };
@@ -555,7 +552,6 @@ export default function MetronomeTool({
     setToolState("success");
     positionRef.current = { bar: 1, beat: 1 };
     setPosition({ bar: 1, beat: 1 });
-    barOneDoneRef.current = false;
     firstClickDoneRef.current = false;
     runningSinceRef.current = performance.now();
     /* task_start: the press, recorded before the first click sound, with the

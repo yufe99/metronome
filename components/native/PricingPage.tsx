@@ -70,6 +70,9 @@ export default function PricingPage({
     refund:
       strings["pricing.refundLine"] ??
       "Cancel any time from the billing portal that took the payment; the plan stays active until the period you paid for ends. Refunds and cancellations are set out on the refund policy page.",
+    resultsLine:
+      strings["pricing.resultsLine"] ??
+      "Real results in the last 7 days: {n} metronome runs ended with a click.",
   };
 
   // Sales are paused: no plan can be bought, so the hero offers the free

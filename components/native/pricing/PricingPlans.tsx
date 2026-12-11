@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { PlanTier } from "../../../lib/metronome/plans";
 import OfferCountdown from "./OfferCountdown";
 
@@ -10,6 +10,7 @@ export interface PricingLabels {
   studio: string;
   note: string;
   refund: string;
+  resultsLine: string;
 }
 
 export interface PricingForLines {
@@ -199,6 +200,36 @@ export default function PricingPlans({ tiers, labels, forLines, savePct, deadlin
           </a>
         </article>
       </div>
+
+      <ResultsLine text={labels.resultsLine} />
     </>
+  );
+}
+
+/** The real results count beside the offer: read from the site's own event
+    record (the metronome's task_complete events of the last seven days), so
+    it is a number that happened, never a claim. Nothing is shown until the
+    count arrives, and nothing is invented when it does not. */
+function ResultsLine({ text }: { text: string }) {
+  const [count, setCount] = useState<number | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/results-count")
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data) => {
+        if (active && data && typeof data.count === "number") setCount(data.count);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  if (count === null) return null;
+  return (
+    <p className="plan__refund" data-shipsite-results-line>
+      {text.replace("{n}", String(count))}
+    </p>
   );
 }
