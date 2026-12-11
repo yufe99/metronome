@@ -1,0 +1,148 @@
+{
+  "contract": "shipsite.backend-manifest.v1",
+  "backendMode": "WORKER_REQUIRED",
+  "authEnabled": false,
+  "routes": [
+    {
+      "path": "/api/pay/plan",
+      "implementation": "handler",
+      "samples": [
+        {
+          "request": { "method": "GET", "params": {}, "query": {}, "body": {} },
+          "responseKeys": ["currency", "plans"]
+        }
+      ]
+    },
+    {
+      "path": "/api/pay/webhook",
+      "implementation": "handler",
+      "samples": [
+        {
+          "request": {
+            "method": "POST",
+            "params": {},
+            "query": {},
+            "body": { "id": "qa_webhook_1", "tier": "free", "amount_usd": 0, "event": "test_webhook" }
+          },
+          "responseKeys": ["ok"]
+        }
+      ]
+    },
+    {
+      "path": "/api/contact",
+      "implementation": "handler",
+      "samples": [
+        {
+          "request": {
+            "method": "POST",
+            "params": {},
+            "query": {},
+            "body": { "email": "qa@example.com", "message": "A test message from the backend contract." }
+          },
+          "responseKeys": ["ok"]
+        }
+      ]
+    },
+    {
+      "path": "/api/practice-count",
+      "implementation": "handler",
+      "samples": [
+        {
+          "request": { "method": "GET", "params": {}, "query": {}, "body": {} },
+          "responseKeys": ["count"]
+        }
+      ]
+    },
+    {
+      "path": "/api/results-count",
+      "implementation": "handler",
+      "samples": [
+        {
+          "request": { "method": "GET", "params": {}, "query": {}, "body": {} },
+          "responseKeys": ["days", "count", "since"]
+        }
+      ]
+    },
+    {
+      "path": "/api/practice",
+      "implementation": "handler",
+      "samples": [
+        {
+          "request": { "method": "GET", "params": {}, "query": {}, "body": {} },
+          "responseKeys": ["sessions"]
+        },
+        {
+          "request": {
+            "method": "POST",
+            "params": {},
+            "query": {},
+            "body": { "bpm": 96, "beatsPerBar": 4, "subdivision": "eighths", "seconds": 45, "note": "QA session" }
+          },
+          "responseKeys": ["id"]
+        }
+      ]
+    },
+    {
+      "path": "/api/practice/qa-session-1",
+      "implementation": "handler",
+      "samples": [
+        {
+          "request": {
+            "method": "PATCH",
+            "params": {},
+            "query": {},
+            "body": { "note": "QA edit", "bpm": 100 }
+          },
+          "responseKeys": ["ok"]
+        },
+        {
+          "request": { "method": "DELETE", "params": {}, "query": {}, "body": {} },
+          "responseKeys": ["ok"]
+        }
+      ]
+    },
+    {
+      "path": "/api/recordings",
+      "implementation": "handler",
+      "samples": [
+        {
+          "request": { "method": "GET", "params": {}, "query": {}, "body": {} },
+          "responseKeys": ["recordings"]
+        },
+        {
+          "request": {
+            "method": "POST",
+            "params": {},
+            "query": {},
+            "body": { "pcm": "AAAA", "sampleRate": 44100, "channels": 1, "name": "QA take" }
+          },
+          "responseKeys": ["id", "duration_seconds"]
+        }
+      ]
+    },
+    {
+      "path": "/api/recordings/qa-take-1/download",
+      "implementation": "handler",
+      "samples": [
+        {
+          "request": { "method": "GET", "params": {}, "query": {}, "body": {} }
+        }
+      ]
+    },
+    {
+      "path": "/api/_site/events",
+      "implementation": "handler",
+      "samples": [
+        {
+          "request": {
+            "method": "POST",
+            "params": {},
+            "query": {},
+            "body": { "name": "task_complete", "path": "/", "props": { "bpm": 120, "meter": "4/4" } }
+          },
+          "responseKeys": ["ok"]
+        }
+      ]
+    }
+  ]
+}
