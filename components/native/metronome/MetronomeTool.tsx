@@ -197,6 +197,8 @@ export default function MetronomeTool({
   const bpmInputRef = useRef<HTMLInputElement | null>(null);
   const [docked, setDocked] = useState(false);
   const [soundState, setSoundState] = useState<"on" | "off" | "blocked">("off");
+  const [toolState, setToolState] = useState<"idle" | "working" | "success" | "error">("idle");
+  const [audioError, setAudioError] = useState<string | null>(null);
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [fullScreen, setFullScreen] = useState(false);
   const [calibrationTaps, setCalibrationTaps] = useState(0);
@@ -380,6 +382,12 @@ export default function MetronomeTool({
       (window as unknown as { webkitAudioContext?: typeof AudioContext })
         .webkitAudioContext;
     if (!Ctor) return null;
+    /* A closed context can never run again: drop it so the next press makes a
+       fresh one, which is what lets a retry start the sound. */
+    if (ctxRef.current && ctxRef.current.state === "closed") {
+      ctxRef.current = null;
+      masterRef.current = null;
+    }
     if (!ctxRef.current) {
       try {
         ctxRef.current = new Ctor();
@@ -527,14 +535,24 @@ export default function MetronomeTool({
     /* The busy state goes on now and stays on long enough to read. The click
        itself is scheduled on the audio clock, so nothing is delayed. */
     setStarting(true);
+    setToolState("working");
     const startedAt = performance.now();
     recordPracticeSession();
     const ctx = await ensureContext();
-    if (!ctx) {
+    if (!ctx || ctxRef.current?.state !== "running") {
       setStarting(false);
-      setSoundState("blocked");
+      setSoundState(ctxRef.current?.state === "suspended" ? "blocked" : "off");
+      /* The run ended without a result: say why next to the control, and let
+         the visitor press Start again to retry. */
+      setToolState("error");
+      setAudioError(
+        ui["tool.audioBlocked"] ??
+          "The click audio could not start in this browser. Press Start again to retry.",
+      );
       return;
     }
+    setAudioError(null);
+    setToolState("success");
     positionRef.current = { bar: 1, beat: 1 };
     setPosition({ bar: 1, beat: 1 });
     barOneDoneRef.current = false;
@@ -824,11 +842,12 @@ export default function MetronomeTool({
 
   return (
     <div
-      className="instrument"
+      className="instrument ss-tool"
       id="metronome-instrument"
       ref={cardRef}
       data-tool-output
       data-instrument
+      data-state={toolState}
       data-bar={position.bar}
       data-beat={position.beat}
       data-tone-index={toneIndexNow}
@@ -982,6 +1001,14 @@ export default function MetronomeTool({
               <p className="transport__state" role="status" data-busy={starting || undefined}>
                 {stateText}
               </p>
+              {audioError ? (
+                <div className="transport__error" role="alert">
+                  <p className="notice">{audioError}</p>
+                  <button type="button" className="btn" onClick={() => void start()}>
+                    {ui["tool.retry"] ?? "Try again"}
+                  </button>
+                </div>
+              ) : null}
             </div>
           </div>
 

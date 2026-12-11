@@ -716,6 +716,10 @@ img {
   color: var(--ink-soft);
 }
 
+.transport__error {
+  margin-top: 14px;
+}
+
 .lamps {
   display: flex;
   flex-wrap: wrap;
@@ -1183,6 +1187,13 @@ tbody tr:last-child td {
 .plan__note {
   margin: 0;
   font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.plan__refund {
+  margin: 12px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
   color: var(--ink-soft);
 }
 

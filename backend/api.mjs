@@ -163,8 +163,16 @@ export async function handleApi(request, env) {
 
     if (path === "/api/practice-count" && method === "GET") {
       if (!db) return jsonResponse({ count: 0 });
-      const row = await db.prepare("SELECT COUNT(*) AS n FROM practice_sessions WHERE date(created_at) = date('now')").first();
-      return jsonResponse({ count: Number(row?.n ?? 0) });
+      const days = Math.min(Math.max(Number(url.searchParams.get("days")) || 1, 1), 30);
+      if (days <= 1) {
+        const row = await db.prepare("SELECT COUNT(*) AS n FROM practice_sessions WHERE date(created_at) = date('now')").first();
+        return jsonResponse({ count: Number(row?.n ?? 0) });
+      }
+      /* The last seven days including today, beside the single-day count the
+         social-proof block already shows. */
+      const week = await db.prepare("SELECT COUNT(*) AS n FROM practice_sessions WHERE created_at >= datetime('now', '-6 days')").first();
+      const today = await db.prepare("SELECT COUNT(*) AS n FROM practice_sessions WHERE date(created_at) = date('now')").first();
+      return jsonResponse({ count: Number(today?.n ?? 0), week: Number(week?.n ?? 0) });
     }
 
     if (path === "/api/practice" && method === "GET") {

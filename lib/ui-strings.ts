@@ -35,6 +35,8 @@ const EN: UiStrings = {
   "tool.soundOn": "Sound on",
   "tool.soundOff": "Sound off",
   "tool.soundBlocked": "The browser is holding the sound back. Press Start once, or switch on silent lights.",
+  "tool.audioBlocked": "The click audio could not start in this browser. Press Start again to retry.",
+  "tool.retry": "Try again",
   "tool.silentLights": "Silent lights",
   "tool.mute": "Mute the click",
   "tool.timbre": "Click sound",
@@ -107,6 +109,8 @@ const EN: UiStrings = {
   "pricing.ctaPractice": "Join the Practice waitlist",
   "pricing.ctaStudio": "Join the Studio waitlist",
   "pricing.notForSale": "Not on sale yet.",
+  "pricing.refundLine":
+    "Cancel any time from the billing portal that took the payment; the plan stays active until the period you paid for ends. Refunds and cancellations are set out on the refund policy page.",
 };
 
 export function uiStringsFor(language: string): UiStrings {

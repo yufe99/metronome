@@ -46,6 +46,7 @@ export function recordPracticeSession(): number {
 }
 
 const SESSIONS_TEXT = "Practice sessions started today: {n}";
+const SESSIONS_WEEK_TEXT = "Practice sessions started in the last 7 days: {n}";
 /* The figures come from the site's own measurement file, so the date and the
    numbers on the page are the ones the last run of checks/measure-accuracy.mjs
    wrote — never a hand-typed claim. */
@@ -65,6 +66,7 @@ function fill(template: string, values: Record<string, string | number>): string
  */
 export default function SocialProof() {
   const [sessions, setSessions] = useState<number>(() => readRecord().sessions);
+  const [week, setWeek] = useState<number | null>(null);
 
   useEffect(() => {
     const refresh = () => setSessions(readRecord().sessions);
@@ -78,11 +80,15 @@ export default function SocialProof() {
     window.addEventListener("metronome:practice-session", onSession);
 
     /* Fetch the site-wide count from the Worker. */
-    fetch("/api/practice-count")
+    fetch("/api/practice-count?days=7")
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (data && typeof data.count === "number" && data.count > 0) {
           setSessions(data.count);
+        }
+        /* The real, site-wide results count of the last seven days. */
+        if (data && typeof data.week === "number") {
+          setWeek(data.week);
         }
       })
       .catch(() => {});
@@ -97,6 +103,11 @@ export default function SocialProof() {
       <p className="proof__count" data-practice-sessions suppressHydrationWarning>
         {fill(SESSIONS_TEXT, { n: sessions })}
       </p>
+      {week !== null ? (
+        <p className="proof__count proof__count--week" data-practice-week suppressHydrationWarning>
+          {fill(SESSIONS_WEEK_TEXT, { n: week })}
+        </p>
+      ) : null}
       <p className="proof__accuracy" data-accuracy-checked>
         {ACCURACY_TEXT}
       </p>
