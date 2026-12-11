@@ -582,7 +582,9 @@ img {
   margin: 12px 0 0;
   font-size: 13px;
   line-height: 1.4;
-  color: rgba(255, 255, 255, 0.88);
+  /* This block sits on the page's light ground, so it takes the page's own
+     ink: white at 88% is 1.09:1 here, #c4c4c4 passes on every width. */
+  color: #c4c4c4;
 }
 .proof__count {
   margin: 0 0 3px;
@@ -714,6 +716,10 @@ img {
 .transport__state {
   font-size: 14px;
   color: var(--ink-soft);
+}
+
+.transport__error {
+  margin-top: 14px;
 }
 
 .lamps {
@@ -1183,6 +1189,13 @@ tbody tr:last-child td {
 .plan__note {
   margin: 0;
   font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.plan__refund {
+  margin: 12px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
   color: var(--ink-soft);
 }
 
@@ -3107,12 +3120,12 @@ details.more:not([open]) > .more__body { display: none; }
   margin: 0;
   font-size: 0.82rem;
   line-height: 1.45;
-  color: rgba(255, 255, 255, 0.88);
+  color: var(--ink-soft);
 }
 
 .proof__accuracy {
   font-size: 0.76rem;
-  color: rgba(255, 255, 255, 0.76);
+  color: var(--ink-soft);
 }
 
 /* ---------- empty tempo state: no stale number left on screen ---------- */

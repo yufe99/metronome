@@ -9,6 +9,7 @@ export interface PricingLabels {
   practice: string;
   studio: string;
   note: string;
+  refund: string;
 }
 
 export interface PricingForLines {
@@ -89,7 +90,7 @@ export default function PricingPlans({ tiers, labels, forLines, savePct, deadlin
           </a>
         </article>
 
-        <article className="plan plan--featured">
+        <article className="plan plan--featured" data-shipsite-paywall>
           <p className="plan__badge">Most popular</p>
           <h3 className="plan__name">{practice.name}</h3>
           {forLines.practice ? <p className="plan__for">{forLines.practice}</p> : null}
@@ -126,6 +127,10 @@ export default function PricingPlans({ tiers, labels, forLines, savePct, deadlin
             ))}
           </ul>
 
+          <p className="plan__refund" data-plan-refund>
+            {labels.refund}
+          </p>
+
           <a
             className="btn btn--primary"
             style={hidden("month")}
@@ -146,7 +151,7 @@ export default function PricingPlans({ tiers, labels, forLines, savePct, deadlin
           </a>
         </article>
 
-        <article className="plan">
+        <article className="plan" data-shipsite-paywall>
           <p className="plan__badge">Top tier</p>
           <h3 className="plan__name">{studio.name}</h3>
           {forLines.studio ? <p className="plan__for">{forLines.studio}</p> : null}
@@ -169,6 +174,10 @@ export default function PricingPlans({ tiers, labels, forLines, savePct, deadlin
               <li key={line}>{line}</li>
             ))}
           </ul>
+
+          <p className="plan__refund" data-plan-refund>
+            {labels.refund}
+          </p>
 
           <a
             className="btn"

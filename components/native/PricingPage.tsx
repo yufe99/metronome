@@ -67,6 +67,9 @@ export default function PricingPage({
     note:
       strings["pricing.notForSale"] ??
       "The paid plans are not on sale yet. These are the prices you will pay when they open, and the waitlist button tells us to let you know the day they do.",
+    refund:
+      strings["pricing.refundLine"] ??
+      "Cancel any time from the billing portal that took the payment; the plan stays active until the period you paid for ends. Refunds and cancellations are set out on the refund policy page.",
   };
 
   // Sales are paused: no plan can be bought, so the hero offers the free
