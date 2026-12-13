@@ -295,6 +295,17 @@
       "navLabel": "About",
       "lastModified": "2026-12-05",
       "canonical": "/about/"
+    },
+    {
+      "path": "/120-bpm-metronome/",
+      "contentKey": "120-bpm-metronome",
+      "role": "tool_variant",
+      "title": "120 BPM Metronome — Start a Click at 120",
+      "description": "Open a free online metronome locked at exactly 120 BPM. Start with one tap, then use 120 BPM subdivisions, warm-up drills, and tempo comparisons for practice.",
+      "index": true,
+      "navLabel": "120 BPM",
+      "lastModified": "2026-12-13",
+      "canonical": "/120-bpm-metronome/"
     }
   ],
   "nav": [
@@ -309,6 +320,10 @@
     {
       "label": "Tap Tempo",
       "href": "/tap-tempo/"
+    },
+    {
+      "label": "120 BPM",
+      "href": "/120-bpm-metronome/"
     },
     {
       "label": "Accuracy",
@@ -330,6 +345,10 @@
         {
           "label": "Practice guide",
           "href": "/practice-with-a-metronome/"
+        },
+        {
+          "label": "120 BPM",
+          "href": "/120-bpm-metronome/"
         },
         {
           "label": "About",
@@ -1836,6 +1855,10 @@
           "href": "/practice-with-a-metronome/"
         },
         {
+          "label": "120 BPM",
+          "href": "/120-bpm-metronome/"
+        },
+        {
           "label": "About",
           "href": "/about/"
         }
@@ -1846,7 +1869,6 @@
   "freeFirstLaunch": {
     "reason": "owner_chose",
     "deferred": [
-      "own_domain",
       "google_sign_in",
       "live_payment_keys"
     ]

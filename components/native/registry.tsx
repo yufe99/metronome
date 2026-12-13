@@ -13,6 +13,7 @@ import PricingPage from "./PricingPage";
 import PrivacyPage from "./PrivacyPage";
 import RefundPolicyPage from "./RefundPolicyPage";
 import TapTempoPage from "./TapTempoPage";
+import PresetMetronomePage from "./PresetMetronomePage";
 import TermsPage from "./TermsPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
@@ -36,6 +37,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/refund-policy/": RefundPolicyPage,
   "/subdivisions/": GuidePage,
   "/tap-tempo/": TapTempoPage,
+  "/120-bpm-metronome/": PresetMetronomePage,
   "/terms/": TermsPage,
   "/time-signatures/": GuidePage,
   "/practice-with-a-metronome/": GuidePage,
