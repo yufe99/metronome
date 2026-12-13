@@ -158,7 +158,7 @@
     {
       "id": "setting-up",
       "title": "Setting the metronome up in ten seconds",
-      "body": "The free metronome on the home page is set up for exactly this: one screen holds the tempo field, the slider, the − and + buttons, the start button and the tap pad. If you do not know the tempo of the piece, tap it on the [tap tempo page](/tap-tempo/) and carry the number over.",
+      "body": "The free metronome on the home page is set up for exactly this: one screen holds the tempo field, the slider, the − and + buttons, the start button and the tap pad. If you do not know the tempo of the piece, tap it on the [tap tempo page](/tap-tempo/) and carry the number over. If the piece settles at a steady 120, the [120 BPM metronome](/120-bpm-metronome/) page starts the click at that number with one tap.",
       "steps": [
         {
           "title": "Type or tap the tempo",

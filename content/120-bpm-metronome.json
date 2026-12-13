@@ -1,0 +1,133 @@
+{
+  "title": "120 BPM Metronome — Start a Click at 120",
+  "description": "Open a free online metronome locked at exactly 120 BPM. Start with one tap, then use 120 BPM subdivisions, warm-up drills, and tempo comparisons for practice.",
+  "h1": "120 BPM Metronome",
+  "heroText": "The metronome at the top of this page is already set to 120 BPM. Press Start and the first click sounds within a second, then use 120 BPM to warm up, drill scales and arpeggios, hear the beat subdivide, and compare it with the tempos around it.",
+  "ctas": [
+    {
+      "label": "Start the 120 BPM click",
+      "href": "/120-bpm-metronome/",
+      "primary": true
+    },
+    {
+      "label": "Find your own tempo",
+      "href": "/tap-tempo/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "one-tap-start",
+      "title": "One tap starts the click at 120 BPM",
+      "body": "The metronome at the top of this page runs the site's own engine, preset to this page's tempo. Press Start and the first click sounds within a second, scheduled on the browser's audio timeline so the pulse does not drift as the session runs. There is no signup, no ad, and nothing to install — the click is the whole product here.",
+      "items": [
+        {
+          "title": "What the page hands you before you press Start",
+          "body": "The tool opens with 120 BPM already in the speed field, the beat light ready, and the subdivision selector beside it. The tempo stays at 120 while you choose how the beat is divided — a fixed tempo with selectable divisions is what this page is for."
+        }
+      ]
+    },
+    {
+      "id": "why-120-bpm",
+      "title": "Why 120 BPM is a common warm-up and technique tempo",
+      "body": "120 BPM sits in the middle of the practice range, which is why players reach for it at the start of a session. It is quick enough that uneven playing shows itself immediately, but still slow enough that the beat can be divided mentally without losing the pulse.",
+      "items": [
+        {
+          "title": "Fast enough to expose unevenness",
+          "body": "Rushing and dragging become audible within a few notes at 120 BPM, so the click acts as an honest referee for evenness before speed enters the picture."
+        },
+        {
+          "title": "Slow enough to subdivide",
+          "body": "Each beat still leaves room to count inside it — eighths, triplets, sixteenths — so the same tempo serves both warming up and technical drilling."
+        },
+        {
+          "title": "A middle tempo, not a ceiling",
+          "body": "Warm-up and technique work live between slow practice and performance speed. 120 BPM is a comfortable point in that middle, which is why players return to it session after session rather than treating it as a finish line."
+        }
+      ]
+    },
+    {
+      "id": "practice-drills-at-120",
+      "title": "Practice drills at 120 BPM",
+      "body": "Three drills that use the click as the reference you play against, not the other way around. Run each one at 120 BPM first; the comparison section below shows where to move when 120 stops being the right speed. For a full session built from these drills, the [practice guide](/practice-with-a-metronome/) shows how to arrange warm-up, drilling, and cool-down around the click.",
+      "items": [
+        {
+          "title": "Scales",
+          "body": "Play a scale with one note per click until it is even, then move to two notes per click and let the second note fall between the beats. If the second note rushes, the subdivision section tells you what to listen for."
+        },
+        {
+          "title": "Arpeggios",
+          "body": "Align the lowest note of each arpeggio with the click, then let the middle notes fill the space between clicks. The click keeps the frame steady while the pattern moves inside it."
+        },
+        {
+          "title": "Etudes",
+          "body": "Play an etude phrase with the click on, then replay the same phrase with the click off. Wherever the phrase drifts away from where the click used to be is the passage to isolate and drill again."
+        }
+      ]
+    },
+    {
+      "id": "subdivisions-at-120",
+      "title": "Subdivisions at 120 BPM",
+      "body": "The beat does not have to stay a quarter note. On this page's metronome the tempo field stays at 120 BPM while the subdivision selector changes how many clicks fill each beat. The [subdivision guide](/subdivisions/) walks through counting each of these by ear.",
+      "items": [
+        {
+          "title": "Quarter notes",
+          "body": "One click per beat — the reference pulse everything else is measured against."
+        },
+        {
+          "title": "Eighth notes",
+          "body": "Two clicks per beat. Use this when a drill asks for two notes per beat and you want the second note verified."
+        },
+        {
+          "title": "Triplets",
+          "body": "Three even clicks per beat. The lilt of triplets is easiest to hear at a moderate tempo like this one."
+        },
+        {
+          "title": "Sixteenth notes",
+          "body": "Four clicks per beat. Fast enough to expose rushing in quick passages, still countable at 120."
+        }
+      ]
+    },
+    {
+      "id": "tempo-comparison",
+      "title": "How 120 BPM compares with other practice tempos",
+      "body": "120 BPM is one point on a range, not the only useful one. The metronome on this page moves to any of the tempos below with the speed control — type a number or drag the slider — so each comparison is a setting you can hear rather than a claim. Not sure which of these tempos is yours? The [tap tempo tool](/tap-tempo/) finds one from your own steady taps.",
+      "items": [
+        {
+          "title": "60 BPM",
+          "body": "Half of 120. Each click spans the time of two clicks at 120, which gives slow practice room to think through notes before speed arrives."
+        },
+        {
+          "title": "80 BPM",
+          "body": "A slower warm-up that keeps the beat moving; useful when 120 feels busy at the start of a session."
+        },
+        {
+          "title": "100 BPM",
+          "body": "A controlled technique tempo between the two — comfortable for arpeggios and etudes that need accuracy more than speed."
+        },
+        {
+          "title": "140 BPM",
+          "body": "Above 120, where unevenness hides less. Use it to check whether a passage drilled at 120 stays together when pushed."
+        }
+      ]
+    },
+    {
+      "id": "start-the-click",
+      "title": "Start the click at 120 BPM",
+      "body": "One action ends the reading: press [Start](/120-bpm-metronome/) on the metronome at the top of this page. Everything above — warm-up, drills, subdivisions, comparisons — is what you play against the beat it produces."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How many clicks per minute is 120 BPM?",
+      "answer": "At the quarter-note setting, 120 clicks per minute. The subdivision section above shows how that count changes when the beat is divided."
+    },
+    {
+      "question": "Can I take this 120 BPM setting to another device?",
+      "answer": "Yes. The share link carries the tempo, time signature, accents, and subdivision to any device that opens it, so the same setting follows you between home practice and a lesson."
+    },
+    {
+      "question": "Can I make some beats louder or silent at 120 BPM?",
+      "answer": "Yes. Each beat can be set to accented, normal, soft, or silent, so the 120 BPM pattern can be shaped to the meter you are practicing."
+    }
+  ]
+}

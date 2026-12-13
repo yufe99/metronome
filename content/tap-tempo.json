@@ -70,7 +70,7 @@
         },
         {
           "title": "Set the tempo and practise against it",
-          "body": "Put the found tempo into the field, add the meter the piece is written in, and practise the hard bar at that speed. Raise it only when the passage is clean."
+          "body": "Put the found tempo into the field, add the meter the piece is written in, and practise the hard bar at that speed. Raise it only when the passage is clean. If the piece sits at a steady 120, the [120 BPM metronome](/120-bpm-metronome/) starts the click at that number with one tap."
         }
       ]
     },
