@@ -3432,3 +3432,24 @@ details.more:not([open]) > .more__body { display: none; }
   font-weight: 600;
   color: var(--accent, #b3122b);
 }
+
+/* phone first screen: headline, then the tool and its answer in one view */
+@media (max-width: 560px) {
+  .band { padding: 4px 0 6px; }
+  .band h1 { font-size: 20px; line-height: 1.1; margin-bottom: 2px; }
+  .band__lede { margin-top: 3px; }
+  .band__meta { margin-top: 6px; }
+  .band__meta .btn { min-height: 36px; }
+
+  .tool-section { padding-top: 4px; }
+  .instrument__grid { gap: 10px; }
+  .zone__title { margin-bottom: 2px; }
+  .zone--tempo > .readout { padding: 2px 10px; }
+  .zone--tempo .readout__num { font-size: 22px; }
+  .zone--tempo .numfield { height: 44px; }
+  .zone--meter .lamp { height: 32px; }
+  .zone--meter .numfield,
+  .zone--meter .select { height: 40px; }
+  .caprow { gap: 8px; }
+  .capability { padding: 8px 10px; }
+}
