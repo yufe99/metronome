@@ -608,6 +608,7 @@ img {
 
 .instrument {
   background: var(--surface);
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius);
   padding: clamp(18px, 2.4vw, 28px) 32px;
 }
@@ -1007,6 +1008,8 @@ img {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
   gap: 20px;
+  padding: 0;
+  list-style: none;
 }
 
 .card {
@@ -1035,8 +1038,8 @@ img {
 
 .steps {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 20px;
   counter-reset: step;
   padding: 0;
   margin: 0;

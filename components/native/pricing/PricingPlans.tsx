@@ -95,7 +95,7 @@ export default function PricingPlans({ tiers, labels, forLines }: Props) {
                 {tier.name}
                 {paid ? (yearly ? " Yearly" : " Monthly") : ""}
               </h3>
-              {forLine ? <p className="plan__for">{forLine}</p> : null}
+              {forLine && !yearly ? <p className="plan__for">{forLine}</p> : null}
               <p className="plan__price">
                 <span className="plan__amount">{money(tier.price_usd)}</span>
               </p>

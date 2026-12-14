@@ -114,7 +114,7 @@
     {
       "id": "checkout",
       "title": "How paying works",
-      "body": "Payment runs through a hosted checkout page provided by our payment processor (Waffo), so your card details never reach this site's servers. Sign in with Google first so the plan is attached to your account; your plan, expiry and usage are shown in the account panel in the header."
+      "body": "Payment runs through a hosted checkout page provided by our payment processor (Waffo), so your card details never reach this site's servers. Your plan, expiry and usage are shown in the account panel in the header."
     }
   ],
   "faq": [
