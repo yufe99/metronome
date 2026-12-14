@@ -47,6 +47,17 @@ export default function PresetMetronomePage({
 
           <FaqView faq={page.faq} />
 
+          <section className="section" id="related-reading">
+            <div className="container">
+              <p className="section__lede prose">
+                At 120 BPM each beat lasts 500 ms;{" "}
+                <a href="/bpm-to-ms/">the BPM to MS converter</a> shows the
+                millisecond length of every beat and its dotted and triplet
+                values, so you can hear what the click is doing to the clock.
+              </p>
+            </div>
+          </section>
+
           {page.closing ? (
             <section className="closing">
               <div className="container">

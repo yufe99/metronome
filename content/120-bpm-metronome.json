@@ -29,7 +29,7 @@
     {
       "id": "why-120-bpm",
       "title": "Why 120 BPM is a common warm-up and technique tempo",
-      "body": "120 BPM sits in the middle of the practice range, which is why players reach for it at the start of a session. It is quick enough that uneven playing shows itself immediately, but still slow enough that the beat can be divided mentally without losing the pulse.",
+      "body": "120 BPM sits in the middle of the practice range, which is why players reach for it at the start of a session. It is quick enough that uneven playing shows itself immediately, but still slow enough that the beat can be divided mentally without losing the pulse. Each beat at that tempo lasts 500 ms — the [BPM to MS converter](/bpm-to-ms/) turns any tempo into how long one beat lasts, dotted and triplet values included.",
       "items": [
         {
           "title": "Fast enough to expose unevenness",
