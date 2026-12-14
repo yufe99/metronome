@@ -28,22 +28,22 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "The metronome itself is free and needs no account. Two paid plans are designed and priced, but they are not on sale yet: while we finish payment setup every feature of the metronome costs nothing, and the button on each card joins the waitlist that lets us tell you the day they open.",
+      "body": "The metronome itself is free and needs no account. Practice and Studio are billed monthly or yearly — all five cards are below with every price visible. Sign in with Google, pick a card, and checkout runs on our payment processor's hosted page.",
       "items": [
         {
           "title": "Practice — for players who practise the same setups weekly",
-          "body": "Planned at $3.99 a month, or $39.99 a year, which comes to $3.33 a month and saves 17%. The first month for new customers is planned at $1.99, until 31 March 2027."
+          "body": "$3.99 a month with 20 saved practices, or $39.99 a year with 50 saved practices ($3.33 a month, saves 17%)."
         },
         {
           "title": "Studio — for teachers, recording sessions and full setups",
-          "body": "Planned at $5.99 a month, or $59.99 a year, which comes to $5.00 a month and saves 17%."
+          "body": "$5.99 a month with 200 saved practices and 60 recordings a month, or $59.99 a year with 500 saved practices and 120 recordings a month ($5.00 a month, saves 17%)."
         }
       ]
     },
     {
       "id": "billing",
       "title": "Monthly or Yearly",
-      "body": "Both paid plans can be billed monthly or yearly, and the toggle above the cards switches between the two views.",
+      "body": "Both paid plans can be billed monthly or yearly. The yearly card costs less per month and carries larger allowances; both prices are on the cards above.",
       "items": [
         {
           "title": "Monthly",
@@ -58,7 +58,7 @@
     {
       "id": "comparison",
       "title": "Compare the plans",
-      "body": "What each planned plan allows, line by one. The prices are on the cards above. The figures in the table were measured on this site's own preview on 2026-11-26, and the free metronome needs none of them.",
+      "body": "What each plan allows, line by line. The prices are on the cards above, and the free metronome needs none of them.",
       "table": {
         "caption": "Practice and Studio limits",
         "columns": [
@@ -70,51 +70,51 @@
           {
             "cells": [
               "Saved practices",
-              "20",
-              "200"
+              "20 monthly / 50 yearly",
+              "200 monthly / 500 yearly"
             ],
             "status": "working",
             "recordKey": "saved-practices",
-            "observedAt": "2026-11-26"
+            "observedAt": "2026-12-14"
           },
           {
             "cells": [
               "Recordings per month",
               "0",
-              "60"
+              "60 monthly / 120 yearly"
             ],
             "status": "working",
             "recordKey": "recordings-per-month",
-            "observedAt": "2026-11-26"
+            "observedAt": "2026-12-14"
           },
           {
             "cells": [
               "Library storage",
               "0 MB",
-              "2048 MB"
+              "2048 MB monthly / 5120 MB yearly"
             ],
             "status": "working",
             "recordKey": "library-storage",
-            "observedAt": "2026-11-26"
+            "observedAt": "2026-12-14"
           }
         ],
-        "lastCheckedAt": "2026-11-26"
+        "lastCheckedAt": "2026-12-14"
       }
     },
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "The questions buyers ask most, answered plainly. The free metronome needs none of them. The answers are written now so the page is complete when the paid plans go on sale; nothing is charged until they do."
+      "body": "The questions buyers ask most, answered plainly."
     },
     {
       "id": "refunds-and-cancellations",
       "title": "Refunds and cancellations",
-      "body": "Each paid plan is cancelled from the billing portal that took the payment, in one step. The refund policy page sets out exactly what is refunded and how quickly."
+      "body": "Cancel any time by writing to hello@metronomeonline.biz; the renewal stops and the plan stays active until the period you paid for ends. The refund policy page sets out exactly what is refunded and how quickly."
     },
     {
       "id": "checkout",
-      "title": "How paying will work",
-      "body": "When the paid plans open, payment will run through a hosted checkout page provided by our payment processor, so your card details never reach this site's servers."
+      "title": "How paying works",
+      "body": "Payment runs through a hosted checkout page provided by our payment processor (Waffo), so your card details never reach this site's servers. Sign in with Google first so the plan is attached to your account; your plan, expiry and usage are shown in the account panel in the header."
     }
   ],
   "faq": [
@@ -123,8 +123,8 @@
       "answer": "Yes. Every control on the free page works without an account, and there is no ad and no sign-up wall. The paid plans add saved practices, recordings and library space on top of it. The [metronome](https://en.wikipedia.org/wiki/Metronome) it plays is the same one musicians have used for two hundred years."
     },
     {
-      "question": "When do the paid plans open?",
-      "answer": "Not yet — see the Plans section above."
+      "question": "How do I upgrade?",
+      "answer": "Sign in with Google, pick Practice or Studio on the cards above, and complete the hosted checkout. The plan appears in your account panel straight away."
     },
     {
       "question": "What does the free plan include?",
@@ -136,11 +136,11 @@
     },
     {
       "question": "Do I need an account?",
-      "answer": "Not for the free metronome. It stores nothing on your device, and a share link carries your setup in the address itself. An account only arrives with the paid plans, where saved practices, recordings and library files need somewhere to live."
+      "answer": "Not for the free metronome. Practice and Studio use a Google account so saved practices and recordings follow you across devices."
     },
     {
       "question": "Can I cancel any time?",
-      "answer": "Yes, once the paid plans open — see Refunds and cancellations above."
+      "answer": "Yes. Write to hello@metronomeonline.biz and the renewal stops; the plan stays active until the period you paid for ends."
     },
     {
       "question": "Can I use it on a phone and a laptop?",
@@ -191,21 +191,12 @@
         "@type": "Product",
         "@id": "#practice",
         "name": "Practice",
-        "description": "Metronome Practice plan. $1.99 for the first month for new customers, then $3.99 a month, or $39.99 a year.",
+        "description": "Metronome Practice plan. $3.99 a month, or $39.99 a year.",
         "brand": {
           "@type": "Brand",
           "name": "Metronome"
         },
         "offers": [
-          {
-            "@type": "Offer",
-            "name": "Practice monthly",
-            "price": "1.99",
-            "priceCurrency": "USD",
-            "url": "https://site.example/pricing/",
-            "description": "$1.99 for your first month, new customers only",
-            "validThrough": "2027-03-31"
-          },
           {
             "@type": "Offer",
             "name": "Practice monthly",
@@ -262,10 +253,10 @@
           },
           {
             "@type": "Question",
-            "name": "When do the paid plans open?",
+            "name": "How do I upgrade?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Not yet — see the Plans section above."
+              "text": "Sign in with Google, pick Practice or Studio on the cards above, and complete the hosted checkout."
             }
           },
           {

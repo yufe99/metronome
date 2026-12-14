@@ -1,7 +1,7 @@
 import type { Route, SiteConfig } from "../../lib/site-config";
 import type { PageContent } from "../../lib/content";
 import { uiStringsFor } from "../../lib/ui-strings";
-import { PLAN_TIERS, INTRO_OFFER_ENDS_AT } from "../../lib/metronome/plans";
+import { PLAN_TIERS } from "../../lib/metronome/plans";
 import { SiteFooter, SiteHeader, SkipLink } from "../site/SiteChrome";
 import { InlineText, CtaRow, SectionView } from "./blocks";
 import PricingPlans from "./pricing/PricingPlans";
@@ -40,13 +40,6 @@ function forLine(
   return parts.length > 1 ? parts.slice(1).join("—").trim() : item.title.trim();
 }
 
-/** The share the approved copy states the yearly view saves. */
-function savePercent(section: LocalSection | undefined): string {
-  const text = (section?.items ?? []).map((item) => item.body ?? "").join(" ");
-  const match = text.match(/saves (\d+)%/);
-  return match ? match[1] : "17";
-}
-
 export default function PricingPage({
   route,
   content,
@@ -62,11 +55,11 @@ export default function PricingPage({
 
   const labels = {
     free: strings["pricing.ctaFree"] ?? "Open the free metronome",
-    practice: strings["pricing.ctaPractice"] ?? "Join the Practice waitlist",
-    studio: strings["pricing.ctaStudio"] ?? "Join the Studio waitlist",
+    practice: strings["pricing.ctaPractice"] ?? "Upgrade to Practice",
+    studio: strings["pricing.ctaStudio"] ?? "Upgrade to Studio",
     note:
-      strings["pricing.notForSale"] ??
-      "The paid plans are not on sale yet. These are the prices you will pay when they open, and the waitlist button tells us to let you know the day they do.",
+      strings["pricing.note"] ??
+      "Pick monthly for flexibility, or yearly for the lower monthly cost and larger allowances. Checkout is hosted by our payment processor; sign in with Google first so the plan lands on your account.",
     refund:
       strings["pricing.refundLine"] ??
       "Cancel any time from the billing portal that took the payment; the plan stays active until the period you paid for ends. Refunds and cancellations are set out on the refund policy page.",
@@ -75,18 +68,15 @@ export default function PricingPage({
       "Real results in the last 7 days: {n} metronome runs ended with a click.",
   };
 
-  // Sales are paused: no plan can be bought, so the hero offers the free
-  // metronome as its one action and the two paid tiers as waitlist links.
   const ctas: LocalCta[] = (content.ctas ?? []).map((cta) => {
     if (cta.product === "practice" || cta.product === "studio") {
-      const plan = cta.product;
       return {
-        label: plan === "studio" ? labels.studio : labels.practice,
-        href: `/contact/?plan=${plan}`,
-        primary: false,
+        label: cta.product === "studio" ? labels.studio : labels.practice,
+        href: "#plans",
+        primary: cta.product === "practice",
       };
     }
-    return { label: labels.free, href: "/", primary: true };
+    return { label: labels.free, href: "/", primary: false };
   });
 
   return (
@@ -113,8 +103,6 @@ export default function PricingPage({
                 practice: forLine(plansSection, "Practice"),
                 studio: forLine(plansSection, "Studio"),
               }}
-              savePct={savePercent(plansSection)}
-              deadline={INTRO_OFFER_ENDS_AT}
             />
           </div>
         </section>

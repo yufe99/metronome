@@ -14,11 +14,11 @@
     {
       "id": "what-is-refunded",
       "title": "What can be refunded",
-      "body": "No plan has been sold yet, so no refund has ever been issued and there is no billing history to refund. This page states the rule that will be applied from the first sale.",
+      "body": "Practice is $3.99 a month or $39.99 a year; Studio is $5.99 a month or $59.99 a year. This page states the refund rule for those plans.",
       "items": [
         {
-          "title": "The first period",
-          "body": "If a purchase is made while an introductory price is running, that first period is refundable on request. After it, the renewal is not."
+          "title": "Monthly and yearly periods",
+          "body": "A monthly period already used is not refunded. For a yearly plan, unused whole months are refunded to the original payment method on request."
         },
         {
           "title": "A plan bought by mistake",
@@ -67,7 +67,7 @@
     {
       "id": "cancelling",
       "title": "Cancelling",
-      "body": "Cancelling is not a refund and is treated separately. If a plan is on sale, cancelling stops the next renewal from being taken and leaves you with the plan until the period you paid for ends. Cancelling while an introductory price is running does not by itself give the first period back; if you want that money returned, ask for a refund as well, using the rules above.",
+      "body": "Cancelling is not a refund and is treated separately. Cancelling stops the next renewal from being taken and leaves you with the plan until the period you paid for ends. To cancel, write to hello@metronomeonline.biz.",
       "body_note": ""
     }
   ],

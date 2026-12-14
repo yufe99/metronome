@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import type { PlanTier } from "../../../lib/metronome/plans";
-import OfferCountdown from "./OfferCountdown";
 
 export interface PricingLabels {
   free: string;
@@ -22,179 +21,115 @@ interface Props {
   tiers: PlanTier[];
   labels: PricingLabels;
   forLines: PricingForLines;
-  /** The saving the approved copy states for the yearly view, as a number. */
-  savePct: string;
-  /** The single date the new-customer offer ends on. */
-  deadline: string | null;
 }
 
 const money = (value: number) => `$${value.toFixed(2)}`;
+const periodLabel = (tier: PlanTier) =>
+  tier.billing_period === "year" ? "a year" : tier.billing_period === "month" ? "a month" : "forever";
 
 /**
- * The pricing cards. The billing period switches between the monthly and
- * the yearly view of every plan; both views stay in the page's HTML, so a
- * yearly price and its checkout link are there before any script runs.
+ * The pricing cards: Free, Practice monthly, Practice yearly, Studio
+ * monthly and Studio yearly side by side in one row — every price visible
+ * at once, no Monthly/Yearly toggle hiding half of them. Yearly cards
+ * carry the best-value badge and larger allowances.
  */
-export default function PricingPlans({ tiers, labels, forLines, savePct, deadline }: Props) {
-  const [billing, setBilling] = useState<"month" | "year">("month");
+export default function PricingPlans({ tiers, labels, forLines }: Props) {
+  const [busy, setBusy] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [ready, setReady] = useState<boolean | null>(null);
 
-  const free = tiers.find((tier) => tier.id === "free");
-  const practice = tiers.find((tier) => tier.id === "practice");
-  const practiceYear = tiers.find((tier) => tier.id === "practice-annual");
-  const studio = tiers.find((tier) => tier.id === "studio");
-  const studioYear = tiers.find((tier) => tier.id === "studio-annual");
+  useEffect(() => {
+    let active = true;
+    fetch("/api/pay/status")
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data) => { if (active) setReady(Boolean(data?.ready)); })
+      .catch(() => { if (active) setReady(false); });
+    return () => { active = false; };
+  }, []);
 
-  if (!free || !practice || !practiceYear || !studio || !studioYear) return null;
-
-  const hidden = (active: "month" | "year") => (billing === active ? undefined : { display: "none" });
-
-  const practiceMonthly = practice.first_payment_usd ?? practice.price_usd;
-  const practiceYearlyMonth = practiceYear.price_usd / 12;
-  const studioYearlyMonth = studioYear.price_usd / 12;
+  async function checkout(plan: string) {
+    setBusy(plan);
+    setNotice(null);
+    try {
+      const response = await fetch("/api/waffo/checkout", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ plan }),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (response.status === 401) {
+        window.location.href = "/api/auth/google/start?returnTo=/pricing/";
+        return;
+      }
+      if (data.checkout_url) {
+        window.location.href = data.checkout_url;
+        return;
+      }
+      setNotice("Payments are being activated — please try again soon.");
+    } catch {
+      setNotice("Payments are being activated — please try again soon.");
+    } finally {
+      setBusy(null);
+    }
+  }
 
   return (
     <>
-      <div className="billing-toggle" role="group" aria-label="Billing period">
-        <button
-          type="button"
-          aria-pressed={billing === "month"}
-          onClick={() => setBilling("month")}
-        >
-          Monthly
-        </button>
-        <button
-          type="button"
-          aria-pressed={billing === "year"}
-          onClick={() => setBilling("year")}
-        >
-          Yearly — save {savePct}%
-        </button>
-      </div>
-
       <p className="plan__intro" data-pricing-note>
         {labels.note}
       </p>
 
       <div className="plans" id="plans">
-        <article className="plan">
-          <h3 className="plan__name">{free.name}</h3>
-          <p className="plan__price">
-            <span className="plan__amount">{money(free.price_usd)}</span>
-          </p>
-          <ul className="plan__list">
-            {free.entitlements.map((line) => (
-              <li key={line}>{line}</li>
-            ))}
-          </ul>
-          <a className="btn" href="/">
-            {labels.free}
-          </a>
-        </article>
-
-        <article className="plan plan--featured" data-shipsite-paywall>
-          <p className="plan__badge">Most popular</p>
-          <h3 className="plan__name">{practice.name}</h3>
-          {forLines.practice ? <p className="plan__for">{forLines.practice}</p> : null}
-
-          <div className="plan__price" style={hidden("month")}>
-            <span className="plan__amount">{money(practiceMonthly)}</span>
-            {practice.first_payment_usd !== null ? (
-              <span className="plan__was">{money(practice.price_usd)}</span>
-            ) : null}
-            <p className="plan__note">
-              {practice.first_payment_usd !== null
-                ? `then ${money(practice.price_usd)}/mo`
-                : "a month"}
-            </p>
-            {practice.first_payment_usd !== null && deadline ? (
-              <>
-                <p className="plan__note">New customers only, until 31 March 2027</p>
-                <OfferCountdown deadline={deadline} />
-              </>
-            ) : null}
-          </div>
-
-          <div className="plan__price" style={hidden("year")}>
-            <span className="plan__amount">{money(practiceYear.price_usd)}</span>
-            <p className="plan__note">a year</p>
-            <p className="plan__note">
-              {money(practiceYearlyMonth)} a month, save {savePct}%
-            </p>
-          </div>
-
-          <ul className="plan__list">
-            {practice.entitlements.map((line) => (
-              <li key={line}>{line}</li>
-            ))}
-          </ul>
-
-          <a
-            className="btn btn--primary"
-            style={hidden("month")}
-            href="/contact/?plan=practice"
-           
-            data-plan="practice"
-          >
-            {labels.practice}
-          </a>
-          <a
-            className="btn btn--primary"
-            style={hidden("year")}
-            href="/contact/?plan=practice-annual"
-           
-            data-plan="practice-annual"
-          >
-            {labels.practice}
-          </a>
-        </article>
-
-        <article className="plan" data-shipsite-paywall>
-          <p className="plan__badge">Top tier</p>
-          <h3 className="plan__name">{studio.name}</h3>
-          {forLines.studio ? <p className="plan__for">{forLines.studio}</p> : null}
-
-          <div className="plan__price" style={hidden("month")}>
-            <span className="plan__amount">{money(studio.price_usd)}</span>
-            <p className="plan__note">a month</p>
-          </div>
-
-          <div className="plan__price" style={hidden("year")}>
-            <span className="plan__amount">{money(studioYear.price_usd)}</span>
-            <p className="plan__note">a year</p>
-            <p className="plan__note">
-              {money(studioYearlyMonth)} a month, save {savePct}%
-            </p>
-          </div>
-
-          <ul className="plan__list">
-            {studio.entitlements.map((line) => (
-              <li key={line}>{line}</li>
-            ))}
-          </ul>
-
-          <a
-            className="btn"
-            style={hidden("month")}
-            href="/contact/?plan=studio"
-           
-            data-plan="studio"
-          >
-            {labels.studio}
-          </a>
-          <a
-            className="btn"
-            style={hidden("year")}
-            href="/contact/?plan=studio-annual"
-           
-            data-plan="studio-annual"
-          >
-            {labels.studio}
-          </a>
-        </article>
+        {tiers.map((tier) => {
+          const yearly = tier.billing_period === "year";
+          const paid = tier.price_usd > 0;
+          const forLine = tier.id.startsWith("practice") ? forLines.practice : tier.id.startsWith("studio") ? forLines.studio : undefined;
+          return (
+            <article
+              className={`plan${tier.id === "practice" ? " plan--featured" : ""}`}
+              key={tier.id}
+              {...(paid ? { "data-shipsite-paywall": true } : {})}
+            >
+              {yearly ? <p className="plan__badge">Best value</p> : tier.id === "practice" ? <p className="plan__badge">Most popular</p> : null}
+              <h3 className="plan__name">
+                {tier.name}
+                {paid ? (yearly ? " Yearly" : " Monthly") : ""}
+              </h3>
+              {forLine ? <p className="plan__for">{forLine}</p> : null}
+              <p className="plan__price">
+                <span className="plan__amount">{money(tier.price_usd)}</span>
+              </p>
+              <p className="plan__note">{periodLabel(tier)}</p>
+              {yearly ? (
+                <p className="plan__note">{money(tier.price_usd / 12)} a month, billed yearly</p>
+              ) : null}
+              <ul className="plan__list">
+                {tier.entitlements.map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ul>
+              {paid ? (
+                <button
+                  type="button"
+                  className={`btn${tier.id.startsWith("practice") ? " btn--primary" : ""}`}
+                  data-plan={tier.id}
+                  disabled={busy !== null}
+                  onClick={() => checkout(tier.id)}
+                >
+                  {busy === tier.id ? "Opening checkout…" : ready === false ? "Upgrade" : tier.id.startsWith("practice") ? labels.practice : labels.studio}
+                </button>
+              ) : (
+                <a className="btn" href="/">
+                  {labels.free}
+                </a>
+              )}
+            </article>
+          );
+        })}
       </div>
 
+      {notice ? <p className="plan__refund" role="status">{notice}</p> : null}
       <p className="plan__refund">{labels.refund}</p>
-
       <ResultsLine text={labels.resultsLine} />
     </>
   );

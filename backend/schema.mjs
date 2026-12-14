@@ -27,7 +27,8 @@ export const SCHEMA_STATEMENTS = [
   channels INTEGER NOT NULL,
   duration_seconds REAL NOT NULL DEFAULT 0,
   pcm TEXT NOT NULL,
-  created_at TEXT NOT NULL
+  created_at TEXT NOT NULL,
+  owner_email TEXT
 )`,
 
   // One row per paid purchase, written by the payment webhook.
@@ -57,6 +58,25 @@ export const SCHEMA_STATEMENTS = [
   sid TEXT NOT NULL DEFAULT ''
 )`,
 
+
+  `CREATE TABLE IF NOT EXISTS users (
+  email TEXT PRIMARY KEY, name TEXT, picture TEXT,
+  plan TEXT NOT NULL DEFAULT 'free', pro_until INTEGER,
+  waffo_plan TEXT, billing_period TEXT, pro_source TEXT, pro_environment TEXT,
+  created_at TEXT, updated_at TEXT
+)`,
+  `CREATE TABLE IF NOT EXISTS waffo_kv (k TEXT PRIMARY KEY, v TEXT NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS waffo_orders (
+  id TEXT PRIMARY KEY, email TEXT NOT NULL, plan TEXT NOT NULL, amount TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'pending', environment TEXT NOT NULL,
+  created_at TEXT NOT NULL, credited_at TEXT
+)`,
+  `CREATE TABLE IF NOT EXISTS waffo_dedup (k TEXT PRIMARY KEY, at TEXT NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS saved_practices (
+  id TEXT PRIMARY KEY, email TEXT NOT NULL, title TEXT NOT NULL DEFAULT 'Practice',
+  settings TEXT NOT NULL DEFAULT '{}', created_at TEXT NOT NULL
+)`,
+  `CREATE INDEX IF NOT EXISTS idx_saved_practices_email ON saved_practices (email, created_at DESC)`,
   `CREATE INDEX IF NOT EXISTS idx_practice_created ON practice_sessions (created_at DESC)`,
   `CREATE INDEX IF NOT EXISTS idx_recordings_created ON recordings (created_at DESC)`,
   `CREATE INDEX IF NOT EXISTS idx_shipsite_contact_created ON shipsite_contact_messages (created_at DESC)`,

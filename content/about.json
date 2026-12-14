@@ -30,7 +30,7 @@
         },
         {
           "title": "Free, and no account",
-          "body": "The metronome costs nothing and asks for nothing. Two paid plans are designed and priced on the [pricing page](/pricing/), but they are not on sale yet while payment setup is finished; until then every feature of the metronome is free for everyone."
+          "body": "The metronome costs nothing and asks for nothing. Practice ($3.99/month or $39.99/year) and Studio ($5.99/month or $59.99/year) add saved practices and recordings on the [pricing page](/pricing/); the metronome itself stays free for everyone."
         },
         {
           "title": "No tracking of your practice",
@@ -134,7 +134,7 @@
     },
     {
       "question": "Is it free?",
-      "answer": "The metronome is free, in full, with every feature it has today. Two paid plans are designed and priced on the pricing page but are not on sale yet, so nothing on this site can be bought today."
+      "answer": "The metronome is free, in full, with every feature it has today. Practice and Studio plans are on the pricing page for saved practices and recordings."
     },
     {
       "question": "How accurate is the click?",

@@ -106,8 +106,8 @@ const EN: UiStrings = {
   "tool.timbre.5": "Digital beep",
 
   "pricing.ctaFree": "Open the free metronome",
-  "pricing.ctaPractice": "Join the Practice waitlist",
-  "pricing.ctaStudio": "Join the Studio waitlist",
+  "pricing.ctaPractice": "Upgrade to Practice",
+  "pricing.ctaStudio": "Upgrade to Studio",
   "pricing.notForSale": "Not on sale yet.",
   "pricing.refundLine":
     "Cancel any time from the billing portal that took the payment; the plan stays active until the period you paid for ends. Refunds and cancellations are set out on the refund policy page.",

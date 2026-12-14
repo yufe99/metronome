@@ -10,6 +10,7 @@
 
 import plans from "../lib/metronome/plans.json";
 import { SCHEMA_STATEMENTS } from "./schema.mjs";
+import { handlePay, readSession, tierOf, limitsOf } from "./pay.mjs";
 
 function jsonResponse(body, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -84,8 +85,7 @@ function tierList() {
       name: String(entry.name ?? entry.title ?? entry.id ?? ""),
       price_usd: entry.price_usd ?? entry.price ?? entry.monthly_usd ?? entry.amount_usd ?? null,
       period: entry.period ?? entry.billing_period ?? entry.interval ?? "month",
-      intro_price_usd: entry.first_payment_usd ?? entry.intro_price_usd ?? null,
-      intro_ends_at: entry.intro_ends_at ?? null,
+      limits: entry.limits ?? null,
       entitlements: entry.entitlements ?? entry.includes ?? entry.features ?? [],
     }))
     .filter((tier) => tier.id !== "");
@@ -130,6 +130,12 @@ function pcmToWav(base64, sampleRate, channels) {
   return out;
 }
 
+let ownerColumnReady = null;
+function ensureOwnerColumn(db) {
+  ownerColumnReady ??= db.prepare("ALTER TABLE recordings ADD COLUMN owner_email TEXT").run().catch(() => {});
+  return ownerColumnReady;
+}
+
 export async function handleApi(request, env) {
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/, "") || "/";
@@ -142,40 +148,25 @@ export async function handleApi(request, env) {
       return jsonResponse({ currency: "USD", plans: tierList() });
     }
 
-    if (path === "/api/pay/checkout" && method === "GET") {
-      // No payment provider is connected to this site yet, so the checkout
-      // button answers with a page a visitor can read rather than a raw
-      // error. The plans and their prices stay on /pricing/.
-      return htmlResponse(
-        "Checkout is not connected yet",
-        "This site has no payment provider connected, so no card can be charged from here yet. The free metronome, the tap tempo finder and every practice tool on this site work without an account.",
-        503,
-      );
-    }
+    const payResponse = await handlePay(request, env, db, path, url);
+    if (payResponse) return payResponse;
 
     if (path === "/api/pay/return" && method === "GET") {
       return Response.redirect(new URL("/pricing/?checkout=returned", url.origin), 302);
     }
 
     if (path === "/api/pay/portal" && method === "GET") {
-      if (!db) return htmlResponse("Billing portal is not available", "No billing account exists for this site yet, because no payment provider is connected.", 503);
-      const rows = await db.prepare("SELECT id, tier, amount_usd, created_at FROM purchases ORDER BY created_at DESC LIMIT 20").all();
-      if (!rows.results.length) return htmlResponse("No billing account yet", "There is no purchase on this site yet, so there is no billing portal to open.");
-      const lines = rows.results.map((row) => `<li>${row.tier} &mdash; $${Number(row.amount_usd).toFixed(2)} on ${row.created_at}</li>`).join("");
-      return htmlResponse("Your purchases on this site", `<ul>${lines}</ul>`);
-    }
-
-    if (path === "/api/pay/webhook" && method === "POST") {
-      const payload = (await readJson(request)) ?? {};
-      if (!db) return jsonResponse({ error: "api_not_configured" }, 503);
-      await db.prepare("INSERT INTO purchases (id, tier, amount_usd, event, created_at) VALUES (?, ?, ?, ?, ?)").bind(
-        String(payload.id ?? crypto.randomUUID()),
-        String(payload.tier ?? payload.metadata?.tier ?? "unknown"),
-        Number(payload.amount_usd ?? 0),
-        String(payload.event ?? payload.type ?? "unknown"),
-        new Date().toISOString(),
-      ).run();
-      return jsonResponse({ ok: true });
+      const session = await readSession(request, env);
+      if (!session) return Response.redirect(new URL("/api/auth/google/start?returnTo=/pricing/", url.origin), 302);
+      const user = await db.prepare("SELECT * FROM users WHERE email = ?").bind(session.email.toLowerCase()).first();
+      const tier = tierOf(user, env);
+      const until = tier !== "free" && user?.pro_until ? new Date(user.pro_until).toISOString().slice(0, 10) : null;
+      return htmlResponse(
+        "Your plan",
+        tier === "free"
+          ? "You are on the Free plan. Practice is $3.99 a month or $39.99 a year; Studio is $5.99 a month or $59.99 a year."
+          : `You are on the ${tier} plan${until ? ` until ${until}` : ""}. To cancel, write to hello@metronomeonline.biz and the renewal stops; the plan stays until the paid period ends.`,
+      );
     }
 
     if (path === "/api/contact" && method === "POST") {
@@ -271,13 +262,26 @@ export async function handleApi(request, env) {
 
     if (path === "/api/recordings" && method === "GET") {
       if (!db) return jsonResponse({ error: "api_not_configured" }, 503);
-      const rows = await db.prepare("SELECT id, name, sample_rate, channels, duration_seconds, created_at FROM recordings ORDER BY created_at DESC LIMIT 200").all();
+      const session = await readSession(request, env);
+      if (!session) return jsonResponse({ error: "auth_required" }, 401);
+      await ensureOwnerColumn(db);
+      const rows = await db.prepare("SELECT id, name, sample_rate, channels, duration_seconds, created_at FROM recordings WHERE owner_email = ? ORDER BY created_at DESC LIMIT 200").bind(session.email.toLowerCase()).all();
       return jsonResponse({ recordings: rows.results });
     }
 
     if (path === "/api/recordings" && method === "POST") {
       const body = (await readJson(request)) ?? {};
       if (!db) return jsonResponse({ error: "api_not_configured" }, 503);
+      const session = await readSession(request, env);
+      if (!session) return jsonResponse({ error: "auth_required", sign_in: "/api/auth/google/start?returnTo=/pricing/" }, 401);
+      await ensureOwnerColumn(db);
+      const owner = await db.prepare("SELECT * FROM users WHERE email = ?").bind(session.email.toLowerCase()).first();
+      const tier = tierOf(owner, env);
+      const limit = limitsOf(tier).recordings_per_month;
+      if (limit <= 0) return jsonResponse({ error: "plan_required", tier, hint: "Recordings are a Studio feature: $5.99/month includes 60 recordings a month, $59.99/year includes 120." }, 403);
+      const month = new Date().toISOString().slice(0, 7);
+      const used = await db.prepare("SELECT COUNT(*) AS n FROM recordings WHERE owner_email = ? AND substr(created_at, 1, 7) = ?").bind(session.email.toLowerCase(), month).first();
+      if (Number(used?.n ?? 0) >= limit) return jsonResponse({ error: "recording_limit_reached", tier, limit }, 402);
       const pcm = String(body.pcm ?? "");
       if (!pcm) return jsonResponse({ error: "missing_pcm" }, 400);
       const sampleRate = Number(body.sampleRate ?? 44100);
@@ -285,7 +289,7 @@ export async function handleApi(request, env) {
       const id = crypto.randomUUID();
       const bytes = Math.floor((pcm.length * 3) / 4);
       const duration = bytes / (sampleRate * channels * 2);
-      await db.prepare("INSERT INTO recordings (id, name, sample_rate, channels, duration_seconds, pcm, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)").bind(
+      await db.prepare("INSERT INTO recordings (id, name, sample_rate, channels, duration_seconds, pcm, created_at, owner_email) VALUES (?, ?, ?, ?, ?, ?, ?, ?)").bind(
         id,
         String(body.name ?? "Take"),
         sampleRate,
@@ -293,6 +297,7 @@ export async function handleApi(request, env) {
         duration,
         pcm,
         new Date().toISOString(),
+        session.email.toLowerCase(),
       ).run();
       return jsonResponse({ id, duration_seconds: duration }, 201);
     }
@@ -300,7 +305,10 @@ export async function handleApi(request, env) {
     const downloadMatch = path.match(/^\/api\/recordings\/([^/]+)\/download$/);
     if (downloadMatch && method === "GET") {
       if (!db) return jsonResponse({ error: "api_not_configured" }, 503);
-      const row = await db.prepare("SELECT name, sample_rate, channels, pcm FROM recordings WHERE id = ?").bind(downloadMatch[1]).first();
+      const session = await readSession(request, env);
+      if (!session) return jsonResponse({ error: "auth_required" }, 401);
+      await ensureOwnerColumn(db);
+      const row = await db.prepare("SELECT name, sample_rate, channels, pcm FROM recordings WHERE id = ? AND owner_email = ?").bind(downloadMatch[1], session.email.toLowerCase()).first();
       if (!row) return jsonResponse({ error: "not_found" }, 404);
       const wav = pcmToWav(String(row.pcm), Number(row.sample_rate), Number(row.channels));
       return new Response(wav, {
