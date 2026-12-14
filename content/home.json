@@ -1,274 +1,169 @@
 {
   "title": "Metronome — Free Online Metronome, Tap Tempo, Subdivisions",
-  "description": "A free online metronome that runs in your browser. Set any tempo, tap it in, choose the meter, add subdivisions and calibrate audio latency. No sign-up, no ads.",
+  "description": "A free online metronome for practice: set the tempo from 10 to 1000 BPM, choose a time signature, add subdivisions and accents, find the tempo by tapping, and check your device's latency.",
   "h1": "A free online metronome for practice, in the browser",
   "heroText": "Press Start to hear this free online metronome at your chosen tempo — 10 to 1000 BPM, in your browser.",
   "ctas": [
     {
-      "label": "Start the metronome",
-      "href": "/",
+      "label": "Tap to find a tempo",
+      "href": "/tap-tempo/",
       "primary": true
     },
     {
-      "label": "Find the tempo by tapping",
-      "href": "/tap-tempo/",
-      "primary": false
-    }
+      "label": "How the click keeps time",
+      "href": "/methodology/"
+    },
+    { "label": "Pricing", "href": "/pricing/" }
   ],
   "sections": [
     {
       "id": "tool",
-      "title": "What the tool gives you",
-      "body": "The metronome sits at the top of the page. Every control has one job, and the click is generated in your browser rather than loaded from a recording.",
+      "title": "What the metronome tool gives you",
       "items": [
         {
           "title": "Tempo",
-          "body": "Set beats per minute from 10 to 1000 with the slider, the number field or the plus and minus buttons. The readout names the tempo marking and gives the length of one beat in milliseconds."
+          "body": "Set the tempo from 10 to 1000 BPM with the slider, the number field or the ± buttons."
         },
         {
-          "title": "Tap tempo",
-          "body": "Tap the pad four or five times and the tool takes the median of your last intervals, shows how many taps it has counted and how far your intervals spread. The reading goes straight into the tempo field."
-        },
-        {
-          "title": "Meter and beats",
-          "body": "Twelve common time signatures are one tap away, and you can set any number of beats from 1 to 16 with your own denominator. Beats can be accented, normal, soft or silent, and a grouping like 2+2+3 gives 7/8 its uneven feel."
+          "title": "Time signature",
+          "body": "Choose any meter from 2/4 to 16/8, including a 2+2+3 group for 7/8."
         },
         {
           "title": "Subdivisions",
-          "body": "Add eighth notes, triplets, sixteenth notes or swung eighth notes between the beats. The swing amount is a continuous setting from 50 to 75 percent, so you can move from straight to shuffled in one percent steps."
+          "body": "Split every beat into eighths, triplets, sixteenths or swing without changing the tempo."
         },
         {
-          "title": "Sound and position",
-          "body": "Six click sounds are synthesised in the browser, with a volume control, a mute for silent lamp-only practice, and a switch to change the click sound every few bars. The beat lamps show the current beat with the accent in its own colour."
+          "title": "Accents",
+          "body": "Mark any beat of the bar as an accent, a soft beat or a silent beat."
         },
         {
-          "title": "Count and sharing",
-          "body": "The bar and beat counter stays readable while the click runs, and a share link carries the tempo, meter, accents, subdivision and sound to another device. Calibration is explained below, in Accuracy and limits."
+          "title": "Tap tempo",
+          "body": "Find the tempo by tapping the pad; the average and the spread are shown as you tap."
+        },
+        {
+          "title": "Latency check",
+          "body": "Measure your device's output latency and hear the click at the right moment."
         }
       ]
     },
     {
       "id": "how-to-practice",
       "title": "How to practise with it",
-      "body": "Practising with a click is a loop: set the number, listen, play, and only then make it harder. [The full guide to practising with a metronome](/practice-with-a-metronome/) takes it from the first click to a hard passage, one step at a time."
+      "body": "Practise in short chunks at a tempo you can hold, and raise it in steps of 5 or 10 BPM — the [beginner's practice guide](/practice-with-a-metronome/) has the routine."
+    },
+    {
+      "id": "accuracy",
+      "title": "How the click keeps time",
+      "body": "Every beat is scheduled ahead against the device's own clock with the [Web Audio API](https://www.w3.org/TR/webaudio/), and [how the click keeps time](/methodology/) measures the delay on your equipment."
+    },
+    {
+      "id": "time-signatures-and-subdivisions",
+      "title": "Time signatures and subdivisions",
+      "items": [
+        {
+          "title": "Time signatures",
+          "body": "Read how 4/4, 3/4, 6/8 and 7/8 are counted in [the time signatures guide](/time-signatures/)."
+        },
+        {
+          "title": "Subdivisions",
+          "body": "Hear what eighths, triplets, sixteenths and swing sound like in [the subdivisions guide](/subdivisions/)."
+        }
+      ]
     },
     {
       "id": "tempo-markings",
       "title": "Tempo markings and what they mean",
-      "body": "A word such as Allegro describes a character as well as a speed. No exact number can be read from it. The ranges below are rough. The [Wikipedia entry on tempo](https://en.wikipedia.org/wiki/Tempo) says they vary by composer and work.",
       "table": {
-        "caption": "Common tempo markings and their usual beats per minute ranges",
+        "caption": "Metronome markings and the BPM they usually stand for",
         "columns": [
           "Marking",
-          "What it means",
-          "Beats per minute"
+          "Beats per minute",
+          "What it sounds like"
         ],
         "rows": [
           {
             "cells": [
+              "Grave",
+              "under 40",
+              "Very slow and solemn"
+            ]
+          },
+          {
+            "cells": [
               "Largo",
-              "slow and broad",
-              "40 to 66"
-            ],
-            "status": "working",
-            "recordKey": "tempo-marking-largo",
-            "evidenceRefs": [
-              "ev_054"
-            ],
-            "observedAt": "2026-11-26",
-            "sourceUrl": "https://en.wikipedia.org/wiki/Tempo"
+              "40–60",
+              "Broad and slow"
+            ]
           },
           {
             "cells": [
               "Adagio",
-              "slow with expression",
-              "44 to 66"
-            ],
-            "status": "working",
-            "recordKey": "tempo-marking-adagio",
-            "evidenceRefs": [
-              "ev_054"
-            ],
-            "observedAt": "2026-11-26",
-            "sourceUrl": "https://en.wikipedia.org/wiki/Tempo"
+              "66–76",
+              "Calm and flowing"
+            ]
           },
           {
             "cells": [
               "Andante",
-              "at a walking pace",
-              "56 to 108"
-            ],
-            "status": "working",
-            "recordKey": "tempo-marking-andante",
-            "evidenceRefs": [
-              "ev_054"
-            ],
-            "observedAt": "2026-11-26",
-            "sourceUrl": "https://en.wikipedia.org/wiki/Tempo"
+              "76–108",
+              "Walking pace"
+            ]
           },
           {
             "cells": [
               "Moderato",
-              "at a moderate speed",
-              "108 to 120"
-            ],
-            "status": "working",
-            "recordKey": "tempo-marking-moderato",
-            "evidenceRefs": [
-              "ev_054"
-            ],
-            "observedAt": "2026-11-26",
-            "sourceUrl": "https://en.wikipedia.org/wiki/Tempo"
+              "108–120",
+              "Steady, at an ordinary pace"
+            ]
           },
           {
             "cells": [
               "Allegro",
-              "fast and bright",
-              "120 to 156"
-            ],
-            "status": "working",
-            "recordKey": "tempo-marking-allegro",
-            "evidenceRefs": [
-              "ev_054"
-            ],
-            "observedAt": "2026-11-26",
-            "sourceUrl": "https://en.wikipedia.org/wiki/Tempo"
+              "120–156",
+              "Fast and bright"
+            ]
+          },
+          {
+            "cells": [
+              "Vivace",
+              "156–176",
+              "Lively and quick"
+            ]
           },
           {
             "cells": [
               "Presto",
-              "very fast",
-              "168 to 200"
-            ],
-            "status": "working",
-            "recordKey": "tempo-marking-presto",
-            "evidenceRefs": [
-              "ev_054"
-            ],
-            "observedAt": "2026-11-26",
-            "sourceUrl": "https://en.wikipedia.org/wiki/Tempo"
+              "168–200",
+              "Very fast"
+            ]
+          },
+          {
+            "cells": [
+              "Prestissimo",
+              "over 200",
+              "As fast as the player can hold"
+            ]
           }
-        ],
-        "lastCheckedAt": "2026-11-26"
+        ]
       }
-    },
-    {
-      "id": "further-reading",
-      "title": "Further reading and practice resources",
-      "body": "These pages go deeper than a click can. They are not ours, but they are where the next step of practice lives.",
-      "items": [
-        {
-          "title": "Tempo markings",
-          "body": "The [Wikipedia entry on tempo](https://en.wikipedia.org/wiki/Tempo) explains how composers use words like Allegro and Presto, and why the same word can mean different speeds in different works."
-        },
-        {
-          "title": "Time signatures",
-          "body": "The [Wikipedia entry on time signatures](https://en.wikipedia.org/wiki/Time_signature) shows how the two numbers in 4/4 or 7/8 tell you how many beats fit in a bar and which note gets the beat."
-        },
-        {
-          "title": "The metronome",
-          "body": "The [Wikipedia entry on the metronome](https://en.wikipedia.org/wiki/Metronome) covers the history of the device and how musicians use it to build a steady pulse."
-        },
-        {
-          "title": "Web Audio API",
-          "body": "The [W3C Web Audio API specification](https://www.w3.org/TR/webaudio/) is the standard this tool uses to schedule clicks in your browser with sample-accurate timing."
-        }
-      ]
-    },
-    {
-      "id": "accuracy-and-limits",
-      "title": "Accuracy and limits",
-      "body": "Its timing is measured on the live build rather than promised: the table below records the delay measured on the checking device and the spread of the beat gaps. No single millisecond figure is claimed for every device, because output delay differs between them. [How the click is scheduled](/methodology/) covers the other side of the question.",
-      "items": [
-        {
-          "title": "Calibration measures your device",
-          "body": "Calibration reports the delay measured on your device and shifts the click schedule by that amount, so the sound arrives with the beat instead of after it. Headphones or another output need their own calibration."
-        },
-        {
-          "title": "A measurement, not a promise",
-          "body": "The number on screen describes your device on that day, with that pair of headphones. It is a reading, not a guarantee about the next session."
-        },
-        {
-          "title": "The click is scheduled, not fired by a timer",
-          "body": "Beats are scheduled ahead against the browser's audio clock rather than counted down. That keeps the pulse steady through a long session and through a slow tab."
-        },
-        {
-          "title": "What it does not do",
-          "body": "It plays a reference pulse, not music. It gives no instruction, medical or psychological advice, and browser audio can pause when you switch apps or lock the screen."
-        },
-        {
-          "title": "Free, and free of the usual strings",
-          "body": "Every control described above is free, with no account, no ads and no sign-up. The site stores nothing in your browser between visits."
-        },
-        {
-          "title": "Tell us when a reading looks wrong",
-          "body": "If the tempo you read does not match what you hear, [send us a note](/contact/) with the BPM and the spread you saw."
-        }
-      ]
     }
   ],
   "faq": [
     {
       "question": "What is a metronome?",
-      "answer": "A metronome is a device that keeps a steady pulse, marked as a fixed number of beats per minute. It does not play the music: it gives you the grid to practise against, and this one does it in your browser with no install."
+      "answer": "A metronome is a tool that produces a steady pulse at a set tempo. Musicians use it to keep time while practising, and to drill difficult passages at a tempo they can actually manage. This one runs in your browser: set the tempo, press Start, and the click plays at that speed."
     },
     {
       "question": "What is the difference between a metronome and a click track?",
-      "answer": "They are the same thing. A click track is the recording or sound of a metronome used in a recording studio, and it marks the same beats per minute this page plays."
+      "answer": "A click track is usually a fixed recording played underneath a performance. A metronome is interactive: you can change the tempo, the meter, the accents and the subdivisions while it runs, and tap to find a tempo you only half know. That is what makes it a practice tool rather than a backing track."
     },
     {
       "question": "What does the lower number in the time signature mean?",
-      "answer": "It is the note value that counts as one beat. In 4/4 that is a quarter note, so the click lands on every quarter note. In 6/8 the click lands on every eighth note, and the grouping field is what tells you where the 3+3 sits."
+      "answer": "The lower number tells you which note value gets the beat: 4 means a quarter note is the beat, 8 means an eighth note is the beat. The upper number tells you how many of those beats make a bar. This metronome lets you set both, so you can practise in 4/4, 3/4, 6/8 or any meter you like."
     }
   ],
   "closing": {
-    "line": "The click is waiting at the top of the page, set to the tempo you chose.",
-    "action": "Start the click"
-  },
-  "schema": {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "SoftwareApplication",
-        "@id": "https://site.example/#app",
-        "name": "Metronome",
-        "url": "https://site.example/",
-        "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Any modern browser",
-        "description": "A free browser metronome with a 10 to 1000 BPM tempo, any time signature, per-beat accent, normal, soft and silent states, subdivisions, audio latency calibration and shareable practice links.",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        }
-      },
-      {
-        "@type": "WebSite",
-        "@id": "https://site.example/#website",
-        "name": "Metronome",
-        "url": "https://site.example/",
-        "publisher": {
-          "@id": "https://site.example/#organization"
-        }
-      },
-      {
-        "@type": "Organization",
-        "@id": "https://site.example/#organization",
-        "name": "Metronome",
-        "url": "https://site.example/"
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://site.example/#breadcrumb",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Metronome",
-            "item": "https://site.example/"
-          }
-        ]
-      }
-    ]
+    "line": "The click is waiting at your tempo — 10 to 1000 BPM, in your browser.",
+    "action": "Start the metronome"
   }
 }

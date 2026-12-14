@@ -1,4 +1,4 @@
-// Accounts + Waffo subscription checkout for metronomeonline.biz.
+// Accounts + Waffo subscription checkout.
 //
 // Adapted from the Video to Audio backend (Google OAuth + HMAC session,
 // Waffo dual-mode test/prod with owner-only test checkout, verified
@@ -16,10 +16,7 @@
 // Waffo key/setup, checkout answers store_not_ready and the pricing cards
 // say payments are being activated. Nothing pretends to work.
 
-const SITE_ORIGIN = "https://metronomeonline.biz";
 const PRICING_PATH = "/pricing/";
-const WAFFO_SUCCESS_URL = `${SITE_ORIGIN}/pricing/?waffo_success=1`;
-const WAFFO_WEBHOOK_URL = `${SITE_ORIGIN}/api/waffo/webhook`;
 const WAFFO_OWNER = "yufe99@gmail.com";
 
 // Pricing contract: Free metronome, Practice $3.99/mo or $39.99/yr,
@@ -294,6 +291,9 @@ async function waffoAdminSetup(request, env, url, db) {
   if (!session) return json({ error: "not_signed_in" }, 401);
   if (session.email.toLowerCase() !== WAFFO_OWNER) return json({ error: "forbidden" }, 403);
   const mode = waffoMode(env);
+  const siteOrigin = url.origin;
+  const successUrl = `${siteOrigin}/pricing/?waffo_success=1`;
+  const webhookUrl = `${siteOrigin}/api/waffo/webhook`;
   if (!waffoConfigured(env)) return json({ ok: false, error: "waffo_not_configured", environment: mode.environment, hint: `Set ${mode.privateKeyName} secret (${mode.environment} key) on the Worker first.` }, 503);
   const existing = (await kvGet(db, mode.setupKey).catch(() => null)) || {};
   const storeId = url.searchParams.get("storeId") || mode.storeId || existing.store_id || null;
@@ -305,7 +305,7 @@ async function waffoAdminSetup(request, env, url, db) {
     const created = await waffoPost(env, "/v1/actions/subscription-product/create-product", {
       storeId, name: mode.test ? `${plan.name} (test)` : plan.name, billingPeriod: plan.billingPeriod,
       prices: { USD: { amount: plan.amount, taxCategory: "saas" } },
-      successUrl: WAFFO_SUCCESS_URL,
+      successUrl,
     });
     const d = unwrap(created.data); const product = (d && (d.product || d)) || {};
     if (created.status >= 300 || !product.id) return json({ ok: false, step: `create_${planKey}`, http_status: created.status, response: created.data }, 502);
@@ -316,7 +316,7 @@ async function waffoAdminSetup(request, env, url, db) {
   let webhookRegistered = Boolean(existing.webhook_registered && existing.store_id === storeId && existing.webhook_events_v === 2);
   if (!webhookRegistered) {
     const hook = await waffoPost(env, "/v1/actions/store/add-webhook", {
-      storeId, channel: "http", url: WAFFO_WEBHOOK_URL, events: WAFFO_WEBHOOK_EVENTS, testMode: mode.test,
+      storeId, channel: "http", url: webhookUrl, events: WAFFO_WEBHOOK_EVENTS, testMode: mode.test,
     });
     if (hook.status >= 300) return json({ ok: false, step: "add_webhook", http_status: hook.status, response: hook.data }, 502);
     webhookRegistered = true;
@@ -324,7 +324,7 @@ async function waffoAdminSetup(request, env, url, db) {
   const setup = {
     store_id: storeId, products,
     ready: Object.keys(WAFFO_PRODUCTS).every((k) => products[k]),
-    webhook_url: WAFFO_WEBHOOK_URL, webhook_registered: webhookRegistered,
+    webhook_url: webhookUrl, webhook_registered: webhookRegistered,
     webhook_events_v: 2, webhook_events: WAFFO_WEBHOOK_EVENTS,
     environment: mode.environment, test_mode: mode.test, at: new Date().toISOString(),
   };
