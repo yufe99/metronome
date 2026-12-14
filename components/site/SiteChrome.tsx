@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "../../lib/site-config";
+import AccountButton from "./AccountButton";
 
 /**
  * The shared chrome of the site. The header renders `config.nav` as its one
@@ -78,6 +79,7 @@ export function SiteHeader({
         <a className="header-action" href="/tap-tempo/">
           Tap tempo
         </a>
+        <AccountButton />
         <details className="menu-toggle">
           <summary className="btn btn--small">Menu</summary>
           <div className="mobile-nav">

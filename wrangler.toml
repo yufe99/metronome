@@ -21,6 +21,8 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://shipsite-site-prj-389b5c96-929-metronome.yufe99.workers.dev"
 SHIPSITE_ENVIRONMENT = "production"
+WAFFO_MERCHANT_ID = "MER_1FmIzFuGH5GGo16tUZn9sS"
+WAFFO_ENVIRONMENT = "test"
 
 [env.preview]
 name = "shipsite-site-prj-389b5c96-929-metronome-preview"
@@ -46,6 +48,8 @@ binding = "CF_VERSION_METADATA"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://shipsite-site-prj-389b5c96-929-metronome-preview.yufe99.workers.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+WAFFO_MERCHANT_ID = "MER_1FmIzFuGH5GGo16tUZn9sS"
+WAFFO_ENVIRONMENT = "test"
 
 [env.production]
 name = "shipsite-site-prj-389b5c96-929-metronome"
@@ -71,3 +75,5 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://shipsite-site-prj-389b5c96-929-metronome.yufe99.workers.dev"
 SHIPSITE_ENVIRONMENT = "production"
+WAFFO_MERCHANT_ID = "MER_1FmIzFuGH5GGo16tUZn9sS"
+WAFFO_ENVIRONMENT = "test"

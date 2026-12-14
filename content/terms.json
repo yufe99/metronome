@@ -22,7 +22,7 @@
         },
         {
           "title": "Free and open",
-          "body": "There is no account, no sign-up and no advertising. The core metronome is available to anyone who can open the page."
+          "body": "The free metronome needs no account and carries no advertising. Practice and Studio plans use a Google account so saved practices and recordings follow you across devices."
         },
         {
           "title": "Your device does the work",
@@ -37,10 +37,10 @@
     {
       "id": "your-account",
       "title": "Your account",
-      "body": "The free metronome needs no account. If a paid plan is ever offered, the plan's page will say plainly what an account is used for and what it stores.",
+      "body": "The free metronome needs no account. Paid plans (Practice $3.99/month or $39.99/year; Studio $5.99/month or $59.99/year) renew each period until cancelled; write to hello@metronomeonline.biz to cancel and the plan stays active until the paid period ends.",
       "items": [
         {
-          "title": "No account today",
+          "title": "Your account",
           "body": "There is no registration, no password and no profile. Nothing about you is attached to your use of the metronome."
         },
         {
@@ -71,7 +71,7 @@
     {
       "id": "limits-and-termination",
       "title": "Limits and ending the service",
-      "body": "The site is offered as it is. Because it has no accounts and no stored data, ending the service mostly means closing the page.",
+      "body": "The site is offered as it is. If the service ends, paid plans stop renewing and unused yearly months are refunded under the refund policy.",
       "items": [
         {
           "title": "No warranty",

@@ -6,8 +6,6 @@ export interface PlanTier {
   name: string;
   billing_period: "none" | "month" | "year";
   price_usd: number;
-  first_payment_usd: number | null;
-  intro_ends_at: string | null;
   limits: {
     saved_practices: number;
     recordings_per_month: number;
@@ -18,20 +16,11 @@ export interface PlanTier {
 
 /**
  * The tiers come from one file, so the pricing page, the API and the Worker
- * never tell a visitor two different numbers. The monthly Practice tier
- * carries the new-customer first-month price and the single date the offer
- * ends on; every page that shows a countdown reads that same date.
+ * never tell a visitor two different numbers. Monthly and yearly are
+ * separate cards shown side by side; yearly carries larger allowances.
  */
-export const PLAN_TIERS: PlanTier[] = (raw as unknown as PlanTier[]).map((tier) => ({
-  ...tier,
-  first_payment_usd: tier.first_payment_usd ?? null,
-  intro_ends_at: tier.intro_ends_at ?? null,
-}));
+export const PLAN_TIERS: PlanTier[] = raw as unknown as PlanTier[];
 
 export function planTier(id: string): PlanTier | undefined {
   return PLAN_TIERS.find((tier) => tier.id === id);
 }
-
-/** The one date the new-customer offer ends on. */
-export const INTRO_OFFER_ENDS_AT =
-  PLAN_TIERS.find((tier) => tier.first_payment_usd !== null)?.intro_ends_at ?? null;

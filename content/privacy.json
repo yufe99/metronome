@@ -25,7 +25,7 @@
           "body": "Tap readings and the latency offset you measure are computed and shown on screen. They are not uploaded, and they are not kept after the page closes."
         },
         {
-          "title": "No account, no profile",
+          "title": "Accounts and profiles",
           "body": "The free metronome asks for no name, no email and no password, so there is no profile to build and nothing to sign in to."
         }
       ]
@@ -33,7 +33,7 @@
     {
       "id": "what-the-server-keeps",
       "title": "What the server keeps",
-      "body": "Only one thing reaches the server: a message you send from the contact form. The rest of the site is static files.",
+      "body": "Contact-form messages, and — for signed-in Practice and Studio accounts — your Google account email, name and picture, your plan and expiry, saved practices, and Studio recordings. The free metronome stores nothing about your practice.",
       "items": [
         {
           "title": "Contact messages",
@@ -52,11 +52,11 @@
     {
       "id": "payments-and-deletion",
       "title": "Payments, and deleting your data",
-      "body": "No plan is on sale at the moment, so no card details are ever entered on this site. When a paid plan opens, the payment page is handled by the payment provider and no card number reaches the site's servers.",
+      "body": "Checkout is hosted by our payment processor (Waffo); card details never reach this site's servers. We keep your plan, expiry and order record so the entitlement can be applied. To delete your account data, write to hello@metronomeonline.biz.",
       "items": [
         {
           "title": "No payment data here",
-          "body": "Until a paid plan is on sale, the site takes no payments and stores no card details, receipts or invoices."
+          "body": "Checkout is hosted by Waffo; no card number reaches this site's servers."
         },
         {
           "title": "Asking us to delete your message",
