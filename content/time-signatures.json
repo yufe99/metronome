@@ -121,7 +121,7 @@
     {
       "id": "four-four",
       "title": "4/4: the bar you can walk in",
-      "body": "Four quarter-note beats to the bar, counted one, two, three, four. Almost all popular music, all hymnals and most of the repertoire you meet first sit in 4/4, which makes it the meter to make automatic. The click marks four beats and the accent falls on the first, so a four-bar phrase is easy to hear as a shape: strong, weak, weak, weak. Practise at 60 BPM with the bar count spoken aloud — one, two, three, four — then drop the voice and keep the count in your head.",
+      "body": "Almost all popular music, all hymnals and most of the repertoire you meet first sit in 4/4, which makes it the meter to make automatic. The click marks four beats and the accent falls on the first, so a four-bar phrase is easy to hear as a shape: strong, weak, weak, weak. Practise at 60 BPM with the bar count spoken aloud — one, two, three, four — then drop the voice and keep the count in your head.",
       "items": [
         {
           "title": "The backbeat",
@@ -215,7 +215,7 @@
   "faq": [
     {
       "question": "What does the bottom number in a time signature mean?",
-      "answer": "It says which note value counts as one beat: 4 means a quarter note, 8 an eighth note, 2 a half note. It does not change the speed of the click."
+      "answer": "It is set by the meter preset beside the tempo and holds for the whole session; it does not change the speed of the click."
     },
     {
       "question": "Why does 7/8 feel uneven?",
