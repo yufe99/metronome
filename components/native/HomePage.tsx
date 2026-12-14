@@ -56,7 +56,7 @@ export default function HomePage({
         <FaqView faq={page.faq} />
 
         {page.closing ? (
-          <section className="closing">
+          <section className="section closing">
             <div className="container">
               <p className="closing__line"><InlineText text={page.closing.line} /></p>
               <a className="btn btn--primary" href="#metronome-instrument">{page.closing.action}</a>
