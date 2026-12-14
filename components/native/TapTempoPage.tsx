@@ -42,6 +42,8 @@ export default function TapTempoPage({
               <a href="/practice-with-a-metronome/">the full guide to practising
               with a metronome</a> takes the reading from the first click to a
               hard passage, and{" "}
+              <a href="/bpm-to-ms/">the BPM to MS converter</a> turns that tempo
+              into how long each beat lasts in milliseconds, and{" "}
               <a href="/time-signatures/">the time signatures page</a> shows how
               the meter counts once the tempo is set.
             </p>

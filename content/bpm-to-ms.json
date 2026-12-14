@@ -1,0 +1,193 @@
+{
+  "title": "BPM to MS Calculator: Beats per Minute to Milliseconds",
+  "description": "Convert BPM to milliseconds: see how long one beat, dotted and triplet values last at 60–240 BPM, and why ms per beat matters for audio latency.",
+  "h1": "BPM to MS Calculator: How Long Is One Beat in Milliseconds?",
+  "heroText": "Enter a BPM and see how long one beat, its dotted and triplet values last in milliseconds — and why that number matters when your device delays the click by a few milliseconds.",
+  "ctas": [
+    {
+      "label": "Open the metronome",
+      "href": "/"
+    },
+    {
+      "label": "Convert BPM to MS",
+      "href": "/bpm-to-ms/#converter",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "one-beat-in-milliseconds",
+      "title": "One beat in milliseconds",
+      "body": "The conversion is one division: one beat lasts 60,000 ÷ BPM milliseconds. A slower tempo means a longer beat; a faster tempo means a shorter one. The worked examples below show the shape of it, and the converter further down does the same division for any BPM you enter.",
+      "items": [
+        {
+          "title": "60 BPM",
+          "body": "One beat lasts 1000 ms."
+        },
+        {
+          "title": "120 BPM",
+          "body": "One beat lasts 500 ms."
+        },
+        {
+          "title": "240 BPM",
+          "body": "One beat lasts 250 ms."
+        }
+      ]
+    },
+    {
+      "id": "converter",
+      "title": "The BPM to MS converter",
+      "body": "Enter a BPM and the converter returns how long one beat lasts at that tempo, along with its dotted and triplet values. It runs on the same timing engine as the metronome, so the numbers match what the click does when you start it.",
+      "items": [
+        {
+          "title": "Straight beat",
+          "body": "The length of one beat at the BPM you enter — the base value every other figure comes from."
+        },
+        {
+          "title": "Dotted value",
+          "body": "The beat length extended for dotted rhythms, at the same tempo."
+        },
+        {
+          "title": "Triplet value",
+          "body": "The beat length split for subdivisions played in threes, at the same tempo."
+        }
+      ]
+    },
+    {
+      "id": "common-tempo-table",
+      "title": "Common practice tempos",
+      "body": "Practice tempos cluster where they do because the beat lengths feel workable for hands and feet. Each value below is rounded to the nearest millisecond. 120 BPM is one of the most common practice tempos — open the [120 BPM metronome](/120-bpm-metronome/) to hear it.",
+      "items": [
+        {
+          "title": "60 BPM",
+          "body": "Straight 1000 ms · dotted 1500 ms · triplet 333 ms"
+        },
+        {
+          "title": "70 BPM",
+          "body": "Straight 857 ms · dotted 1286 ms · triplet 286 ms"
+        },
+        {
+          "title": "80 BPM",
+          "body": "Straight 750 ms · dotted 1125 ms · triplet 250 ms"
+        },
+        {
+          "title": "90 BPM",
+          "body": "Straight 667 ms · dotted 1000 ms · triplet 222 ms"
+        },
+        {
+          "title": "100 BPM",
+          "body": "Straight 600 ms · dotted 900 ms · triplet 200 ms"
+        },
+        {
+          "title": "120 BPM",
+          "body": "Straight 500 ms · dotted 750 ms · triplet 167 ms"
+        },
+        {
+          "title": "140 BPM",
+          "body": "Straight 429 ms · dotted 643 ms · triplet 143 ms"
+        },
+        {
+          "title": "160 BPM",
+          "body": "Straight 375 ms · dotted 563 ms · triplet 125 ms"
+        },
+        {
+          "title": "180 BPM",
+          "body": "Straight 333 ms · dotted 500 ms · triplet 111 ms"
+        },
+        {
+          "title": "200 BPM",
+          "body": "Straight 300 ms · dotted 450 ms · triplet 100 ms"
+        },
+        {
+          "title": "240 BPM",
+          "body": "Straight 250 ms · dotted 375 ms · triplet 83 ms"
+        }
+      ]
+    },
+    {
+      "id": "dotted-and-triplet-values",
+      "title": "Where the dotted and triplet values come from",
+      "body": "The two extra columns are simple derivations of the straight beat:",
+      "items": [
+        {
+          "title": "Dotted = straight × 1.5",
+          "body": "A dotted note lasts half again as long as the plain note. A dotted quarter at 120 BPM lasts 750 ms."
+        },
+        {
+          "title": "Triplet = straight ￷ 3",
+          "body": "A triplet fits three notes in the time of two, so each one is a third of the plain value. A triplet eighth at 120 BPM lasts about 167 ms."
+        },
+        {
+          "title": "Why the triplet column matches a triplet eighth",
+          "body": "A triplet eighth is exactly one beat ÷ 3, which is why the triplet column in the table shows the length of a triplet eighth note."
+        }
+      ]
+    },
+    {
+      "id": "why-milliseconds-matter",
+      "title": "Why musicians need milliseconds",
+      "body": "BPM tells you the rate, but milliseconds tell you what a timing error costs. Your device delays sound on the way out — a few milliseconds between the moment a beat is scheduled and the moment it reaches your ears. Knowing how long one beat lasts turns that delay into a share of the beat, so you can tell how far off the click really is.",
+      "items": [
+        {
+          "title": "A fixed delay shifts the click, not the tempo",
+          "body": "Latency moves every click by the same amount, so the spacing between beats stays even even though what you hear arrives late."
+        },
+        {
+          "title": "The same delay matters differently at different tempos",
+          "body": "A few milliseconds is a small share of a long beat and a larger share of a short one — which is why fast passages feel harder to stay with."
+        }
+      ]
+    },
+    {
+      "id": "check-your-own-delay",
+      "title": "Check your own output delay",
+      "body": "You do not have to take the delay on faith. Open the metronome, tap along with the click, and the tool measures your device's output delay and shifts the click so it lands with what you hear. The [methodology page](/methodology/) walks through the measurement step by step.",
+      "items": [
+        {
+          "title": "Open the metronome and start the click",
+          "body": "Set it to the tempo you practice at."
+        },
+        {
+          "title": "Tap along with what you hear",
+          "body": "Let the tool compare your taps with the scheduled beats."
+        },
+        {
+          "title": "Let the tool shift the click",
+          "body": "The measured delay is applied so the sound lands where the beat belongs."
+        }
+      ]
+    },
+    {
+      "id": "find-your-tempo-first",
+      "title": "Don't know your tempo yet?",
+      "body": "If you have no tempo in mind yet, find one before you convert anything: tap a steady pulse in the [tap tempo tool](/tap-tempo/) and it reports the BPM — then bring that number here and see what the beat lengths are.",
+      "items": [
+        {
+          "title": "Tap, don't guess",
+          "body": "A tapped pulse gives the converter a real tempo instead of a round number you picked."
+        }
+      ]
+    },
+    {
+      "id": "practice-plan",
+      "title": "A practice plan that uses the numbers",
+      "body": "Once you know your tempo, build the routine around it: start 20 BPM below the speed you can play cleanly and raise the click in small steps as the passage settles. The [practice-with-a-metronome guide](/practice-with-a-metronome/) has the full routine.",
+      "items": [
+        {
+          "title": "Start below your clean speed",
+          "body": "The converter shows how much longer each beat is at the slower start."
+        },
+        {
+          "title": "Raise in small steps",
+          "body": "Check each new tempo in the converter so you know what the shorter beat asks of you."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the metronome show milliseconds too?",
+      "answer": "Yes. Alongside the tempo name the metronome shows how long one beat lasts in milliseconds, so you can read the same figure the converter returns without doing the division yourself."
+    }
+  ]
+}

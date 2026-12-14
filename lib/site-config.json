@@ -306,6 +306,17 @@
       "navLabel": "120 BPM",
       "lastModified": "2026-12-13",
       "canonical": "/120-bpm-metronome/"
+    },
+    {
+      "path": "/bpm-to-ms/",
+      "contentKey": "bpm-to-ms",
+      "role": "tool_adjacent",
+      "title": "BPM to MS Calculator: Beats per Minute to Milliseconds",
+      "description": "Convert BPM to milliseconds: see how long one beat, dotted and triplet values last at 60–240 BPM, and why ms per beat matters for audio latency.",
+      "index": true,
+      "navLabel": "BPM to MS",
+      "lastModified": "2026-12-14",
+      "canonical": "/bpm-to-ms/"
     }
   ],
   "nav": [
@@ -324,6 +335,10 @@
     {
       "label": "120 BPM",
       "href": "/120-bpm-metronome/"
+    },
+    {
+      "label": "BPM to MS",
+      "href": "/bpm-to-ms/"
     },
     {
       "label": "Accuracy",
@@ -349,6 +364,10 @@
         {
           "label": "120 BPM",
           "href": "/120-bpm-metronome/"
+        },
+        {
+          "label": "BPM to MS",
+          "href": "/bpm-to-ms/"
         },
         {
           "label": "About",
@@ -1857,6 +1876,10 @@
         {
           "label": "120 BPM",
           "href": "/120-bpm-metronome/"
+        },
+        {
+          "label": "BPM to MS",
+          "href": "/bpm-to-ms/"
         },
         {
           "label": "About",

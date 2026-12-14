@@ -13,6 +13,7 @@ import PricingPage from "./PricingPage";
 import PrivacyPage from "./PrivacyPage";
 import RefundPolicyPage from "./RefundPolicyPage";
 import TapTempoPage from "./TapTempoPage";
+import BpmToMsPage from "./BpmToMsPage";
 import PresetMetronomePage from "./PresetMetronomePage";
 import TermsPage from "./TermsPage";
 
@@ -37,6 +38,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/refund-policy/": RefundPolicyPage,
   "/subdivisions/": GuidePage,
   "/tap-tempo/": TapTempoPage,
+  "/bpm-to-ms/": BpmToMsPage,
   "/120-bpm-metronome/": PresetMetronomePage,
   "/terms/": TermsPage,
   "/time-signatures/": GuidePage,
