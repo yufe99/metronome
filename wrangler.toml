@@ -77,3 +77,5 @@ NEXT_PUBLIC_SITE_URL = "https://shipsite-site-prj-389b5c96-929-metronome.yufe99.
 SHIPSITE_ENVIRONMENT = "production"
 WAFFO_MERCHANT_ID = "MER_1FmIzFuGH5GGo16tUZn9sS"
 WAFFO_ENVIRONMENT = "test"
+GOOGLE_CLIENT_ID = "1001028322938-25bc0sccqul9invfnbflahisopdepd41.apps.googleusercontent.com"
+WAFFO_TEST_STORE_ID = "STO_4mEjEzbhyh54kU4yDFwaBc"
