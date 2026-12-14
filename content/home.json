@@ -54,7 +54,7 @@
     {
       "id": "accuracy",
       "title": "How the click keeps time",
-      "body": "Every beat is scheduled ahead against the device's own clock, and [how the click keeps time](/methodology/) measures the delay on your equipment."
+      "body": "Every beat is scheduled ahead against the device's own clock with the [Web Audio API](https://www.w3.org/TR/webaudio/), and [how the click keeps time](/methodology/) measures the delay on your equipment."
     },
     {
       "id": "time-signatures-and-subdivisions",

@@ -37,7 +37,7 @@
     {
       "id": "the-four",
       "title": "What the four subdivisions are, and how to count them",
-      "body": "Each subdivision splits the beat a different way, and each one counts differently. The table is the practical part: what you hear, what it counts, and the tempo range where it is a help rather than a wall.",
+      "body": "Each subdivision splits the beat a different way, and each one counts differently — a triplet is a [tuplet](https://en.wikipedia.org/wiki/Tuplet), three notes in the time of two. The table is the practical part: what you hear, what it counts, and the tempo range where it is a help rather than a wall.",
       "table": {
         "caption": "Subdivisions in the free metronome",
         "columns": [
