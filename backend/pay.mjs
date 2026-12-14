@@ -239,9 +239,12 @@ function waffoMode(env) {
   const test = String(env.WAFFO_ENVIRONMENT || "test").trim().toLowerCase() !== "prod";
   return {
     test, environment: test ? "test" : "prod",
-    privateKey: test ? env.WAFFO_TEST_PRIVATE_KEY : env.WAFFO_PRIVATE_KEY,
+    // Test mode falls back to the prod-named vars: the dashboard paste flow
+    // filled WAFFO_PRIVATE_KEY/WAFFO_STORE_ID with the test key/store.
+    // Replace both with prod values before switching WAFFO_ENVIRONMENT=prod.
+    privateKey: test ? (env.WAFFO_TEST_PRIVATE_KEY || env.WAFFO_PRIVATE_KEY) : env.WAFFO_PRIVATE_KEY,
     privateKeyName: test ? "WAFFO_TEST_PRIVATE_KEY" : "WAFFO_PRIVATE_KEY",
-    storeId: test ? env.WAFFO_TEST_STORE_ID : env.WAFFO_STORE_ID,
+    storeId: test ? (env.WAFFO_TEST_STORE_ID || env.WAFFO_STORE_ID) : env.WAFFO_STORE_ID,
     storeIdName: test ? "WAFFO_TEST_STORE_ID" : "WAFFO_STORE_ID",
     setupKey: test ? "waffo:setup-test" : "waffo:setup-live",
   };
