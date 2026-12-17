@@ -1,8 +1,8 @@
 {
   "title": "Terms of Use — Metronome",
-  "description": "The rules for using Metronome: what the service does, what an account is for, and how paid plans, renewal and billing work.",
+  "description": "The rules for using Metronome: what the service does, what an account is for, and and the planned paid plans (coming soon).",
   "h1": "Terms of Use",
-  "heroText": "Metronome is an independent site run by its owner. These terms cover the metronome itself, the account a paid plan needs, and the billing behind it.",
+  "heroText": "Metronome is an independent site run by its owner. These terms cover the metronome itself, and the planned paid plans, which are coming soon and not yet on sale.",
   "ctas": [
     {
       "label": "Open the metronome",
@@ -22,7 +22,7 @@
         },
         {
           "title": "Free and open",
-          "body": "The free metronome needs no account and carries no advertising. Practice and Studio plans use a Google account so saved practices and recordings follow you across devices."
+          "body": "The free metronome needs no account and carries no advertising. Paid Practice and Studio plans are planned (coming soon) and are not yet available; there is currently no sign-in and no checkout on this site."
         },
         {
           "title": "Your device does the work",
@@ -37,7 +37,7 @@
     {
       "id": "your-account",
       "title": "Your account",
-      "body": "The free metronome needs no account. Paid plans (Practice $3.99/month or $39.99/year; Studio $5.99/month or $59.99/year) renew each period until cancelled; write to hello@metronomeonline.biz to cancel and the plan stays active until the paid period ends.",
+      "body": "The free metronome needs no account. Paid plans (Practice $3.99/month or $39.99/year; Studio $5.99/month or $59.99/year) are planned and coming soon; they are not yet on sale, so there is nothing to buy, renew or cancel today.",
       "items": [
         {
           "title": "Your account",
@@ -71,7 +71,7 @@
     {
       "id": "limits-and-termination",
       "title": "Limits and ending the service",
-      "body": "The site is offered as it is. If the service ends, paid plans stop renewing and unused yearly months are refunded under the refund policy.",
+      "body": "The site is offered as it is. If the service ends, the page will say so plainly.",
       "items": [
         {
           "title": "No warranty",

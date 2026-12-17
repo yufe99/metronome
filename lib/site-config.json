@@ -1892,14 +1892,14 @@
   "freeFirstLaunch": {
     "reason": "owner_chose",
     "deferred": [
-      "google_sign_in",
-      "live_payment_keys"
+      "google_sign_in"
     ]
   },
   "analyticsTags": {
     "ga4": "G-5QMRQ0MF5Q",
     "clarity": "zlidyv0tmd",
     "cloudflare": "e813c4f62e584157b06c85d2816b533a",
+    "gtm": "GTM-T4K2WZGJ",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "metronomeonline.biz"

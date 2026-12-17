@@ -106,11 +106,11 @@ const EN: UiStrings = {
   "tool.timbre.5": "Digital beep",
 
   "pricing.ctaFree": "Open the free metronome",
-  "pricing.ctaPractice": "Upgrade to Practice",
-  "pricing.ctaStudio": "Upgrade to Studio",
+  "pricing.ctaPractice": "Practice — coming soon",
+  "pricing.ctaStudio": "Studio — coming soon",
   "pricing.notForSale": "Not on sale yet.",
   "pricing.refundLine":
-    "Cancel any time from the billing portal that took the payment; the plan stays active until the period you paid for ends. Refunds and cancellations are set out on the refund policy page.",
+    "Paid plans are coming soon and not yet on sale; when they open, cancellation and refunds will follow the refund policy page.",
   "pricing.resultsLine":
     "Real results in the last 7 days: {n} metronome runs ended with a click.",
 };

@@ -1,8 +1,8 @@
 {
   "title": "Privacy Policy — Metronome",
-  "description": "What Metronome stores in your browser, what a paid account keeps on the server, and how to ask for a copy or deletion of your data.",
+  "description": "What Metronome stores in your browser, and what the planned paid accounts (coming soon) would keep, and how to ask for a copy or deletion of your data.",
   "h1": "Privacy Policy",
-  "heroText": "The metronome runs in your browser, and the server only holds what an account needs. Here is exactly what is kept, where it is kept, and how to have it removed.",
+  "heroText": "The metronome runs in your browser, and there are currently no accounts — paid plans are planned (coming soon) and not yet available. Here is exactly what is kept, where it is kept, and how to have it removed.",
   "ctas": [
     {
       "label": "Open the metronome",
@@ -33,7 +33,7 @@
     {
       "id": "what-the-server-keeps",
       "title": "What the server keeps",
-      "body": "Contact-form messages, and — for signed-in Practice and Studio accounts — your Google account email, name and picture, your plan and expiry, saved practices, and Studio recordings. The free metronome stores nothing about your practice.",
+      "body": "Only contact-form messages. Paid Practice and Studio plans are planned (coming soon) and not yet available, so there is no sign-in and no account data is collected. The free metronome stores nothing about your practice.",
       "items": [
         {
           "title": "Contact messages",
@@ -52,11 +52,11 @@
     {
       "id": "payments-and-deletion",
       "title": "Payments, and deleting your data",
-      "body": "Checkout is hosted by our payment processor (Waffo); card details never reach this site's servers. We keep your plan, expiry and order record so the entitlement can be applied. To delete your account data, write to hello@metronomeonline.biz.",
+      "body": "Paid plans are planned (coming soon) and not yet on sale, so no checkout runs and no payment or account data is collected today. When plans open, checkout will be hosted by our payment processor and this page will be updated first.",
       "items": [
         {
           "title": "No payment data here",
-          "body": "Checkout is hosted by Waffo; no card number reaches this site's servers."
+          "body": "No checkout is live today; when paid plans open, checkout will be hosted by our payment processor and no card number will reach this site's servers."
         },
         {
           "title": "Asking us to delete your message",
