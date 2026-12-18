@@ -1,6 +1,6 @@
 {
   "title": "Metronome Pricing — Free, Practice and Studio Plans",
-  "description": "Metronome pricing: the metronome in your browser is free. Practice and Studio plans are coming soon — compare their planned limits and prices.",
+  "description": "Metronome pricing: the metronome in your browser is free. Practice and Studio plans add saved practices and recordings — compare their limits and prices.",
   "h1": "Metronome pricing: free, Practice and Studio",
   "heroText": "Two paid plans sit on top of a free metronome you can use right now. One is for players who want their setups back on every visit; the other is for players who record takes. If the tempo of a piece is still unknown, [find it by tapping](/tap-tempo/) first.",
   "ctas": [
@@ -10,14 +10,14 @@
       "primary": false
     },
     {
-      "label": "Practice — coming soon",
+      "label": "Upgrade to Practice — from $3.99/month",
       "href": "#plans",
       "primary": true,
       "action": "link",
       "product": "practice"
     },
     {
-      "label": "Studio — coming soon",
+      "label": "Upgrade to Studio — from $5.99/month",
       "href": "#plans",
       "primary": false,
       "action": "link",
@@ -28,7 +28,7 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "The metronome itself is free and needs no account. Practice and Studio are planned paid plans, coming soon and not yet on sale — all five cards are below with every planned price visible. There is currently no sign-in and no checkout; the free metronome needs neither.",
+      "body": "The metronome itself is free and needs no account. Practice and Studio are paid plans — all five cards are below with every price visible. Sign in with Google and check out securely; the free metronome needs neither.",
       "items": [
         {
           "title": "Practice — for players who practise the same setups weekly",
@@ -43,7 +43,7 @@
     {
       "id": "billing",
       "title": "Monthly or Yearly",
-      "body": "Both planned paid plans will be billed monthly or yearly when they open. The yearly card costs less per month and carries larger allowances; both prices are on the cards above.",
+      "body": "Both paid plans are billed monthly or yearly. The yearly card costs less per month and carries larger allowances; both prices are on the cards above.",
       "items": [
         {
           "title": "Monthly",
@@ -109,7 +109,7 @@
     {
       "id": "refunds-and-cancellations",
       "title": "Refunds and cancellations",
-      "body": "When plans open, you will be able to cancel any time by writing to hello@metronomeonline.biz; the renewal will stop and the plan will stay active until the period you paid for ends. The refund policy page sets out exactly what is refunded and how quickly."
+      "body": "You can cancel any time by writing to hello@metronomeonline.biz; the renewal stops and the plan stays active until the period you paid for ends. The refund policy page sets out exactly what is refunded and how quickly."
     },
     {
       "id": "checkout",
@@ -120,27 +120,27 @@
   "faq": [
     {
       "question": "Is the metronome really free?",
-      "answer": "Yes. Every control on the free page works without an account, and there is no ad and no sign-up wall. The planned paid plans will add saved practices, recordings and library space on top of it. The [metronome](https://en.wikipedia.org/wiki/Metronome) it plays is the same one musicians have used for two hundred years."
+      "answer": "Yes. Every control on the free page works without an account, and there is no ad and no sign-up wall. The paid plans add saved practices, recordings and library space on top of it. The [metronome](https://en.wikipedia.org/wiki/Metronome) it plays is the same one musicians have used for two hundred years."
     },
     {
       "question": "How do I upgrade?",
-      "answer": "Paid plans are coming soon and not yet on sale. When they open, you will sign in, pick Practice or Studio on the cards above, and complete the hosted checkout."
+      "answer": "Sign in with Google, pick Practice or Studio on the cards above, and complete the hosted checkout."
     },
     {
       "question": "What does the free plan include?",
-      "answer": "Everything on the free page: every control works without an account, nothing is held back and nothing expires. The comparison table above lists what each planned paid plan will add on top."
+      "answer": "Everything on the free page: every control works without an account, nothing is held back and nothing expires. The comparison table above lists what each paid plan adds on top."
     },
     {
       "question": "When am I charged?",
-      "answer": "When plans open, billing will start at checkout and repeat on the same date each period until you stop the plan."
+      "answer": "Billing starts at checkout and repeats on the same date each period until you stop the plan."
     },
     {
       "question": "Do I need an account?",
-      "answer": "Not for the free metronome. When the planned Practice and Studio plans open, they will use an account so saved practices and recordings follow you across devices. Today there is no sign-in."
+      "answer": "Not for the free metronome. The Practice and Studio plans use a Google account so saved practices and recordings follow you across devices."
     },
     {
       "question": "Can I cancel any time?",
-      "answer": "When plans open, yes: write to hello@metronomeonline.biz and the renewal will stop; the plan will stay active until the period you paid for ends."
+      "answer": "Yes: write to hello@metronomeonline.biz and the renewal stops; the plan stays active until the period you paid for ends."
     },
     {
       "question": "Can I use it on a phone and a laptop?",
@@ -248,7 +248,7 @@
             "name": "Is the metronome really free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Every control on the free page works without an account, and there is no ad and no sign-up wall. The planned paid plans will add saved practices, recordings and library space on top of it."
+              "text": "Yes. Every control on the free page works without an account, and there is no ad and no sign-up wall. The paid plans add saved practices, recordings and library space on top of it."
             }
           },
           {
@@ -256,7 +256,7 @@
             "name": "How do I upgrade?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Paid plans are coming soon and not yet on sale. When they open, you will sign in, pick Practice or Studio, and complete the hosted checkout."
+              "text": "Sign in with Google, pick Practice or Studio on the cards above, and complete the hosted checkout."
             }
           },
           {
@@ -264,7 +264,7 @@
             "name": "What does the free plan include?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Everything on the free page: every control works without an account, nothing is held back and nothing expires. The comparison table above lists what each planned paid plan will add on top."
+              "text": "Everything on the free page: every control works without an account, nothing is held back and nothing expires. The comparison table above lists what each paid plan adds on top."
             }
           },
           {
@@ -272,7 +272,7 @@
             "name": "When am I charged?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "When plans open, billing will start at checkout and repeat on the same date each period until you stop the plan."
+              "text": "Billing starts at checkout and repeats on the same date each period until you stop the plan."
             }
           },
           {
@@ -280,7 +280,7 @@
             "name": "Do I need an account?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Not for the free metronome. It stores nothing on your device, and a share link carries your setup in the address itself. An account only arrives with the paid plans, where saved practices, recordings and library files need somewhere to live."
+              "text": "Not for the free metronome. It stores nothing on your device, and a share link carries your setup in the address itself. An account is only needed for the paid plans, where saved practices, recordings and library files need somewhere to live."
             }
           },
           {
