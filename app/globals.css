@@ -3438,11 +3438,14 @@ details.more:not([open]) > .more__body { display: none; }
 
 /* phone first screen: headline, then the tool and its answer in one view */
 @media (max-width: 560px) {
-  .band { padding: 4px 0 6px; }
-  .band h1 { font-size: 20px; line-height: 1.1; margin-bottom: 2px; }
-  .band__lede { margin-top: 3px; }
-  .band__meta { margin-top: 6px; }
-  .band__meta .btn { min-height: 36px; }
+  .band { padding: 3px 0 4px; }
+  .band h1 { font-size: 18px; line-height: 1.08; margin-bottom: 2px; }
+  .band__lede { margin-top: 2px; }
+  .band__meta { margin-top: 4px; gap: 6px 8px; }
+  /* Compact CTA buttons on phones: cap their height (they otherwise stretch
+     to 48px and push the metronome below the fold) and let them share one
+     row when they fit. */
+  .band__meta .btn { min-height: 34px; height: 34px; padding: 0 12px; flex: 0 1 auto; }
 
   .tool-section { padding-top: 4px; }
   .instrument__grid { gap: 10px; }
