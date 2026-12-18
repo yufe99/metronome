@@ -150,12 +150,25 @@ async function usageOf(db, email, tier) {
 
 async function authMe(request, env, db) {
   const session = await readSession(request, env);
-  if (!session) return json({ signedIn: false, error: "no_session", sign_in_ready: googleConnected(env) }, 401);
+  if (!session) {
+    // Signed-out is a normal state, not an error: the client must not log a
+    // console error for every anonymous visitor.
+    return json({ authenticated: false, user: null, signedIn: false, sign_in_ready: googleConnected(env) });
+  }
   const user = await loadUser(db, session.email);
   const tier = tierOf(user, env);
   const usage = await usageOf(db, user.email, tier);
   const proUntil = tier !== "free" ? (user.pro_until ?? null) : null;
   return json({
+    authenticated: true,
+    user: {
+      email: user.email, name: user.name ?? null, picture: user.picture ?? null,
+      plan: tier === "free" ? "free" : "pro", tier,
+      billing_period: tier === "free" ? null : (tier.endsWith("-annual") ? "yearly" : "monthly"),
+      pro_until: proUntil,
+      pro_until_iso: proUntil ? new Date(proUntil).toISOString() : null,
+      limits: limitsOf(tier), usage,
+    },
     signedIn: true,
     email: user.email, name: user.name ?? null, picture: user.picture ?? null,
     plan: tier === "free" ? "free" : "pro", tier,
