@@ -8,6 +8,7 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
+- 2026-12-19 · 新页面这件事不单独排期、不手动加，统一交给每天自动跑的「增长每日推进」来决定和制作。 — owner's words: "现在就做这一项：上线后可改进 5 条：新页面：交给增长每日推进来做 [post-launch:growth]" — why: 主人明确把「新页面」这一项交给增长每日推进，避免同一件事被两条线重复做。 (from dijiang:turn_6562d08375a24353ad64)
 - 2026-11-30 · 模型 API 套餐额度用完或连不上时，不要立刻放弃或反复重试：等 3~5 小时资源平台重置额度后再试一次。 — owner's words: "如果 API 套餐用完了或连不上，你可以 3~5 个小时再试一次,因为资源平台3~5个小时会重置一次套餐额度" — why: 资源平台每 3~5 小时重置一次套餐额度，提前重试只会再失败一次。 (from dijiang:turn_0d122aefa4c548b5b203)
 
 ## Never do

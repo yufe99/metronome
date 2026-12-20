@@ -30,6 +30,18 @@ export function SiteHeader({
     return clean === current;
   };
 
+  // The header action is a convenience link into /tap-tempo/. When the nav
+  // (or a nav group) already carries an entry for that route, render it once:
+  // dedupe by href, trailing slash insensitive.
+  const normalizeHref = (href: string) => href.replace(/\/+$/, "") || "/";
+  const navHrefs = new Set<string>([
+    ...links.map((link) => normalizeHref(link.href)),
+    ...groups.flatMap((group) =>
+      (group.items ?? []).map((item) => normalizeHref(item.href)),
+    ),
+  ]);
+  const hasTapTempo = navHrefs.has(normalizeHref("/tap-tempo/"));
+
   return (
     <header className="site-header">
       <div className="site-header__inner">
@@ -76,9 +88,11 @@ export function SiteHeader({
             </details>
           ))}
         </nav>
-        <a className="header-action" href="/tap-tempo/">
-          Tap tempo
-        </a>
+        {!hasTapTempo && (
+          <a className="header-action" href="/tap-tempo/">
+            Tap tempo
+          </a>
+        )}
         <AccountButton />
         <details className="menu-toggle">
           <summary className="btn btn--small">Menu</summary>
@@ -93,6 +107,12 @@ export function SiteHeader({
                 {link.label}
               </a>
             ))}
+            <a
+              className="mobile-nav__link"
+              href={`/api/auth/google/start?returnTo=${encodeURIComponent(activePath)}`}
+            >
+              Sign in
+            </a>
             {groups.map((group) => (
               <div className="mobile-nav__group" key={group.label}>
                 <span className="mobile-nav__group-label">{group.label}</span>

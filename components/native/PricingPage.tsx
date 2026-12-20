@@ -55,14 +55,14 @@ export default function PricingPage({
 
   const labels = {
     free: strings["pricing.ctaFree"] ?? "Open the free metronome",
-    practice: strings["pricing.ctaPractice"] ?? "Practice — coming soon",
-    studio: strings["pricing.ctaStudio"] ?? "Studio — coming soon",
+    practice: strings["pricing.ctaPractice"] ?? "Upgrade to Practice — from $3.99/month",
+    studio: strings["pricing.ctaStudio"] ?? "Upgrade to Studio — from $5.99/month",
     note:
       strings["pricing.note"] ??
-      "Paid plans are coming soon and not yet on sale. Planned monthly and yearly prices are on the cards above; there is currently no sign-in and no checkout.",
+      "Pick monthly for flexibility, or yearly for the lower monthly cost and larger allowances. Checkout is hosted by our payment processor; sign in with Google first so the plan lands on your account.",
     refund:
       strings["pricing.refundLine"] ??
-      "When plans open, cancellation and refunds will follow the refund policy page.",
+      "Cancel any time; the plan stays active until the period you paid for ends. Refunds and cancellations are set out on the refund policy page.",
     resultsLine:
       strings["pricing.resultsLine"] ??
       "Real results in the last 7 days: {n} metronome runs ended with a click.",

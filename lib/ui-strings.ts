@@ -106,11 +106,13 @@ const EN: UiStrings = {
   "tool.timbre.5": "Digital beep",
 
   "pricing.ctaFree": "Open the free metronome",
-  "pricing.ctaPractice": "Practice — coming soon",
-  "pricing.ctaStudio": "Studio — coming soon",
-  "pricing.notForSale": "Not on sale yet.",
+  "pricing.ctaPractice": "Upgrade to Practice — from $3.99/month",
+  "pricing.ctaStudio": "Upgrade to Studio — from $5.99/month",
+  "pricing.note":
+    "Pick monthly for flexibility, or yearly for the lower monthly cost and larger allowances. Checkout is hosted by our payment processor; sign in with Google first so the plan lands on your account.",
+  "pricing.notForSale": "Payments are being activated.",
   "pricing.refundLine":
-    "Paid plans are coming soon and not yet on sale; when they open, cancellation and refunds will follow the refund policy page.",
+    "Cancel any time; the plan stays active until the period you paid for ends. Refunds and cancellations are set out on the refund policy page.",
   "pricing.resultsLine":
     "Real results in the last 7 days: {n} metronome runs ended with a click.",
 };

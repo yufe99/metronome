@@ -26,7 +26,7 @@
       "items": [
         {
           "title": "An independent practice tool",
-          "body": "Everything here exists to serve one job: keeping time while you practise. That is why the click is scheduled in your browser, why there is no sign-in, and why the page carries no advertising."
+          "body": "Everything here exists to serve one job: keeping time while you practise. That is why the click is scheduled in your browser, why the free tool needs no sign-in, and why the page carries no advertising."
         },
         {
           "title": "Free, and no account",
@@ -75,8 +75,8 @@
       "body": "The page asks the browser's own audio engine to play the click. Beats are scheduled a fraction of a second ahead of the sound, which is why the click keeps an even pulse even while the page is busy drawing. Nothing is streamed from a server and no file is downloaded to make the metronome work; the whole tool is the page you are reading.",
       "steps": [
         {
-          "title": "No account, no sign-in",
-          "body": "There is no sign-in on this site and no account to create. Open the page and the metronome is already there."
+          "title": "No account needed for the free tool",
+          "body": "The free metronome needs no account. Open the page and the metronome is already there; Google sign-in is only for the paid Practice and Studio plans."
         },
         {
           "title": "Your tempo stays on your device",
@@ -130,7 +130,7 @@
     },
     {
       "question": "Do I need an account to use the metronome?",
-      "answer": "No. There is no sign-in and no account: open the page, set the tempo and press Start. Everything stays in the browser tab you are using."
+      "answer": "No. The free metronome needs no account: open the page, set the tempo and press Start. Everything stays in the browser tab you are using."
     },
     {
       "question": "Is it free?",

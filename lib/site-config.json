@@ -1889,13 +1889,13 @@
     }
   ],
   "footerNote": "Metronome is an independent practice tool run by its owner, and is not affiliated with any metronome app or its maker. Tempo marking ranges are rough estimates; the click plays the tempo you set, in your own browser.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "owner_chose",
     "deferred": [
       "google_sign_in"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-5QMRQ0MF5Q",
     "clarity": "zlidyv0tmd",
