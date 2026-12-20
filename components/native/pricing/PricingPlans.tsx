@@ -36,6 +36,17 @@ const periodLabel = (tier: PlanTier) =>
 export default function PricingPlans({ tiers, labels, forLines }: Props) {
   const [busy, setBusy] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const [ready, setReady] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/pay/status")
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data) => { if (active) setReady(Boolean(data?.ready)); })
+      .catch(() => { if (active) setReady(false); });
+    return () => { active = false; };
+  }, []);
+
   async function checkout(plan: string) {
     setBusy(plan);
     setNotice(null);
@@ -105,7 +116,7 @@ export default function PricingPlans({ tiers, labels, forLines }: Props) {
                   disabled={busy !== null}
                   onClick={() => checkout(tier.id)}
                 >
-                  {busy === tier.id ? "Opening checkout…" : `Upgrade to ${tier.name} — ${money(tier.price_usd)}/${yearly ? "year" : "month"}`}
+                  {busy === tier.id ? "Opening checkout…" : ready === false ? "Upgrade" : tier.id.startsWith("practice") ? labels.practice : labels.studio}
                 </button>
               ) : (
                 <a className="btn" href="/">

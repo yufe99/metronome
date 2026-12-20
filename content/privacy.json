@@ -1,8 +1,8 @@
 {
   "title": "Privacy Policy — Metronome",
-  "description": "What Metronome stores in your browser, and what a paid account keeps, and how to ask for a copy or deletion of your data.",
+  "description": "What Metronome stores in your browser, and what the planned paid accounts (coming soon) would keep, and how to ask for a copy or deletion of your data.",
   "h1": "Privacy Policy",
-  "heroText": "The metronome runs in your browser; paid Practice and Studio plans use a Google account. Here is exactly what is kept, where it is kept, and how to have it removed.",
+  "heroText": "The metronome runs in your browser, and there are currently no accounts — paid plans are planned (coming soon) and not yet available. Here is exactly what is kept, where it is kept, and how to have it removed.",
   "ctas": [
     {
       "label": "Open the metronome",
@@ -26,14 +26,14 @@
         },
         {
           "title": "Accounts and profiles",
-          "body": "The free metronome asks for no name, no email and no password. Sign-in with Google is only for the paid plans."
+          "body": "The free metronome asks for no name, no email and no password, so there is no profile to build and nothing to sign in to."
         }
       ]
     },
     {
       "id": "what-the-server-keeps",
       "title": "What the server keeps",
-      "body": "Contact-form messages, and for paid plans your Google account email, plan and expiry, saved practices and any recordings you choose to save. The free metronome stores nothing about your practice.",
+      "body": "Only contact-form messages. Paid Practice and Studio plans are planned (coming soon) and not yet available, so there is no sign-in and no account data is collected. The free metronome stores nothing about your practice.",
       "items": [
         {
           "title": "Contact messages",
@@ -52,11 +52,11 @@
     {
       "id": "payments-and-deletion",
       "title": "Payments, and deleting your data",
-      "body": "Checkout for the paid plans is hosted by our payment processor. We keep your account email, plan and expiry so the plan lands on your account.",
+      "body": "Paid plans are planned (coming soon) and not yet on sale, so no checkout runs and no payment or account data is collected today. When plans open, checkout will be hosted by our payment processor and this page will be updated first.",
       "items": [
         {
-          "title": "No card data here",
-          "body": "Checkout is hosted by our payment processor and no card number reaches this site's servers."
+          "title": "No payment data here",
+          "body": "No checkout is live today; when paid plans open, checkout will be hosted by our payment processor and no card number will reach this site's servers."
         },
         {
           "title": "Asking us to delete your message",

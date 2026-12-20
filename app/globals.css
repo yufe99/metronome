@@ -1379,17 +1379,6 @@ tbody tr:last-child td {
     display: none;
   }
 
-  /* Sign-in must stay reachable on phones (it was hidden with Tap tempo). */
-  .header-action.account-signin {
-    display: inline-flex;
-    margin-left: auto;
-    padding: 10px 2px;
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--ink);
-    text-decoration: none;
-  }
-
   .mobile-nav {
     display: grid;
     gap: 2px;

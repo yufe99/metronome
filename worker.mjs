@@ -113,15 +113,6 @@ export function cacheControlFor(pathname, status) {
 
 export default {
   async fetch(request, env) {
-    // Canonical host is the apex: www also served 200, but the Google OAuth
-    // redirect_uri is registered for the apex only and host-only session
-    // cookies did not carry across, so login on one host looked logged-out
-    // on the other (2026-12-15).
-    const reqUrl = new URL(request.url);
-    if (reqUrl.hostname.toLowerCase() === "www.metronomeonline.biz") {
-      reqUrl.hostname = "metronomeonline.biz";
-      return new Response(null, { status: 308, headers: { Location: reqUrl.toString(), "Cache-Control": "public, max-age=3600" } });
-    }
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
         if (new URL(request.url).pathname.startsWith("/api/")) {

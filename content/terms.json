@@ -1,8 +1,8 @@
 {
   "title": "Terms of Use — Metronome",
-  "description": "The rules for using Metronome: what the service does, what an account is for, and the paid Practice and Studio plans.",
+  "description": "The rules for using Metronome: what the service does, what an account is for, and and the planned paid plans (coming soon).",
   "h1": "Terms of Use",
-  "heroText": "Metronome is an independent site run by its owner. These terms cover the metronome itself and the paid Practice and Studio plans.",
+  "heroText": "Metronome is an independent site run by its owner. These terms cover the metronome itself, and the planned paid plans, which are coming soon and not yet on sale.",
   "ctas": [
     {
       "label": "Open the metronome",
@@ -22,7 +22,7 @@
         },
         {
           "title": "Free and open",
-          "body": "The free metronome needs no account and carries no advertising. Paid Practice and Studio plans add saved practices and recordings; they use Google sign-in and a hosted checkout."
+          "body": "The free metronome needs no account and carries no advertising. Paid Practice and Studio plans are planned (coming soon) and are not yet available; there is currently no sign-in and no checkout on this site."
         },
         {
           "title": "Your device does the work",
@@ -37,30 +37,30 @@
     {
       "id": "your-account",
       "title": "Your account",
-      "body": "The free metronome needs no account. Paid plans are Practice $3.99/month or $39.99/year and Studio $5.99/month or $59.99/year, billed through our payment processor and renewing each period until cancelled.",
+      "body": "The free metronome needs no account. Paid plans (Practice $3.99/month or $39.99/year; Studio $5.99/month or $59.99/year) are planned and coming soon; they are not yet on sale, so there is nothing to buy, renew or cancel today.",
       "items": [
         {
           "title": "Your account",
-          "body": "Sign-in is with Google; there is no separate password. The free metronome attaches nothing about you to your use of it."
+          "body": "There is no registration, no password and no profile. Nothing about you is attached to your use of the metronome."
         },
         {
-          "title": "What an account holds",
-          "body": "An account holds only what the plan needs, such as saved practice setups and, only if you ask for it, recordings you make against the click."
+          "title": "What an account would hold",
+          "body": "If paid plans open, an account would hold only what the plan needs, such as saved practice setups and, only if you ask for it, recordings you make against the click."
         }
       ]
     },
     {
       "id": "billing-and-plans",
       "title": "Billing and plans",
-      "body": "Plans are sold on the pricing page, where each price, period and what it unlocks is written before you buy. Checkout is hosted by our payment processor; no card is ever entered on this site.",
+      "body": "No plan is on sale at the moment, so nothing is charged and no card is ever entered here. When a plan opens, its price, period and what it unlocks will be written on the pricing page before anyone can buy it.",
       "items": [
         {
           "title": "Prices and periods",
-          "body": "Each paid plan is billed for the period stated on the pricing page, in US dollars, and the price shown there is the price charged."
+          "body": "Any paid plan will be billed for a period stated on the pricing page, in US dollars, and the price shown there will be the price charged."
         },
         {
           "title": "Cancellation",
-          "body": "Cancelling stops the renewal; write to hello@metronomeonline.biz and the plan stays active until the period you paid for ends."
+          "body": "If a plan is ever sold, cancelling it will be one step from the page that manages it, and it will stop the renewal rather than merely hide the button."
         },
         {
           "title": "Refunds",

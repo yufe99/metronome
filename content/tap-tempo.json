@@ -17,6 +17,16 @@
   ],
   "sections": [
     {
+      "id": "find-bpm-by-tapping",
+      "title": "Find the BPM by tapping",
+      "body": "Tap in time with the music and the metronome reports the tempo in BPM: the tool measures the gap between your taps, takes the median of the last four or five, and gives you the beats per minute. Then set the metronome to that number and the click lands with the pulse you tapped."
+    },
+    {
+      "id": "example-taps-120-bpm",
+      "title": "Example: taps at about 120 BPM",
+      "body": "Tap four times at a steady 498 milliseconds apart. The median interval is 498 ms, and 60,000 ÷ 498 = 120.5, so the tool reports about 120.5 BPM — effectively 120. At 120 BPM one beat is 500 ms, so set the metronome to 120 and the click falls on your taps."
+    },
+    {
       "id": "tapper",
       "title": "What the tap tempo shows you",
       "body": "The tap pad is at the top of the metronome card. Tap it in time with whatever you are listening to, and the tempo field updates as you go.",
@@ -97,7 +107,7 @@
         },
         {
           "title": "Practice and Studio plans",
-          "body": "The free metronome already includes the tap tempo, the calibration, the subdivisions and the share link. The [paid plans](/pricing/) add a tempo ramp, muted bars, a polyrhythm layer and a practice timer."
+          "body": "The free metronome already includes the tap tempo, the calibration, the subdivisions and the share link. The [planned plans](/pricing/) add a tempo ramp, muted bars, a polyrhythm layer and a practice timer."
         }
       ]
     },

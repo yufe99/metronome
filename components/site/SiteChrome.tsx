@@ -93,12 +93,6 @@ export function SiteHeader({
                 {link.label}
               </a>
             ))}
-            <a
-              className="mobile-nav__link"
-              href={`/api/auth/google/start?returnTo=${encodeURIComponent(activePath)}`}
-            >
-              Sign in
-            </a>
             {groups.map((group) => (
               <div className="mobile-nav__group" key={group.label}>
                 <span className="mobile-nav__group-label">{group.label}</span>

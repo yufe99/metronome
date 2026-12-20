@@ -96,46 +96,27 @@ async function makeSession(env, email) {
   return `${payload}.${await hmac(env, payload)}`;
 }
 export async function readSession(request, env) {
-  return (await readSessionDiag(request, env)).session;
-}
-// Same check with a machine-readable failure reason, surfaced by
-// /api/auth/me so a "still signed out" report is diagnosable from the
-// response instead of guesswork (2026-12-15 login hunt).
-export async function readSessionDiag(request, env) {
-  if (!env.SESSION_SECRET) return { session: null, reason: "no_session_secret" };
+  if (!env.SESSION_SECRET) return null;
   const cookie = request.headers.get("cookie") ?? "";
   let token = null;
   for (const part of cookie.split(";")) {
     const [k, ...v] = part.trim().split("=");
-    if (k === SESSION_COOKIE && v.join("=")) token = decodeURIComponent(v.join("="));
+    if (k === SESSION_COOKIE) token = decodeURIComponent(v.join("="));
   }
-  if (!token) return { session: null, reason: "no_cookie" };
-  if (!token.includes(".")) return { session: null, reason: "bad_token" };
+  if (!token || !token.includes(".")) return null;
   const [payload, sig] = token.split(".");
-  if ((await hmac(env, payload)) !== sig) return { session: null, reason: "bad_signature" };
+  if ((await hmac(env, payload)) !== sig) return null;
   try {
     const data = JSON.parse(new TextDecoder().decode(unb64url(payload)));
-    if (!data.email) return { session: null, reason: "bad_payload" };
-    if (data.exp < Date.now()) return { session: null, reason: "expired" };
-    return { session: data, reason: null };
-  } catch { return { session: null, reason: "bad_payload" }; }
+    if (!data.email || data.exp < Date.now()) return null;
+    return data;
+  } catch { return null; }
 }
-// www and apex both serve the site, so host-only cookies made a login on
-// one host invisible on the other (2026-12-15: callback succeeded, user row
-// written, header still showed Sign in). Scope auth cookies to the parent
-// domain so the session survives either host.
-const cookieDomain = (url) => {
-  const host = url?.hostname?.toLowerCase() ?? "";
-  return host === "metronomeonline.biz" || host.endsWith(".metronomeonline.biz") ? "; Domain=.metronomeonline.biz" : "";
-};
-const sessionCookies = (token, url) => [
-  `${SESSION_COOKIE}=${encodeURIComponent(token)}; Path=/${cookieDomain(url)}; HttpOnly; Secure; SameSite=Lax; Max-Age=${30 * 24 * 3600}`,
-  `${HINT_COOKIE}=1; Path=/${cookieDomain(url)}; Secure; SameSite=Lax; Max-Age=${30 * 24 * 3600}`,
+const sessionCookies = (token) => [
+  `${SESSION_COOKIE}=${encodeURIComponent(token)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${30 * 24 * 3600}`,
+  `${HINT_COOKIE}=1; Path=/; Secure; SameSite=Lax; Max-Age=${30 * 24 * 3600}`,
 ];
-const clearCookies = (url) => [
-  `${SESSION_COOKIE}=; Path=/${cookieDomain(url)}; HttpOnly; Secure; SameSite=Lax; Max-Age=0`,
-  `${HINT_COOKIE}=; Path=/${cookieDomain(url)}; Secure; SameSite=Lax; Max-Age=0`,
-  // also clear any legacy host-only cookies
+const clearCookies = () => [
   `${SESSION_COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`,
   `${HINT_COOKIE}=; Path=/; Secure; SameSite=Lax; Max-Age=0`,
 ];
@@ -152,26 +133,10 @@ export function tierOf(user, env) {
 }
 export const limitsOf = (tier) => PLAN_LIMITS[tier] ?? PLAN_LIMITS.free;
 
-// Prod D1's recordings table predates owner_email (schema.mjs declares it,
-// the live table never got the column), so usageOf threw "no such column"
-// and /api/auth/me 500'd for every signed-in user — login succeeded, the
-// header still showed Sign in (2026-12-15). Add the column lazily, once
-// per isolate, like api.mjs does for the recordings routes.
-let ownerColumnReady = null;
-function ensureOwnerColumn(db) {
-  ownerColumnReady ??= db.prepare("ALTER TABLE recordings ADD COLUMN owner_email TEXT").run().catch(() => {});
-  return ownerColumnReady;
-}
-
 async function usageOf(db, email, tier) {
-  await ensureOwnerColumn(db);
   const month = new Date().toISOString().slice(0, 7);
-  // Usage counts must never break /api/auth/me: recordings.owner_email is
-  // added lazily by backend/api.mjs, so before that runs this query throws
-  // and the header showed Sign in despite a valid session (2026-12-15).
-  const count = async (sql, ...args) => { try { return await db.prepare(sql).bind(...args).first(); } catch { return null; } };
-  const saved = await count("SELECT COUNT(*) AS n FROM saved_practices WHERE email = ?", email);
-  const recs = await count("SELECT COUNT(*) AS n FROM recordings WHERE owner_email = ? AND substr(created_at, 1, 7) = ?", email, month);
+  const saved = await db.prepare("SELECT COUNT(*) AS n FROM saved_practices WHERE email = ?").bind(email).first();
+  const recs = await db.prepare("SELECT COUNT(*) AS n FROM recordings WHERE owner_email = ? AND substr(created_at, 1, 7) = ?").bind(email, month).first();
   const limits = limitsOf(tier);
   return {
     saved_practices_used: Number(saved?.n ?? 0),
@@ -184,20 +149,15 @@ async function usageOf(db, email, tier) {
 }
 
 async function authMe(request, env, db) {
-  const { session, reason } = await readSessionDiag(request, env);
+  const session = await readSession(request, env);
   if (!session) {
     // Signed-out is a normal state, not an error: the client must not log a
-    // console error for every anonymous visitor. Keep the diag reason so a
-    // "still signed out" report stays diagnosable from the response.
-    return json({ authenticated: false, user: null, signedIn: false, reason, sign_in_ready: googleConnected(env) });
+    // console error for every anonymous visitor.
+    return json({ authenticated: false, user: null, signedIn: false, sign_in_ready: googleConnected(env) });
   }
   const user = await loadUser(db, session.email);
   const tier = tierOf(user, env);
-  // Usage is decoration on the account panel; a usage query failure must
-  // never turn a valid session into "signed out" again.
-  let usage = null, usageError = null;
-  try { usage = await usageOf(db, user.email, tier); }
-  catch (error) { usageError = String(error?.message ?? error); console.error("auth_me_usage_failed", usageError); }
+  const usage = await usageOf(db, user.email, tier);
   const proUntil = tier !== "free" ? (user.pro_until ?? null) : null;
   return json({
     authenticated: true,
@@ -215,7 +175,7 @@ async function authMe(request, env, db) {
     billing_period: tier === "free" ? null : (tier.endsWith("-annual") ? "yearly" : "monthly"),
     pro_until: proUntil,
     pro_until_iso: proUntil ? new Date(proUntil).toISOString() : null,
-    limits: limitsOf(tier), usage, ...(usageError ? { usage_error: usageError } : {}),
+    limits: limitsOf(tier), usage,
   });
 }
 
@@ -231,10 +191,9 @@ async function googleStart(request, env, url) {
   google.searchParams.set("redirect_uri", `${url.origin}/api/auth/google/callback`);
   google.searchParams.set("response_type", "code");
   google.searchParams.set("scope", "openid email profile");
-  google.searchParams.set("prompt", "select_account");
   google.searchParams.set("state", state);
   const headers = new Headers({ location: google.toString() });
-  headers.append("set-cookie", `${STATE_COOKIE}=${encodeURIComponent(b64urlJson({ state, returnTo }))}; Path=/${cookieDomain(url)}; HttpOnly; Secure; SameSite=Lax; Max-Age=600`);
+  headers.append("set-cookie", `${STATE_COOKIE}=${encodeURIComponent(b64urlJson({ state, returnTo }))}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=600`);
   return new Response(null, { status: 302, headers });
 }
 
@@ -244,28 +203,12 @@ async function googleCallback(request, env, url, db) {
   let expected = null, returnTo = "/";
   for (const part of (request.headers.get("cookie") ?? "").split(";")) {
     const [k, ...v] = part.trim().split("=");
-    if (k === STATE_COOKIE && v.join("=")) {
+    if (k === STATE_COOKIE) {
       try { const d = JSON.parse(new TextDecoder().decode(unb64url(decodeURIComponent(v.join("="))))); expected = d.state; returnTo = d.returnTo || "/"; } catch { /* invalid */ }
     }
   }
-  // Browser failures land back on the page with ?auth_error=<reason> so the
-  // failure is visible in the URL (and wrangler tail), not a bare JSON page
-  // or a silent signed-out header.
-  const fail = (reason, status = 400, extra = {}) => {
-    console.error("google_callback_failed", reason, JSON.stringify(extra));
-    if (wantsBrowser(request)) {
-      const back = new URL(safeReturnTo(returnTo), url.origin);
-      back.searchParams.set("auth_error", reason);
-      return Response.redirect(back.toString(), 302);
-    }
-    return json({ error: reason, ...extra }, status);
-  };
-  const googleError = url.searchParams.get("error");
-  if (googleError) return fail(`google_${googleError}`);
-  if (!code || !state || state !== expected) {
-    return fail("oauth_state_invalid", 400, { has_code: Boolean(code), has_state: Boolean(state), has_expected: Boolean(expected) });
-  }
-  if (!googleConnected(env)) return fail("google_auth_not_configured", 400, { sign_in_ready: false });
+  if (!code || !state || state !== expected) return json({ error: "oauth_state_invalid" }, 400);
+  if (!googleConnected(env)) return json({ error: "google_auth_not_configured", sign_in_ready: false }, 400);
   const tokenRes = await fetch("https://oauth2.googleapis.com/token", {
     method: "POST",
     headers: { "content-type": "application/x-www-form-urlencoded" },
@@ -274,17 +217,14 @@ async function googleCallback(request, env, url, db) {
       redirect_uri: `${url.origin}/api/auth/google/callback`, grant_type: "authorization_code",
     }),
   });
-  if (!tokenRes.ok) {
-    const detail = await tokenRes.json().catch(() => ({}));
-    return fail("google_token_exchange_failed", 502, { google_error: detail.error || null });
-  }
+  if (!tokenRes.ok) return json({ error: "google_token_exchange_failed" }, 502);
   const tokens = await tokenRes.json();
   const infoRes = await fetch("https://openidconnect.googleapis.com/v1/userinfo", {
     headers: { authorization: `Bearer ${tokens.access_token}` },
   });
-  if (!infoRes.ok) return fail("google_userinfo_failed", 502, { status: infoRes.status });
+  if (!infoRes.ok) return json({ error: "google_userinfo_failed" }, 502);
   const info = await infoRes.json();
-  if (!info.email || info.email_verified === false) return fail("google_email_unverified", 403);
+  if (!info.email || info.email_verified === false) return json({ error: "google_email_unverified" }, 403);
   const existing = await loadUser(db, info.email);
   const user = {
     ...existing,
@@ -293,12 +233,10 @@ async function googleCallback(request, env, url, db) {
     picture: info.picture ?? existing.picture ?? null,
     created_at: existing.created_at ?? new Date().toISOString(),
   };
-  try { await saveUser(db, user); }
-  catch (error) { return fail("user_save_failed", 500, { detail: String(error?.message ?? error) }); }
-  console.log("google_callback_ok", user.email, "returnTo", returnTo);
+  await saveUser(db, user);
   const headers = new Headers({ location: new URL(safeReturnTo(returnTo), url.origin).toString() });
-  for (const c of sessionCookies(await makeSession(env, user.email), url)) headers.append("set-cookie", c);
-  headers.append("set-cookie", `${STATE_COOKIE}=; Path=/${cookieDomain(url)}; HttpOnly; Secure; SameSite=Lax; Max-Age=0`);
+  for (const c of sessionCookies(await makeSession(env, user.email))) headers.append("set-cookie", c);
+  headers.append("set-cookie", `${STATE_COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`);
   return new Response(null, { status: 302, headers });
 }
 
@@ -595,7 +533,7 @@ export async function handlePay(request, env, db, path, url) {
   }
   if (path === "/api/auth/logout") {
     const headers = new Headers();
-    for (const c of clearCookies(url)) headers.append("set-cookie", c);
+    for (const c of clearCookies()) headers.append("set-cookie", c);
     if (wantsBrowser(request) && request.headers.get("x-requested-with") !== "fetch") {
       headers.set("location", new URL("/", request.url).toString());
       return new Response(null, { status: 303, headers });

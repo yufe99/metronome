@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
 
 interface Me {
   signedIn: boolean;
@@ -35,45 +34,26 @@ const TIER_LABEL: Record<string, string> = {
  */
 export default function AccountButton() {
   const [me, setMe] = useState<Me | null>(null);
-  // Render the sign-in link immediately (SSR included): it is a plain anchor
-  // to the OAuth start route, so it works even before/without hydration.
-  // Only hide it if the backend explicitly reports sign-in unconfigured.
-  const [signInReady, setSignInReady] = useState(true);
-  const pathname = usePathname() || "/pricing/";
+  const [signInReady, setSignInReady] = useState(false);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
     let active = true;
-    const loadMe = () => {
-      fetch("/api/auth/me", { cache: "no-store", credentials: "same-origin" })
-        .then((r) => (r.ok ? r.json() : null))
-        .then((d) => { if (active) setMe(d?.signedIn ? d : null); })
-        .catch(() => {});
-    };
     fetch("/api/auth/config")
       .then((r) => (r.ok ? r.json() : null))
-      .then((d) => { if (active && d && d.sign_in_ready === false) setSignInReady(false); })
+      .then((d) => { if (active) setSignInReady(Boolean(d?.sign_in_ready)); })
       .catch(() => {});
-    loadMe();
-    // Returning from the Google OAuth redirect can restore the page from
-    // bfcache with the pre-login header; re-check the session then.
-    const onShow = (e: PageTransitionEvent) => { if (e.persisted) loadMe(); };
-    window.addEventListener("pageshow", onShow);
-    window.addEventListener("focus", loadMe);
-    return () => {
-      active = false;
-      window.removeEventListener("pageshow", onShow);
-      window.removeEventListener("focus", loadMe);
-    };
+    fetch("/api/auth/me")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (active && d?.signedIn) setMe(d); })
+      .catch(() => {});
+    return () => { active = false; };
   }, []);
 
   if (!me) {
     if (!signInReady) return null;
     return (
-      <a
-        className="header-action account-signin"
-        href={`/api/auth/google/start?returnTo=${encodeURIComponent(pathname)}`}
-      >
+      <a className="header-action" href="/api/auth/google/start?returnTo=/pricing/">
         Sign in
       </a>
     );
