@@ -122,14 +122,30 @@ function parseSignature(text: string): { beats: number; denominator: number } | 
   return { beats, denominator };
 }
 
-function defaultSetup(): Setup {
+/** A page-level starting setup (piano / guitar / timer pages). Anything the
+ *  preset leaves out keeps the home-page default; a shared link's URL
+ *  parameters still win over the preset. */
+export interface MetronomePreset {
+  bpm?: number;
+  beatsPerBar?: number;
+  denominator?: number;
+  subdivision?: Subdivision;
+  beatStates?: BeatState[];
+}
+
+function defaultSetup(preset?: MetronomePreset): Setup {
+  const beatsPerBar = preset?.beatsPerBar ?? 4;
+  const beatStates: BeatState[] = [];
+  for (let index = 0; index < beatsPerBar; index += 1) {
+    beatStates.push(preset?.beatStates?.[index] ?? (index === 0 ? "accent" : "normal"));
+  }
   return {
-    bpm: DEFAULT_BPM,
-    beatsPerBar: 4,
-    denominator: 4,
+    bpm: preset?.bpm ? clampBpm(preset.bpm) : DEFAULT_BPM,
+    beatsPerBar,
+    denominator: preset?.denominator ?? 4,
     grouping: "",
-    beatStates: ["accent", "normal", "normal", "normal"],
-    subdivision: "none",
+    beatStates,
+    subdivision: preset?.subdivision ?? "none",
     swingPercent: 50,
     toneEveryBars: 4,
     tone: 0,
@@ -175,15 +191,20 @@ function subdivisionClicks(subdivision: Subdivision): number {
 export default function MetronomeTool({
   ui,
   tapFocus = false,
+  preset,
 }: {
   ui: UiStrings;
   tapFocus?: boolean;
+  preset?: MetronomePreset;
 }) {
-  const [setup, setSetup] = useState<Setup>(defaultSetup);
-  const [bpmText, setBpmText] = useState(String(DEFAULT_BPM));
-  const [signatureText, setSignatureText] = useState("4/4");
-  const [beatsText, setBeatsText] = useState("4");
-  const [denominator, setDenominator] = useState(4);
+  const presetRef = useRef(preset);
+  const [setup, setSetup] = useState<Setup>(() => defaultSetup(preset));
+  const [bpmText, setBpmText] = useState(() => String(defaultSetup(preset).bpm));
+  const [signatureText, setSignatureText] = useState(
+    () => `${defaultSetup(preset).beatsPerBar}/${defaultSetup(preset).denominator}`,
+  );
+  const [beatsText, setBeatsText] = useState(() => String(defaultSetup(preset).beatsPerBar));
+  const [denominator, setDenominator] = useState(() => defaultSetup(preset).denominator);
   const [groupingText, setGroupingText] = useState("");
   const [running, setRunning] = useState(false);
   const [position, setPosition] = useState({ bar: 1, beat: 1 });
@@ -493,7 +514,16 @@ export default function MetronomeTool({
     }
     endSession();
     setRunning(false);
+    /* The practice timer on /metronome-timer/ follows the click. */
+    window.dispatchEvent(new CustomEvent("metronome:running", { detail: false }));
   }, [endSession]);
+
+  /* A finished practice timer asks the click to stop with it. */
+  useEffect(() => {
+    const onStopRequest = () => stop();
+    window.addEventListener("metronome:stop-request", onStopRequest);
+    return () => window.removeEventListener("metronome:stop-request", onStopRequest);
+  }, [stop]);
 
   useEffect(() => {
     const onHidden = () => {
@@ -579,6 +609,7 @@ export default function MetronomeTool({
       }
     }, 25);
     setRunning(true);
+    window.dispatchEvent(new CustomEvent("metronome:running", { detail: true }));
     /* The sound starts on its own schedule; the busy button and the status
        line stay visible for a moment so the press is answered. */
     const elapsed = performance.now() - startedAt;
@@ -711,7 +742,7 @@ export default function MetronomeTool({
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     if (!params.toString()) return;
-    const next = defaultSetup();
+    const next = defaultSetup(presetRef.current);
     const bpm = Number(params.get("bpm"));
     if (Number.isFinite(bpm) && bpm > 0) next.bpm = clampBpm(bpm);
     const meter = params.get("meter");
