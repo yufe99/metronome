@@ -317,6 +317,39 @@
       "navLabel": "BPM to MS",
       "lastModified": "2026-12-14",
       "canonical": "/bpm-to-ms/"
+    },
+    {
+      "path": "/metronome-for-piano/",
+      "contentKey": "metronome-for-piano",
+      "role": "tool_variant",
+      "title": "Metronome for Piano — Free Online Piano Practice Click",
+      "description": "A free online metronome set up for piano practice: opens at 72 BPM in 4/4 with eighth-note subdivisions for hands-together work, scales and Hanon-style drills. No sign-up.",
+      "index": true,
+      "navLabel": "Piano metronome",
+      "lastModified": "2026-12-24",
+      "canonical": "/metronome-for-piano/"
+    },
+    {
+      "path": "/metronome-for-guitar/",
+      "contentKey": "metronome-for-guitar",
+      "role": "tool_variant",
+      "title": "Metronome for Guitar — Free Online Guitar Practice Click",
+      "description": "A free online metronome set up for guitar practice: opens at 90 BPM in 4/4 with eighth-note subdivisions and accents on beats 1 and 3 for strumming, chord changes and picking drills.",
+      "index": true,
+      "navLabel": "Guitar metronome",
+      "lastModified": "2026-12-24",
+      "canonical": "/metronome-for-guitar/"
+    },
+    {
+      "path": "/metronome-timer/",
+      "contentKey": "metronome-timer",
+      "role": "tool_variant",
+      "title": "Metronome Timer — Practice Countdown with a Click",
+      "description": "A free metronome with a built-in practice timer: set 1–25 minutes (or your own length), press Start, and the countdown runs with the click and stops it when time is up.",
+      "index": true,
+      "navLabel": "Metronome timer",
+      "lastModified": "2026-12-24",
+      "canonical": "/metronome-timer/"
     }
   ],
   "nav": [
@@ -372,6 +405,18 @@
         {
           "label": "About",
           "href": "/about/"
+        },
+        {
+          "label": "Metronome for piano",
+          "href": "/metronome-for-piano/"
+        },
+        {
+          "label": "Metronome for guitar",
+          "href": "/metronome-for-guitar/"
+        },
+        {
+          "label": "Metronome timer",
+          "href": "/metronome-timer/"
         }
       ]
     }
@@ -1884,6 +1929,18 @@
         {
           "label": "About",
           "href": "/about/"
+        },
+        {
+          "label": "Metronome for piano",
+          "href": "/metronome-for-piano/"
+        },
+        {
+          "label": "Metronome for guitar",
+          "href": "/metronome-for-guitar/"
+        },
+        {
+          "label": "Metronome timer",
+          "href": "/metronome-timer/"
         }
       ]
     }
