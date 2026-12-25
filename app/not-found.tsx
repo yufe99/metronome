@@ -62,6 +62,11 @@ function notFoundCopy(language: string): NotFoundCopy {
 export const metadata = {
   title: `${notFoundCopy(documentLanguage(siteConfig.language)).title} — ${siteConfig.brandName}`,
   description: notFoundCopy(documentLanguage(siteConfig.language)).body,
+  // A 404 is never indexable; links on it still are. Declared here, not as a
+  // hand-written <meta> in the tree below: Next serializes that tree into
+  // every page's React data, which put a stray noindex signal in the RSC
+  // payload of every indexable page (2026-12-25).
+  robots: { index: false, follow: true },
 };
 
 export default function NotFound() {
@@ -76,8 +81,6 @@ export default function NotFound() {
         <meta charSet="utf-8" />
         <title>{`${copy.title} — ${siteConfig.brandName}`}</title>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        {/* A 404 is never indexable; links on it still are. */}
-        <meta name="robots" content="noindex, follow" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         {/* Next serializes this tree into every page's React data, so the
             recipe is linked as the same cached file PageRenderer links
