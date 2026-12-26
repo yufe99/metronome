@@ -131,6 +131,10 @@ export interface MetronomePreset {
   denominator?: number;
   subdivision?: Subdivision;
   beatStates?: BeatState[];
+  /** Visual mode (/visual-metronome/): silent lights on, click muted and
+   *  beat lamps enlarged, so the flashing lamps carry the tempo. */
+  visual?: boolean;
+  muted?: boolean;
 }
 
 function defaultSetup(preset?: MetronomePreset): Setup {
@@ -150,8 +154,8 @@ function defaultSetup(preset?: MetronomePreset): Setup {
     toneEveryBars: 4,
     tone: 0,
     volume: 0.8,
-    muted: false,
-    silentLamps: false,
+    muted: preset?.muted ?? false,
+    silentLamps: preset?.visual ?? false,
     latencyMs: 0,
     measuredOffsetMs: null,
   };
@@ -217,6 +221,9 @@ export default function MetronomeTool({
   const [starting, setStarting] = useState(false);
   const bpmInputRef = useRef<HTMLInputElement | null>(null);
   const [docked, setDocked] = useState(false);
+  /* Enlarged beat lamps for the visual page; stays on even if the visitor
+     unticks Silent lights to bring the click back. */
+  const [visualMode] = useState(preset?.visual ?? false);
   const [soundState, setSoundState] = useState<"on" | "off" | "blocked">("off");
   const [toolState, setToolState] = useState<"idle" | "working" | "success" | "error">("idle");
   const [audioError, setAudioError] = useState<string | null>(null);
@@ -445,7 +452,8 @@ export default function MetronomeTool({
         ? Math.floor((positionRef.current.bar - 1) / current.toneEveryBars) % TIMBRES.length
         : 0;
     const timbre = TIMBRES[(current.tone + toneIndex) % TIMBRES.length];
-    const volume = current.muted ? 0 : current.volume;
+    /* Silent lights means the lamps carry the beat with no click at all. */
+    const volume = current.muted || current.silentLamps ? 0 : current.volume;
     const level = state === "silent" ? 0 : volume * (accent ? 0.9 : state === "soft" ? 0.28 : 0.62);
 
     const shiftMs = current.latencyMs + (current.measuredOffsetMs ?? 0);
@@ -874,7 +882,8 @@ export default function MetronomeTool({
 
   return (
     <div
-      className="instrument ss-tool"
+      className={`instrument ss-tool${visualMode ? " instrument--visual" : ""}`}
+      data-visual={visualMode ? "true" : undefined}
       id="metronome-instrument"
       ref={cardRef}
       data-tool-output
