@@ -37,6 +37,16 @@ const PRESETS: Record<string, { preset: MetronomePreset; presetLine: string; tim
       "Timer preset loaded: 80 BPM · 4/4 · accent on beat 1, with a 5-minute countdown above the click. Set your tempo and length, then press Start on the metronome.",
     timer: true,
   },
+  "/visual-metronome/": {
+    preset: { bpm: 80, beatsPerBar: 4, denominator: 4, subdivision: "none", visual: true },
+    presetLine:
+      "Visual preset loaded: 80 BPM · 4/4 · silent flashing beat lamps, enlarged, accent on beat 1. Press Start and watch the lamps — untick Silent lights under More options for the click as well.",
+  },
+  "/metronome-with-subdivisions/": {
+    preset: { bpm: 60, beatsPerBar: 4, denominator: 4, subdivision: "sixteenth" },
+    presetLine:
+      "Subdivision preset loaded: 60 BPM · 4/4 · sixteenth-note clicks (4 per beat) · accent on beat 1. Switch to eighths, triplets or swing in the subdivision selector.",
+  },
 };
 
 export default function InstrumentMetronomePage({
