@@ -3491,3 +3491,25 @@ details.more:not([open]) > .more__body { display: none; }
   border-radius: var(--radius); padding: 16px; font-size: 14px;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
 }
+
+/* ---------- visual metronome (/visual-metronome/) ----------
+   Enlarged flashing beat lamps: the lamps carry the tempo silently,
+   so they must stay readable from playing distance. */
+.instrument--visual .lamps { gap: 12px; }
+.instrument--visual .zone--meter .lamps button {
+  width: 84px;
+  height: 84px;
+  border-radius: 12px;
+}
+.instrument--visual .lamp__num { font-size: 40px; }
+.instrument--visual .lamp.is-current {
+  transform: scale(1.12);
+  box-shadow: 0 0 0 4px var(--accent), 0 6px 24px rgba(0, 0, 0, 0.25);
+}
+@media (max-width: 640px) {
+  .instrument--visual .zone--meter .lamps button {
+    width: 64px;
+    height: 64px;
+  }
+  .instrument--visual .lamp__num { font-size: 32px; }
+}
