@@ -350,6 +350,28 @@
       "navLabel": "Metronome timer",
       "lastModified": "2026-12-24",
       "canonical": "/metronome-timer/"
+    },
+    {
+      "path": "/visual-metronome/",
+      "contentKey": "visual-metronome",
+      "role": "tool_variant",
+      "title": "Visual Metronome Online — Silent Flashing Beat Lamps",
+      "description": "A free visual metronome that flashes large numbered beat lamps instead of clicking: opens silent at 80 BPM in 4/4 with an accent on beat 1. Unmute any time for sound too. No sign-up.",
+      "index": true,
+      "navLabel": "Visual metronome",
+      "lastModified": "2026-12-26",
+      "canonical": "/visual-metronome/"
+    },
+    {
+      "path": "/metronome-with-subdivisions/",
+      "contentKey": "metronome-with-subdivisions",
+      "role": "tool_variant",
+      "title": "Metronome with Subdivisions — Free Online, Eighths to Swing",
+      "description": "A free online metronome with subdivisions already switched on: opens at 60 BPM in 4/4 with sixteenth-note clicks, switchable to eighths, triplets or swing. No sign-up.",
+      "index": true,
+      "navLabel": "Metronome with subdivisions",
+      "lastModified": "2026-12-26",
+      "canonical": "/metronome-with-subdivisions/"
     }
   ],
   "nav": [
@@ -417,6 +439,14 @@
         {
           "label": "Metronome timer",
           "href": "/metronome-timer/"
+        },
+        {
+          "label": "Visual metronome",
+          "href": "/visual-metronome/"
+        },
+        {
+          "label": "Metronome with subdivisions",
+          "href": "/metronome-with-subdivisions/"
         }
       ]
     }
@@ -1941,6 +1971,14 @@
         {
           "label": "Metronome timer",
           "href": "/metronome-timer/"
+        },
+        {
+          "label": "Visual metronome",
+          "href": "/visual-metronome/"
+        },
+        {
+          "label": "Metronome with subdivisions",
+          "href": "/metronome-with-subdivisions/"
         }
       ]
     }
