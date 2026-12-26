@@ -47,5 +47,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/metronome-for-piano/": InstrumentMetronomePage,
   "/metronome-for-guitar/": InstrumentMetronomePage,
   "/metronome-timer/": InstrumentMetronomePage,
+  "/visual-metronome/": InstrumentMetronomePage,
+  "/metronome-with-subdivisions/": InstrumentMetronomePage,
 };
 
