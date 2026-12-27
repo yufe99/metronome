@@ -41,6 +41,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/tap-tempo/": TapTempoPage,
   "/bpm-to-ms/": BpmToMsPage,
   "/120-bpm-metronome/": PresetMetronomePage,
+  "/60-bpm-metronome/": PresetMetronomePage,
   "/terms/": TermsPage,
   "/time-signatures/": GuidePage,
   "/practice-with-a-metronome/": GuidePage,
