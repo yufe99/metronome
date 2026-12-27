@@ -304,7 +304,7 @@
       "description": "Open a free online metronome locked at exactly 120 BPM. Start with one tap, then use 120 BPM subdivisions, warm-up drills, and tempo comparisons for practice.",
       "index": true,
       "navLabel": "120 BPM",
-      "lastModified": "2026-12-13",
+      "lastModified": "2026-12-27",
       "canonical": "/120-bpm-metronome/"
     },
     {
@@ -372,6 +372,17 @@
       "navLabel": "Metronome with subdivisions",
       "lastModified": "2026-12-26",
       "canonical": "/metronome-with-subdivisions/"
+    },
+    {
+      "path": "/60-bpm-metronome/",
+      "contentKey": "60-bpm-metronome",
+      "role": "tool_variant",
+      "title": "60 BPM Metronome — One Beat per Second, Free Online",
+      "description": "Open a free online metronome preset to exactly 60 BPM — one click every second. Press Start for slow practice, subdivision counting, and steady timing work. No sign-up.",
+      "index": true,
+      "navLabel": "60 BPM",
+      "lastModified": "2026-12-27",
+      "canonical": "/60-bpm-metronome/"
     }
   ],
   "nav": [
@@ -419,6 +430,10 @@
         {
           "label": "120 BPM",
           "href": "/120-bpm-metronome/"
+        },
+        {
+          "label": "60 BPM",
+          "href": "/60-bpm-metronome/"
         },
         {
           "label": "BPM to MS",
@@ -1951,6 +1966,10 @@
         {
           "label": "120 BPM",
           "href": "/120-bpm-metronome/"
+        },
+        {
+          "label": "60 BPM",
+          "href": "/60-bpm-metronome/"
         },
         {
           "label": "BPM to MS",
