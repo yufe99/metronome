@@ -1,0 +1,145 @@
+{
+  "closing": {
+    "action": "Back to the 60 BPM metronome",
+    "line": "One beat, one second, no drift — the 60 BPM click is waiting at the top of the page."
+  },
+  "ctas": [
+    {
+      "href": "#metronome-instrument",
+      "label": "Start the 60 BPM click",
+      "primary": true
+    },
+    {
+      "href": "/120-bpm-metronome/",
+      "label": "Double it: 120 BPM metronome"
+    }
+  ],
+  "description": "Open a free online metronome preset to exactly 60 BPM — one click every second. Press Start for slow practice, subdivision counting, and steady timing work. No sign-up.",
+  "faq": [
+    {
+      "answer": "At the quarter-note setting, exactly 60 clicks per minute — one click every second. Switching on eighth-note subdivisions doubles that to 120 clicks per minute while the beat itself stays at 60 BPM.",
+      "question": "How many clicks per minute is 60 BPM?"
+    },
+    {
+      "answer": "One beat lasts 1,000 ms, a full second. In 4/4 a whole bar of four beats takes four seconds. The BPM to MS converter on this site shows the beat length for any other tempo.",
+      "question": "How long is one beat at 60 BPM?"
+    },
+    {
+      "answer": "Yes — it sits at the slow end of the usual practice range, which is exactly why it is used for learning new material and fixing uneven passages. Once a passage is even at 60 BPM, raise the tempo a few BPM at a time.",
+      "question": "Is 60 BPM a slow tempo?"
+    },
+    {
+      "answer": "Yes. Tap a beat lamp in the tool to cycle each beat through accented, normal, soft, or silent, so the one-second pulse can be shaped to the meter you are practising — or partly muted for a silent-beat timing check.",
+      "question": "Can I make some beats louder or silent at 60 BPM?"
+    }
+  ],
+  "h1": "60 BPM Metronome",
+  "heroText": "The metronome at the top of this page is already set to 60 BPM — exactly one beat per second. Press Start and practise slowly enough to hear every note, count subdivisions inside each second, and build steady timing before you speed up.",
+  "sections": [
+    {
+      "body": "At 60 beats per minute, each beat lasts exactly 1,000 ms — one full second between clicks. That makes 60 BPM the easiest tempo to check against a clock: count the clicks for ten seconds and you should hear ten beats. The metronome at the top of this page opens preset to 60 BPM in 4/4 with an accent on beat 1, so one bar takes four seconds. Press Start and the first click sounds within a second, scheduled on the browser's audio timeline so the pulse does not drift as the session runs. There is no signup, no ad, and nothing to install.",
+      "id": "one-beat-per-second",
+      "items": [
+        {
+          "body": "One click per second lines up with the second hand of a clock, which is why 60 BPM is a natural reference tempo for checking that a metronome — or your own counting — is honest. The [BPM to MS converter](/bpm-to-ms/) shows the same arithmetic for every tempo: 60,000 divided by the BPM gives the length of one beat in milliseconds.",
+          "title": "A tempo you can verify"
+        },
+        {
+          "body": "A whole second between clicks leaves time to prepare the next note, check your fingering, or breathe. That space is the point of slow practice: mistakes are easier to catch and fix before they are played fast enough to hide.",
+          "title": "Room to think between beats"
+        }
+      ],
+      "title": "60 BPM is one beat per second"
+    },
+    {
+      "body": "Slow practice is where accuracy is built. At 60 BPM a new passage moves slowly enough that you can hear whether each note lands on the click or drifts early or late, and correct it on the next bar instead of repeating the error at speed. Once a passage is even at 60, raising the tempo a few BPM at a time keeps the same control at faster speeds — the [practice guide](/practice-with-a-metronome/) shows how to arrange a session around that climb.",
+      "id": "why-practise-at-60",
+      "items": [
+        {
+          "body": "First readings at 60 BPM keep the notes readable. You are learning where the fingers go, not performing yet, and one beat per second gives each bar four full seconds in 4/4.",
+          "title": "Learning a new piece"
+        },
+        {
+          "body": "The bar that rushes at performance speed usually still rushes at 60 — it is just audible there. Isolate it, loop it against the click, and only speed up when it sits evenly inside the second.",
+          "title": "Fixing an uneven passage"
+        },
+        {
+          "body": "Clapping, tapping, or counting along at one beat per second is a plain timing exercise: the click tells you immediately whether your internal pulse runs ahead of or behind a true second.",
+          "title": "Steady timing without an instrument"
+        }
+      ],
+      "title": "Why musicians practise at 60 BPM"
+    },
+    {
+      "body": "Because each beat at 60 BPM is exactly one second, subdivisions turn into simple counts per second, which makes this tempo the clearest place to learn them. Switch the subdivision selector on the metronome above and hear the second divide. The [subdivision guide](/subdivisions/) walks through counting each of these by ear, and the [metronome with subdivisions](/metronome-with-subdivisions/) opens with sixteenth-note clicks already switched on at this same tempo.",
+      "id": "subdivisions-at-60",
+      "items": [
+        {
+          "body": "The reference pulse itself: 60 clicks per minute, one on each second.",
+          "title": "Quarter notes — 1 click per second"
+        },
+        {
+          "body": "Each second splits in half, giving 120 clicks per minute. Two notes per beat at 60 BPM is the same click rate as one note per beat on the [120 BPM metronome](/120-bpm-metronome/).",
+          "title": "Eighth notes — 2 clicks per second"
+        },
+        {
+          "body": "Three even clicks inside the second. Counting triplets against a one-second beat is how the feel of three-in-the-time-of-two becomes automatic.",
+          "title": "Triplets — 3 clicks per second"
+        },
+        {
+          "body": "Four clicks per second, 240 per minute, each 250 ms apart. Fast finger work can be drilled note-by-note against these clicks while the bar still moves slowly.",
+          "title": "Sixteenth notes — 4 clicks per second"
+        }
+      ],
+      "title": "Counting subdivisions inside the second"
+    },
+    {
+      "body": "Three drills that use the one-second beat as the reference you play against. Run each one at 60 BPM first; the comparison section below shows where to move when 60 stops being the right speed.",
+      "id": "practice-drills-at-60",
+      "items": [
+        {
+          "body": "Play a scale with one note on each click until every note lands exactly on the second, then switch to eighth notes and put two notes inside each second. If the second note creeps early, you will hear it against the next click.",
+          "title": "Scales, one note per click"
+        },
+        {
+          "body": "Tap a beat lamp in the tool to set some beats silent, then keep playing through the gaps. When the click returns, it tells you whether your internal tempo held the second or drifted.",
+          "title": "Silent-beat check"
+        },
+        {
+          "body": "When a passage is clean at 60, raise the tempo by a few BPM and repeat. Small steps keep the accuracy you built at one beat per second instead of jumping straight to a speed where it falls apart.",
+          "title": "The slow climb"
+        }
+      ],
+      "title": "Practice drills at 60 BPM"
+    },
+    {
+      "body": "60 BPM is the slow anchor of the practice range, not the only useful point on it. The metronome on this page moves to any of the tempos below with the speed control — type a number or drag the slider — so each comparison is a setting you can hear. Not sure which tempo a piece sits at? The [tap tempo tool](/tap-tempo/) finds one from your own steady taps.",
+      "id": "tempo-comparison",
+      "items": [
+        {
+          "body": "Slower still: one beat every 1.5 seconds. Useful for the hardest bars, where even a full second is not enough thinking time.",
+          "title": "40 BPM"
+        },
+        {
+          "body": "A gentle step up from 60 — each beat about 833 ms. A comfortable next rung once a passage is even at one beat per second.",
+          "title": "72 BPM"
+        },
+        {
+          "body": "Half again as fast as 60. The beat is about 667 ms, quick enough that counting subdivisions takes real concentration.",
+          "title": "90 BPM"
+        },
+        {
+          "body": "Exactly double 60: two beats per second, 500 ms apart. The [120 BPM metronome](/120-bpm-metronome/) opens preset to that tempo for warm-ups and technique work.",
+          "title": "120 BPM"
+        }
+      ],
+      "title": "How 60 BPM compares with other practice tempos"
+    },
+    {
+      "body": "One action ends the reading: press Start on the metronome at the top of this page and play against one honest beat per second. Everything above — slow practice, subdivisions, drills, comparisons — is what you do with the second it gives you.",
+      "id": "start-the-click",
+      "title": "Start the click at 60 BPM"
+    }
+  ],
+  "title": "60 BPM Metronome — One Beat per Second, Free Online"
+}
