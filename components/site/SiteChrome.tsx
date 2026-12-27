@@ -23,6 +23,11 @@ export function SiteHeader({
   const activePath = currentPath ?? pathname ?? route ?? "/";
   const links = config.nav ?? [];
   const groups = config.navGroups ?? [];
+  // Pricing sits last in the nav strip, after the Guides group and right
+  // before the Tap tempo CTA / account actions (Alexander, 2026-12-27:
+  // second position looked odd). Config order stays untouched.
+  const pricingLink = links.find((link) => link.href.replace(/\/+$/, "") === "/pricing");
+  const mainLinks = pricingLink ? links.filter((link) => link !== pricingLink) : links;
 
   const isCurrent = (href: string) => {
     const clean = href.replace(/\/+$/, "");
@@ -48,7 +53,7 @@ export function SiteHeader({
           <span className="brand__name">Metronome</span>
         </a>
         <nav className="nav" aria-label="Primary">
-          {links.map((link) => (
+          {mainLinks.map((link) => (
             <a
               key={link.href}
               className="nav__link"
@@ -75,6 +80,15 @@ export function SiteHeader({
               </div>
             </details>
           ))}
+          {pricingLink ? (
+            <a
+              className="nav__link"
+              href={pricingLink.href}
+              aria-current={isCurrent(pricingLink.href) ? "page" : undefined}
+            >
+              {pricingLink.label}
+            </a>
+          ) : null}
         </nav>
         <a className="header-action" href="/tap-tempo/">
           Tap tempo
@@ -83,7 +97,7 @@ export function SiteHeader({
         <details className="menu-toggle">
           <summary className="btn btn--small">Menu</summary>
           <div className="mobile-nav">
-            {links.map((link) => (
+            {mainLinks.map((link) => (
               <a
                 key={link.href}
                 className="mobile-nav__link"
@@ -93,12 +107,6 @@ export function SiteHeader({
                 {link.label}
               </a>
             ))}
-            <a
-              className="mobile-nav__link"
-              href={`/api/auth/google/start?returnTo=${encodeURIComponent(activePath)}`}
-            >
-              Sign in
-            </a>
             {groups.map((group) => (
               <div className="mobile-nav__group" key={group.label}>
                 <span className="mobile-nav__group-label">{group.label}</span>
@@ -114,6 +122,21 @@ export function SiteHeader({
                 ))}
               </div>
             ))}
+            {pricingLink ? (
+              <a
+                className="mobile-nav__link"
+                href={pricingLink.href}
+                aria-current={isCurrent(pricingLink.href) ? "page" : undefined}
+              >
+                {pricingLink.label}
+              </a>
+            ) : null}
+            <a
+              className="mobile-nav__link"
+              href={`/api/auth/google/start?returnTo=${encodeURIComponent(activePath)}`}
+            >
+              Sign in
+            </a>
           </div>
         </details>
       </div>
