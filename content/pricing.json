@@ -114,7 +114,7 @@
     {
       "id": "checkout",
       "title": "How paying works",
-      "body": "Checkout is not live yet. When paid plans open, payment will run through a hosted checkout page provided by our payment processor, so your card details will never reach this site's servers."
+      "body": "Checkout is live. Sign in with Google, pick Practice ($3.99 a month or $39.99 a year) or Studio ($5.99 a month or $59.99 a year) on the cards above, and payment runs through a hosted checkout page provided by our payment processor, so your card details never reach this site's servers. You can cancel any time by writing to hello@metronomeonline.biz; the renewal stops and the plan stays active until the period you paid for ends, and the refund policy page sets out exactly what is refunded."
     }
   ],
   "faq": [
@@ -288,7 +288,7 @@
             "name": "Can I cancel any time?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, once the paid plans open — see Refunds and cancellations above."
+              "text": "Yes: write to hello@metronomeonline.biz and the renewal stops; the plan stays active until the period you paid for ends."
             }
           },
           {
