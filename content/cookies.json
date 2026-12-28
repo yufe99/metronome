@@ -63,7 +63,7 @@
     {
       "id": "account-data-on-the-server",
       "title": "Account data on the server",
-      "body": "The free metronome has no account, so there is no account data on the server. The only thing the site stores is a message you choose to send from the contact page: the text, the email address you type and the time it arrived, kept so that a reply can be sent and a genuine bug can be traced. There are no cookies that identify you, no analytics identifiers and no advertising profiles. When paid plans open, the pricing page will say what an account would hold and how long it is kept, and this page will be updated before anything is collected.",
+      "body": "The free metronome has no account, so there is no account data on the server for free use. The site stores a message you choose to send from the contact page: the text, the email address you type and the time it arrived, kept so that a reply can be sent and a genuine bug can be traced. For the paid Practice and Studio plans, the server keeps your Google account email, plan and expiry, saved practices and any recordings you choose to save, as described in the privacy policy. There are no cookies that identify you, no analytics identifiers and no advertising profiles.",
       "body_note": ""
     }
   ],
