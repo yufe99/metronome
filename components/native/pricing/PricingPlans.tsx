@@ -118,7 +118,12 @@ export default function PricingPlans({ tiers, labels, forLines }: Props) {
       </div>
 
       {notice ? <p className="plan__refund" role="status">{notice}</p> : null}
-      <p className="plan__refund">{labels.refund}</p>
+      <p className="plan__refund">
+        {labels.refund}{" "}
+        <a href="/refund-policy/">Refund policy</a> ·{" "}
+        <a href="/privacy/">Privacy</a> · Secure hosted checkout — your card
+        details never reach this site.
+      </p>
       <ResultsLine text={labels.resultsLine} />
     </>
   );
