@@ -190,6 +190,27 @@ export async function handleApi(request, env) {
       return jsonResponse({ ok: true });
     }
 
+    if (path === "/api/subscribe" && method === "POST") {
+      // Email capture (home page, under the tool): stored in the site's own
+      // D1 table, one row per address, so a repeat signup is a no-op rather
+      // than a duplicate. Nothing is sent from here.
+      const body = await readJson(request);
+      if (!body) return jsonResponse({ error: "invalid_json" }, 400);
+      const email = String(body.email ?? "").trim().toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 254) {
+        return jsonResponse({ error: "invalid_email" }, 400);
+      }
+      if (!db) return jsonResponse({ error: "api_not_configured" }, 503);
+      const source = String(body.source ?? "home").slice(0, 40);
+      await db
+        .prepare(
+          "INSERT OR IGNORE INTO email_subscribers (email, source, created_at) VALUES (?, ?, ?)",
+        )
+        .bind(email, source, new Date().toISOString())
+        .run();
+      return jsonResponse({ ok: true });
+    }
+
     if (path === "/api/practice-count" && method === "GET") {
       if (!db) return jsonResponse({ count: 0 });
       const days = Math.min(Math.max(Number(url.searchParams.get("days")) || 1, 1), 30);
