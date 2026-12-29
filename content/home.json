@@ -5,15 +5,18 @@
   "heroText": "Press Start to hear this free online metronome at your chosen tempo — 10 to 1000 BPM, in your browser.",
   "ctas": [
     {
-      "label": "Tap to find a tempo",
-      "href": "/tap-tempo/",
+      "label": "Start the metronome — free",
+      "href": "#metronome-tool",
       "primary": true
     },
     {
-      "label": "How the click keeps time",
-      "href": "/methodology/"
+      "label": "Tap to find a tempo",
+      "href": "/tap-tempo/"
     },
-    { "label": "Pricing", "href": "/pricing/" }
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
   ],
   "sections": [
     {
@@ -165,5 +168,28 @@
   "closing": {
     "line": "The click is waiting at your tempo — 10 to 1000 BPM, in your browser.",
     "action": "Start the metronome"
+  },
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Metronome",
+    "url": "https://metronomeonline.biz/",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any modern browser",
+    "description": "Free online metronome that runs entirely in your browser: 10 to 1000 BPM, time signatures, subdivisions, accents, tap tempo and a shareable practice link. No sign-up for the free metronome.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD",
+      "description": "The metronome is free with no account. Optional Practice ($3.99/month or $39.99/year) and Studio ($5.99/month or $59.99/year) plans add saved practices and recordings."
+    },
+    "featureList": [
+      "10 to 1000 BPM tempo",
+      "Time signatures from 2/4 to 16/8",
+      "Subdivisions and per-beat accents",
+      "Tap tempo",
+      "Shareable practice link",
+      "Runs locally in the browser, no sign-up for the free metronome"
+    ]
   }
 }
