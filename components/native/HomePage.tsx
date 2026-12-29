@@ -4,6 +4,7 @@ import { uiStringsFor } from "../../lib/ui-strings";
 import { SiteFooter, SiteHeader, SkipLink } from "../site/SiteChrome";
 import MetronomeTool from "./metronome/MetronomeTool";
 import SocialProof from "./SocialProof";
+import EmailCapture from "./EmailCapture";
 import { InlineText, CtaRow, FaqView, SectionView, type LocalContent } from "./blocks";
 
 export default function HomePage({
@@ -27,7 +28,13 @@ export default function HomePage({
           <div className="container band__grid">
             <div>
               <h1 className="band__title">{page.h1}</h1>
+              <p className="band__lede"><InlineText text={page.heroText} /></p>
               <CtaRow ctas={page.ctas} />
+              <ul className="band__meta">
+                <li>Runs entirely in your browser</li>
+                <li>No sign-up for the free metronome</li>
+                <li>No ads</li>
+              </ul>
             </div>
             <img
               className="band__photo"
@@ -45,9 +52,9 @@ export default function HomePage({
           </div>
         </section>
 
-        <p className="band__lede"><InlineText text={page.heroText} /></p>
-
         <SocialProof />
+
+        <EmailCapture />
 
         {(page.sections ?? []).map((section) => (
           <SectionView key={section.id ?? section.title} section={section} />
