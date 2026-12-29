@@ -3513,3 +3513,31 @@ details.more:not([open]) > .more__body { display: none; }
   }
   .instrument--visual .lamp__num { font-size: 32px; }
 }
+
+/* ---------- home hero lede on the accent band + email capture ---------- */
+.band .band__lede { color: rgba(255, 255, 255, 0.94); margin: 0 0 18px; }
+.band .band__meta { margin-top: 16px; font-size: 14px; }
+@media (max-width: 860px) {
+  .band .band__lede { margin-bottom: 12px; }
+  .band .band__meta { margin-top: 10px; font-size: 13.5px; gap: 6px 14px; }
+}
+.email-capture {
+  max-width: var(--container);
+  margin: 28px auto 0;
+  padding: 22px clamp(16px, 4vw, 32px);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+}
+.email-capture__title { margin: 0 0 6px; font-size: 20px; }
+.email-capture__text { margin: 0 0 14px; max-width: 62ch; line-height: 1.55; }
+.email-capture__form { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+.email-capture__label { flex-basis: 100%; font-weight: 600; font-size: 14px; }
+.email-capture__input {
+  flex: 1 1 260px; min-height: 44px; padding: 10px 12px;
+  border: 1px solid var(--field-edge); border-radius: 8px; font-size: 16px;
+  background: var(--surface); color: var(--ink);
+}
+.email-capture__button { min-height: 44px; }
+.email-capture__status { margin: 12px 0 0; font-weight: 600; }
+.email-capture__status--error { font-weight: 400; }
